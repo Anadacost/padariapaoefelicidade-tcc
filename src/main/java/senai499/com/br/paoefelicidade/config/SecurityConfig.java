@@ -3,7 +3,7 @@ package senai499.com.br.paoefelicidade.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -45,17 +45,33 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/dashboard", "/dashboard/**",
                                 "/admin/funcionarios", "/admin/funcionarios/**",
-                                "/admin/vendas", "/admin/vendas/**"
+                                "/admin/vendas", "/admin/vendas/**",
+                                "/admin/produtos", "/admin/produtos/**"
                         ).hasRole("ADMIN")
 
-                        // PRODUTOS
+                        // CONSULTA DE PRODUTOS
+                        // ADMIN e FUNCIONÁRIO podem consultar
                         .requestMatchers(
-                                "/produtos", "/produtos/**",
-                                "/admin/produtos", "/admin/produtos/**",
-                                "/funcionario/produtos", "/funcionario/produtos/**"
+                                HttpMethod.GET,
+                                "/produtos",
+                                "/produtos/detalhes/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // FUNCIONÁRIO
+                        // DEMAIS OPERAÇÕES DE PRODUTOS
+                        // Somente ADMIN pode cadastrar, editar,
+                        // atualizar, ativar ou inativar
+                        .requestMatchers(
+                                "/produtos", "/produtos/**"
+                        ).hasRole("ADMIN")
+
+                        // ROTAS ANTIGAS DE GERENCIAMENTO DO FUNCIONÁRIO
+                        // Somente ADMIN pode acessar essas rotas
+                        .requestMatchers(
+                                "/funcionario/produtos",
+                                "/funcionario/produtos/**"
+                        ).hasRole("ADMIN")
+
+                        // FUNCIONÁRIO E PEDIDOS
                         .requestMatchers(
                                 "/funcionario", "/funcionario/**",
                                 "/pedidos", "/pedidos/**"
@@ -76,10 +92,11 @@ public class SecurityConfig {
                                 "/admin/clientes", "/admin/clientes/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // DEMAIS ROTAS
+                        // BLOQUEAR ROTAS NÃO CONFIGURADAS
                         .anyRequest().denyAll()
                 )
 
+                // LOGIN
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
@@ -90,6 +107,7 @@ public class SecurityConfig {
                         .permitAll()
                 )
 
+                // LOGOUT
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?sair")
@@ -98,6 +116,7 @@ public class SecurityConfig {
                         .permitAll()
                 )
 
+                // ACESSO NEGADO
                 .exceptionHandling(exception -> exception
                         .accessDeniedPage("/acesso-negado")
                 );

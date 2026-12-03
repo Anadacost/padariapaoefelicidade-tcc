@@ -1,14 +1,16 @@
 
 <nav th:fragment="menu"
      xmlns:th="http://www.thymeleaf.org"
-     xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
      class="navbar navbar-expand-lg navbar-dark menu-padrao">
 
     <div class="container">
 
         <!-- LOGOTIPO -->
         <a class="navbar-brand logo-padrao" th:href="@{/}">
-            🥖 Pão e Felicidade
+            <span class="logo-nome">
+                🥖 Pão e Felicidade
+            </span>
             <small>Feito com amor e carinho</small>
         </a>
 
@@ -26,11 +28,11 @@
 
         <div class="collapse navbar-collapse" id="menuPrincipal">
 
-            <!-- LINKS PÚBLICOS -->
+            <!-- LINKS -->
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                 <li class="nav-item">
-                    <a class="nav-link" th:href="@{/}">
+                    <a th:href="@{/}" class="nav-link">
                         Início
                     </a>
                 </li>
@@ -42,7 +44,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"  th:href="@{/cardapio}">
+                    <a class="nav-link" th:href="@{/cardapio}">
                         Cardápio
                     </a>
                 </li>
@@ -63,13 +65,17 @@
                 <li class="nav-item"
                     sec:authorize="hasRole('ADMIN')">
 
-                    <a class="nav-link" th:href="@{/dashboard}">
+                    <a class="nav-link"
+                       th:href="@{/dashboard}">
                         Administração
                     </a>
                 </li>
 
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link"  th:href="@{/produtos}">
+                <li class="nav-item"
+                    sec:authorize="hasRole('ADMIN')">
+
+                    <a class="nav-link"
+                       th:href="@{/produtos}">
                         Produtos
                     </a>
                 </li>
@@ -78,32 +84,37 @@
                 <li class="nav-item"
                     sec:authorize="hasRole('FUNCIONARIO')">
 
-                    <a class="nav-link" th:href="@{/funcionario/painel}">
+                    <a class="nav-link"
+                       th:href="@{/funcionario/painel}">
                         Área do funcionário
                     </a>
                 </li>
 
-                <li class="nav-item" sec:authorize="hasRole('FUNCIONARIO')">
-                    <a class="nav-link"  th:href="@{/produtos}">
+                <li class="nav-item"
+                    sec:authorize="hasRole('FUNCIONARIO')">
+
+                    <a class="nav-link"
+                       th:href="@{/produtos}">
                         Produtos
                     </a>
                 </li>
 
             </ul>
 
-            <!-- VISITANTE NÃO AUTENTICADO -->
+            <!-- VISITANTE -->
             <div sec:authorize="!isAuthenticated()">
 
                 <a class="btn btn-login-menu"
                    th:href="@{/login}">
-                    Minha conta
+                    <span>Minha conta</span>
+                    <span class="ms-1">→</span>
                 </a>
 
             </div>
 
             <!-- USUÁRIO AUTENTICADO -->
             <div sec:authorize="isAuthenticated()"
-                 class="dropdown">
+                 class="dropdown menu-usuario">
 
                 <button class="btn btn-login-menu dropdown-toggle"
                         type="button"
@@ -111,39 +122,47 @@
                         data-bs-toggle="dropdown"
                         aria-expanded="false">
 
-                    Olá,
-                    <span th:text="${session.nomeUsuario}">
+                    <span class="me-1">Olá,</span>
+
+                    <strong th:text="${session.nomeUsuario}">
                         Usuário
-                    </span>
+                    </strong>
 
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end"
                     aria-labelledby="menuUsuario">
 
-                    <!-- MENU ADMINISTRADOR -->
+                    <!-- ADMINISTRADOR -->
                     <li sec:authorize="hasRole('ADMIN')">
-
                         <a class="dropdown-item"
                            th:href="@{/dashboard}">
+                            <span class="me-2">▦</span>
                             Painel administrativo
                         </a>
-
                     </li>
 
-                    <!-- MENU FUNCIONÁRIO -->
-                    <li sec:authorize="hasRole('FUNCIONARIO')">
+                    <li sec:authorize="hasRole('ADMIN')">
+                        <a class="dropdown-item"
+                           th:href="@{/produtos}">
+                            <span class="me-2">▤</span>
+                            Produtos
+                        </a>
+                    </li>
 
+                    <!-- FUNCIONÁRIO -->
+                    <li sec:authorize="hasRole('FUNCIONARIO')">
                         <a class="dropdown-item"
                            th:href="@{/funcionario/painel}">
+                            <span class="me-2">▦</span>
                             Painel do funcionário
                         </a>
-
                     </li>
 
                     <li sec:authorize="hasRole('FUNCIONARIO')">
                         <a class="dropdown-item"
                            th:href="@{/funcionario/perfil}">
+                            <span class="me-2">♙</span>
                             Meu perfil
                         </a>
                     </li>
@@ -151,35 +170,34 @@
                     <li sec:authorize="hasRole('FUNCIONARIO')">
                         <a class="dropdown-item"
                            th:href="@{/funcionario/senha}">
+                            <span class="me-2">⚙</span>
                             Alterar senha
                         </a>
                     </li>
 
-                    <!-- MENU CLIENTE -->
+                    <!-- CLIENTE -->
                     <li sec:authorize="hasRole('CLIENTE')">
-
                         <a class="dropdown-item"
                            th:href="@{/cliente/painel}">
+                            <span class="me-2">▦</span>
                             Meu painel
                         </a>
-
                     </li>
 
                     <li sec:authorize="hasRole('CLIENTE')">
-
                         <a class="dropdown-item"
                            th:href="@{/cliente/pedidos}">
+                            <span class="me-2">▤</span>
                             Meus pedidos
                         </a>
-
                     </li>
-                    <li sec:authorize="hasRole('CLIENTE')">
 
+                    <li sec:authorize="hasRole('CLIENTE')">
                         <a class="dropdown-item"
                            th:href="@{/cliente/carrinho}">
+                            <span class="me-2">🛒</span>
                             Meu carrinho
                         </a>
-
                     </li>
 
                     <li>
@@ -190,8 +208,13 @@
                     <li>
                         <form th:action="@{/logout}" method="post">
 
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}">
+
                             <button type="submit"
-                                    class="dropdown-item text-danger">
+                                    class="dropdown-item item-sair">
+                                <span class="me-2">↪</span>
                                 Sair do sistema
                             </button>
 

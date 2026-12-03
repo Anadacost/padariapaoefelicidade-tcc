@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -29,7 +31,9 @@
             </p>
         </div>
 
-        <a th:href="@{/produtos/cadastro}" class="btn btn-primary">
+        <a th:href="@{/produtos/cadastro}"
+           class="btn btn-primary"
+           sec:authorize="hasAnyRole('ADMIN', 'FUNCIONARIO')">
             + Novo produto
         </a>
 
@@ -46,25 +50,40 @@
          th:text="${erro}">
     </div>
 
+    <!-- AVISO DE ESTOQUE BAIXO -->
+    <div class="alert alert-warning"
+         sec:authorize="hasRole('FUNCIONARIO')">
+        <strong>Atenção!</strong>
+        Existem produtos com estoque abaixo de 10 unidades.
+        Avise o administrador para realizar a reposição.
+    </div>
+
     <!-- PESQUISA -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body">
 
-            <form th:action="@{/produtos}" method="get"
+            <form th:action="@{/produtos}"
+                  method="get"
                   class="row g-2 align-items-end">
 
                 <div class="col-md-9">
-                    <label class="form-label">Pesquisar produto</label>
+
+                    <label class="form-label">
+                        Pesquisar produto
+                    </label>
 
                     <input type="text"
                            name="busca"
                            class="form-control"
                            placeholder="Digite o nome ou a categoria..."
                            th:value="${busca}">
+
                 </div>
 
                 <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary w-100">
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
                         Pesquisar
                     </button>
 
@@ -72,6 +91,7 @@
                        class="btn btn-outline-secondary">
                         Limpar
                     </a>
+
                 </div>
 
             </form>
@@ -84,7 +104,9 @@
 
         <div class="card-body">
 
-            <h5 class="fw-bold mb-3">Produtos cadastrados</h5>
+            <h5 class="fw-bold mb-3">
+                Produtos cadastrados
+            </h5>
 
             <div class="table-responsive">
 
@@ -105,29 +127,49 @@
 
                     <tr th:each="produto : ${produtos}">
 
+                        <!-- NOME -->
                         <td>
                             <strong th:text="${produto.nome}"></strong>
                         </td>
 
+                        <!-- CATEGORIA -->
                         <td th:text="${produto.categoria}"></td>
 
+                        <!-- PREÇO -->
                         <td th:text="${#numbers.formatCurrency(produto.preco)}"></td>
 
-                        <td th:text="${produto.quantidadeEstoque}"></td>
-
+                        <!-- ESTOQUE -->
                         <td>
-                                <span th:if="${produto.ativo}"
-                                      class="badge bg-success">
-                                    Ativo
-                                </span>
+
+                            <span th:text="${produto.quantidadeEstoque}"
+                                  th:classappend="${produto.quantidadeEstoque < 10} ? 'text-danger fw-bold' : ''">
+                            </span>
+
+                            <small th:if="${produto.quantidadeEstoque < 10}"
+                                   class="text-danger d-block">
+                                Estoque baixo
+                            </small>
+
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+
+                            <span th:if="${produto.ativo}"
+                                  class="badge bg-success">
+                                Ativo
+                            </span>
 
                             <span th:unless="${produto.ativo}"
                                   class="badge bg-secondary">
-                                    Inativo
-                                </span>
+                                Inativo
+                            </span>
+
                         </td>
 
+                        <!-- AÇÕES -->
                         <td>
+
                             <div class="d-flex justify-content-center flex-wrap gap-1">
 
                                 <!-- DETALHES -->
@@ -176,15 +218,19 @@
                                 </form>
 
                             </div>
+
                         </td>
 
                     </tr>
 
                     <!-- LISTA VAZIA -->
                     <tr th:if="${#lists.isEmpty(produtos)}">
-                        <td colspan="6" class="text-center py-4 text-muted">
+
+                        <td colspan="6"
+                            class="text-center py-4 text-muted">
                             Nenhum produto encontrado.
                         </td>
+
                     </tr>
 
                     </tbody>
@@ -196,11 +242,21 @@
         </div>
     </div>
 
+    <!-- VOLTAR -->
     <div class="mt-3">
+
         <a th:href="@{/funcionario/painel}"
-           class="btn btn-outline-secondary">
+           class="btn btn-outline-secondary"
+           sec:authorize="hasRole('FUNCIONARIO')">
             Voltar ao painel
         </a>
+
+        <a th:href="@{/dashboard}"
+           class="btn btn-outline-secondary"
+           sec:authorize="hasRole('ADMIN')">
+            Voltar ao painel
+        </a>
+
     </div>
 
 </main>

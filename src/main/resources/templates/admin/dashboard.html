@@ -11,114 +11,417 @@
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        /* DASHBOARD ADMINISTRATIVO */
+
+        .dashboard-header {
+            background: linear-gradient(120deg, #59382D, #8B6250);
+            color: #FFFDF8;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(89, 56, 45, 0.15);
+        }
+
+        .dashboard-header h2 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            color: #F3EBDD;
+            margin-bottom: 0;
+        }
+
+        .dashboard-section-title {
+            color: #59382D;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-card {
+            background: #FFFDF8;
+            border: 1px solid #E5D7C5;
+            border-radius: 16px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(73, 55, 45, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(73, 55, 45, 0.12);
+        }
+
+        .dashboard-card a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .stat-card {
+            padding: 23px;
+            position: relative;
+        }
+
+        .stat-label {
+            color: #806B5D;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            color: #59382D;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-number.destaque {
+            color: #B77B4B;
+        }
+
+        .stat-link {
+            color: #8B6250;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            background: #F3EBDD;
+            color: #704735;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        .dashboard-panel {
+            background: #FFFDF8;
+            border: 1px solid #E5D7C5;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(73, 55, 45, 0.06);
+        }
+
+        .dashboard-panel-header {
+            padding: 20px 23px;
+            border-bottom: 1px solid #E9DDCC;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .dashboard-panel-header h5 {
+            color: #59382D;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .dashboard-panel-body {
+            padding: 22px;
+        }
+
+        .dashboard-table {
+            margin-bottom: 0;
+        }
+
+        .dashboard-table thead th {
+            background: #F3EBDD;
+            color: #59382D;
+            border-bottom: 1px solid #E5D7C5;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 14px;
+            white-space: nowrap;
+        }
+
+        .dashboard-table tbody td {
+            color: #49372D;
+            padding: 15px 14px;
+            vertical-align: middle;
+        }
+
+        .dashboard-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .dashboard-table tbody tr:hover {
+            background: #FCF8F1;
+        }
+
+        .btn-dashboard {
+            background: #704735;
+            color: #FFFDF8;
+            border: 1px solid #704735;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-dashboard:hover {
+            background: #59382D;
+            color: #FFFDF8;
+            border-color: #59382D;
+            transform: translateY(-2px);
+        }
+
+        .btn-dashboard:active {
+            transform: scale(0.97);
+        }
+
+        .btn-dashboard-outline {
+            background: transparent;
+            color: #704735;
+            border: 1px solid #B77B4B;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-dashboard-outline:hover {
+            background: #F3EBDD;
+            color: #59382D;
+            transform: translateY(-2px);
+        }
+
+        .stock-panel {
+            background: linear-gradient(110deg, #F3EBDD, #FFFDF8);
+            border: 1px solid #E5D7C5;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .stock-panel h5 {
+            color: #59382D;
+            font-weight: 700;
+        }
+
+        .stock-panel p {
+            color: #806B5D;
+            margin-bottom: 0;
+        }
+
+        .management-card {
+            padding: 24px;
+        }
+
+        .management-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #F3EBDD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            margin-bottom: 17px;
+        }
+
+        .management-card h5 {
+            color: #59382D;
+            font-weight: 700;
+        }
+
+        .management-card p {
+            color: #806B5D;
+            min-height: 48px;
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pendente {
+            background: #F8E6C8;
+            color: #80551F;
+        }
+
+        .status-preparacao {
+            background: #E9DDCC;
+            color: #704735;
+        }
+
+        .status-pronto {
+            background: #E8D1B4;
+            color: #704735;
+        }
+
+        .status-entrega {
+            background: #F3EBDD;
+            color: #704735;
+        }
+
+        .status-entregue {
+            background: #E7E0D7;
+            color: #59382D;
+        }
+
+        .status-cancelado {
+            background: #F3DAD5;
+            color: #923F32;
+        }
+
+        .empty-orders {
+            color: #806B5D;
+            padding: 35px 15px !important;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                padding: 24px 20px;
+            }
+
+            .dashboard-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.7rem;
+            }
+
+            .dashboard-panel-body {
+                padding: 12px;
+            }
+
+            .stock-panel {
+                padding: 20px;
+            }
+
+            .management-card p {
+                min-height: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dashboard-card,
+            .dashboard-table tbody tr,
+            .btn-dashboard,
+            .btn-dashboard-outline {
+                transition: none;
+            }
+
+            .dashboard-card:hover,
+            .btn-dashboard:hover,
+            .btn-dashboard-outline:hover {
+                transform: none;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
 <!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
 <main class="container py-4">
 
-    <div class="mb-4">
-        <h2>Dashboard Administrativo</h2>
-        <p class="text-muted">
+    <!-- CABEÇALHO -->
+    <section class="dashboard-header">
+        <h2>Olá, administrador! 👋</h2>
+        <p>
+            Bem-vindo ao painel administrativo do Pão & Felicidade.
             Acompanhe os resultados e gerencie sua padaria.
         </p>
-    </div>
+    </section>
 
-    <!-- ====================================== -->
-    <!-- ESTATÍSTICAS -->
-    <!-- ====================================== -->
+    <!-- INDICADORES -->
+    <h4 class="dashboard-section-title">Visão geral</h4>
 
     <div class="row g-3 mb-4">
 
         <!-- TOTAL DE PEDIDOS -->
         <div class="col-md-4">
-            <a th:href="@{/admin/vendas}"
-               class="text-decoration-none text-dark">
+            <a th:href="@{/admin/vendas}" class="text-decoration-none">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">🛍️</div>
 
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h6 class="text-muted">Total de pedidos</h6>
+                    <div class="stat-label">Total de pedidos</div>
 
-                        <h2 class="text-primary"
-                            th:text="${totalPedidos}">0</h2>
+                    <div class="stat-number"
+                         th:text="${totalPedidos}">0</div>
 
-                        <span class="text-primary">
-                            Consultar pedidos →
-                        </span>
-                    </div>
+                    <span class="stat-link">
+                        Consultar pedidos →
+                    </span>
                 </div>
             </a>
         </div>
 
         <!-- PEDIDOS PENDENTES -->
         <div class="col-md-4">
-            <a th:href="@{/admin/vendas}"
-               class="text-decoration-none text-dark">
+            <a th:href="@{/admin/vendas/pendentes}" class="text-decoration-none">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">⏳</div>
 
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h6 class="text-muted">Pedidos pendentes</h6>
+                    <div class="stat-label">Pedidos pendentes</div>
 
-                        <h2 class="text-warning"
-                            th:text="${pedidosPendentes}">0</h2>
+                    <div class="stat-number destaque"
+                         th:text="${pedidosPendentes}">0</div>
 
-                        <span class="text-primary">
-                            Ver pedidos pendentes →
-                        </span>
-                    </div>
+                    <span class="stat-link">
+                        Ver pedidos pendentes →
+                    </span>
                 </div>
             </a>
         </div>
 
-        <!-- TOTAL DE VENDAS -->
+        <!-- TOTAL EM VENDAS -->
         <div class="col-md-4">
-            <a th:href="@{/admin/vendas}"
-               class="text-decoration-none text-dark">
+            <a th:href="@{/admin/vendas/historico}" class="text-decoration-none">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">💰</div>
 
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <h6 class="text-muted">Total em pedidos</h6>
+                    <div class="stat-label">Total em pedidos</div>
 
-                        <h2 class="text-success">
-                            R$
-                            <span th:text="${#numbers.formatDecimal(totalVendas, 1, 'POINT', 2, 'COMMA')}">
-                                0,00
-                            </span>
-                        </h2>
-
-                        <span class="text-primary">
-                            Consultar vendas →
+                    <div class="stat-number destaque">
+                        R$
+                        <span th:text="${#numbers.formatDecimal(totalVendas, 1, 'POINT', 2, 'COMMA')}">
+                            0,00
                         </span>
                     </div>
+
+                    <span class="stat-link">
+                        Consultar histórico de vendas →
+                    </span>
                 </div>
             </a>
         </div>
 
     </div>
 
-    <!-- ====================================== -->
     <!-- ÚLTIMOS PEDIDOS -->
-    <!-- ====================================== -->
+    <section class="dashboard-panel mb-4">
 
-    <div class="card shadow-sm mb-4">
-
-        <div class="card-header bg-white d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Últimos pedidos</h5>
+        <div class="dashboard-panel-header">
+            <h5>📋 Últimos pedidos</h5>
 
             <a th:href="@{/admin/vendas}"
-               class="btn btn-sm btn-primary">
+               class="btn btn-dashboard btn-sm px-3">
                 Ver todos
             </a>
         </div>
 
-        <div class="card-body">
+        <div class="dashboard-panel-body">
 
             <div class="table-responsive">
 
-                <table class="table table-hover align-middle">
+                <table class="table dashboard-table align-middle">
 
                     <thead>
                     <tr>
@@ -134,7 +437,8 @@
 
                     <tr th:each="pedido : ${ultimosPedidos}">
 
-                        <td th:text="${'#' + pedido.id}">#1</td>
+                        <td class="fw-bold"
+                            th:text="${'#' + pedido.id}">#1</td>
 
                         <td th:text="${pedido.cliente.nome}">
                             Nome do cliente
@@ -144,7 +448,7 @@
                             27/11/2026
                         </td>
 
-                        <td>
+                        <td class="fw-semibold">
                             R$
                             <span th:text="${#numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}">
                                 0,00
@@ -152,42 +456,49 @@
                         </td>
 
                         <td>
-                            <span class="badge bg-warning text-dark"
+
+                            <span class="badge-status status-pendente"
                                   th:if="${pedido.status.name() == 'PENDENTE'}">
                                 Pendente
                             </span>
 
-                            <span class="badge bg-info text-dark"
+                            <span class="badge-status status-preparacao"
                                   th:if="${pedido.status.name() == 'EM_PREPARACAO'}">
                                 Em preparação
                             </span>
 
-                            <span class="badge bg-primary"
+                            <span class="badge-status status-pronto"
                                   th:if="${pedido.status.name() == 'PRONTO'}">
                                 Pronto
                             </span>
 
-                            <span class="badge bg-info text-dark"
+                            <span class="badge-status status-entrega"
                                   th:if="${pedido.status.name() == 'SAIU_PARA_ENTREGA'}">
                                 Saiu para entrega
                             </span>
 
-                            <span class="badge bg-success"
+                            <span class="badge-status status-entregue"
                                   th:if="${pedido.status.name() == 'ENTREGUE'}">
                                 Entregue
                             </span>
 
-                            <span class="badge bg-danger"
+                            <span class="badge-status status-cancelado"
                                   th:if="${pedido.status.name() == 'CANCELADO'}">
                                 Cancelado
                             </span>
+
                         </td>
 
                     </tr>
 
                     <tr th:if="${#lists.isEmpty(ultimosPedidos)}">
-                        <td colspan="5" class="text-center text-muted py-4">
-                            Nenhum pedido cadastrado.
+                        <td colspan="5" class="empty-orders">
+                            <div style="font-size: 2rem;">📦</div>
+                            <strong>Nenhum pedido cadastrado.</strong>
+                            <p class="mb-0 mt-1">
+                                Quando os clientes realizarem pedidos,
+                                eles aparecerão aqui.
+                            </p>
                         </td>
                     </tr>
 
@@ -198,90 +509,95 @@
             </div>
 
         </div>
-    </div>
+    </section>
 
-    <!-- ====================================== -->
-    <!-- ALERTA DE ESTOQUE -->
-    <!-- ====================================== -->
+    <!-- CONTROLE DE ESTOQUE -->
+    <section class="stock-panel mb-4">
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
 
             <div>
-                <h5>Controle de estoque</h5>
-                <p class="text-muted mb-0">
-                    Consulte os produtos e atualize as quantidades disponíveis.
-                    Na próxima etapa vamos destacar automaticamente os produtos
-                    com estoque baixo.
+                <h5>📦 Controle de estoque</h5>
+
+                <p>
+                    Consulte os produtos cadastrados e atualize as quantidades
+                    disponíveis na padaria.
                 </p>
             </div>
 
-            <a th:href="@{/produtos}" class="btn btn-warning">
+            <a th:href="@{/produtos}"
+               class="btn btn-dashboard px-4">
                 Ver estoque e produtos
             </a>
 
         </div>
-    </div>
 
-    <!-- ====================================== -->
+    </section>
+
     <!-- GERENCIAMENTO -->
-    <!-- ====================================== -->
+    <h4 class="dashboard-section-title mt-4">
+        Gerenciamento do sistema
+    </h4>
 
-    <h4 class="mb-3">Gerenciamento do sistema</h4>
-
-    <div class="row g-3">
+    <div class="row g-3 mb-4">
 
         <!-- FUNCIONÁRIOS -->
         <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Funcionários</h5>
+            <div class="dashboard-card management-card">
 
-                    <p class="card-text text-muted">
-                        Cadastre, consulte e gerencie os funcionários da padaria.
-                    </p>
+                <div class="management-icon">👥</div>
 
-                    <a th:href="@{/admin/funcionarios}"
-                       class="btn btn-primary">
-                        Gerenciar funcionários
-                    </a>
-                </div>
+                <h5>Funcionários</h5>
+
+                <p>
+                    Cadastre, consulte e gerencie os funcionários da padaria.
+                </p>
+
+                <a th:href="@{/admin/funcionarios}"
+                   class="btn btn-dashboard-outline w-100">
+                    Gerenciar funcionários
+                </a>
+
             </div>
         </div>
 
         <!-- PRODUTOS -->
         <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Produtos</h5>
+            <div class="dashboard-card management-card">
 
-                    <p class="card-text text-muted">
-                        Cadastre, consulte, edite e gerencie os produtos da loja.
-                    </p>
+                <div class="management-icon">🥐</div>
 
-                    <a th:href="@{/produtos}"
-                       class="btn btn-primary">
-                        Gerenciar produtos
-                    </a>
-                </div>
+                <h5>Produtos</h5>
+
+                <p>
+                    Cadastre, consulte, edite e gerencie os produtos da loja.
+                </p>
+
+                <a th:href="@{/produtos}"
+                   class="btn btn-dashboard-outline w-100">
+                    Gerenciar produtos
+                </a>
+
             </div>
         </div>
 
         <!-- CLIENTES -->
         <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Clientes</h5>
+            <div class="dashboard-card management-card">
 
-                    <p class="card-text text-muted">
-                        Consulte, cadastre e gerencie os clientes da padaria.
-                    </p>
+                <div class="management-icon">🧑‍🤝‍🧑</div>
 
-                    <a th:href="@{/admin/clientes}"
-                       class="btn btn-primary">
-                        Gerenciar clientes
-                    </a>
-                </div>
+                <h5>Clientes</h5>
+
+                <p>
+                    Consulte, cadastre e gerencie os clientes da padaria.
+                </p>
+
+                <a th:href="@{/admin/clientes}"
+                   class="btn btn-dashboard-outline w-100">
+                    Gerenciar clientes
+                </a>
+
             </div>
         </div>
 

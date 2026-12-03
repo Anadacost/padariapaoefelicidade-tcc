@@ -3,13 +3,24 @@ package senai499.com.br.paoefelicidade.repository;
 
 import java.util.List;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import senai499.com.br.paoefelicidade.model.ItensPedidoModel;
+import senai499.com.br.paoefelicidade.model.StatusPedidos;
 
 @Repository
-public interface ItensPedidoRepository extends JpaRepository<ItensPedidoModel, Long> {
+public interface ItensPedidoRepository
+        extends JpaRepository<ItensPedidoModel, Long> {
 
-    List<ItensPedidoModel> findByPedido_Id(Long pedidoId);
+    @EntityGraph(attributePaths = {
+            "produto",
+            "pedido",
+            "pedido.cliente"
+    })
+    List<ItensPedidoModel>
+    findByPedido_StatusNotOrderByPedido_DataPedidoDesc(
+            StatusPedidos status
+    );
 }

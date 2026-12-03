@@ -8,77 +8,333 @@
 
     <title>Funcionários | Pão e Felicidade</title>
 
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .funcionarios-header {
+            background: linear-gradient(120deg, #59382D, #8B6250);
+            color: #FFFDF8;
+            padding: 30px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 16px rgba(89, 56, 45, 0.12);
+        }
+
+        .funcionarios-header h1 {
+            font-weight: 700;
+        }
+
+        .funcionarios-header p {
+            color: #F3EBDD;
+            margin-bottom: 0;
+        }
+
+        .funcionarios-panel {
+            background: #FFFDF8;
+            border: 1px solid #E5D7C5;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(73, 55, 45, 0.06);
+            overflow: hidden;
+        }
+
+        .funcionarios-panel-header {
+            padding: 19px 22px;
+            border-bottom: 1px solid #E9DDCC;
+        }
+
+        .funcionarios-panel-header h5 {
+            color: #59382D;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .funcionarios-panel-body {
+            padding: 22px;
+        }
+
+        .funcionarios-table thead th {
+            background: #F3EBDD;
+            color: #59382D;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 14px;
+            white-space: nowrap;
+            border-bottom: 1px solid #E5D7C5;
+        }
+
+        .funcionarios-table tbody td {
+            color: #49372D;
+            padding: 14px;
+            vertical-align: middle;
+        }
+
+        .funcionarios-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .funcionarios-table tbody tr:hover {
+            background: #FCF8F1;
+        }
+
+        .btn-padrao {
+            background: #704735;
+            color: #FFFDF8;
+            border: 1px solid #704735;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-padrao:hover {
+            background: #59382D;
+            color: #FFFDF8;
+            border-color: #59382D;
+            transform: translateY(-2px);
+        }
+
+        .btn-padrao:active {
+            transform: scale(0.97);
+        }
+
+        .btn-padrao-outline {
+            background: transparent;
+            color: #704735;
+            border: 1px solid #B77B4B;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-padrao-outline:hover {
+            background: #F3EBDD;
+            color: #59382D;
+        }
+
+        .btn-detalhes {
+            background: #E9DDCC;
+            color: #59382D;
+            border: 1px solid #E9DDCC;
+        }
+
+        .btn-detalhes:hover {
+            background: #DCC8B0;
+            color: #59382D;
+        }
+
+        .btn-editar {
+            background: #F3EBDD;
+            color: #80551F;
+            border: 1px solid #E6BD85;
+        }
+
+        .btn-editar:hover {
+            background: #E6BD85;
+            color: #59382D;
+        }
+
+        .btn-inativar {
+            background: #F3DAD5;
+            color: #923F32;
+            border: 1px solid #E9BEB5;
+        }
+
+        .btn-inativar:hover {
+            background: #E9BEB5;
+            color: #702D24;
+        }
+
+        .btn-reativar {
+            background: #E7E0D7;
+            color: #59382D;
+            border: 1px solid #D5C7B8;
+        }
+
+        .btn-reativar:hover {
+            background: #D5C7B8;
+            color: #49372D;
+        }
+
+        .status-funcionario {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .status-ativo {
+            background: #E7E0D7;
+            color: #59382D;
+        }
+
+        .status-inativo {
+            background: #F3DAD5;
+            color: #923F32;
+        }
+
+        .funcionario-vazio {
+            padding: 35px 15px !important;
+            color: #806B5D;
+        }
+
+        .form-control {
+            border-color: #E5D7C5;
+            border-radius: 9px;
+            padding: 10px 13px;
+        }
+
+        .form-control:focus {
+            border-color: #B77B4B;
+            box-shadow: 0 0 0 0.2rem rgba(183, 123, 75, 0.16);
+        }
+
+        .alert {
+            border-radius: 10px;
+            animation: aparecerSuave 0.35s ease;
+        }
+
+        @media (max-width: 768px) {
+            .funcionarios-header {
+                padding: 23px 19px;
+            }
+
+            .funcionarios-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .funcionarios-panel-body {
+                padding: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .funcionarios-table tbody tr,
+            .btn-padrao,
+            .btn-padrao-outline {
+                transition: none;
+            }
+
+            .btn-padrao:hover {
+                transform: none;
+            }
+
+            .alert {
+                animation: none;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
+<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
 <main class="container py-4">
 
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-            <h1 class="h3">Funcionários</h1>
-            <p class="text-muted">
-                Consulte e gerencie os funcionários da padaria.
-            </p>
+    <!-- CABEÇALHO -->
+    <section class="funcionarios-header">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <h1 class="h3 mb-2">👥 Funcionários</h1>
+
+                <p>
+                    Consulte e gerencie os funcionários da padaria.
+                </p>
+            </div>
+
+            <a th:href="@{/admin/funcionarios/novo}"
+               class="btn btn-light fw-semibold">
+                + Adicionar funcionário
+            </a>
+
         </div>
 
-        <a th:href="@{/admin/funcionarios/novo}"
-           class="btn btn-primary">
-            + Adicionar funcionário
-        </a>
+    </section>
+
+    <!-- MENSAGENS -->
+    <div th:if="${sucesso}"
+         class="alert alert-success"
+         role="alert"
+         th:text="${sucesso}">
     </div>
 
-    <div th:if="${sucesso}" class="alert alert-success"
-         th:text="${sucesso}"></div>
-
-    <div th:if="${erro}" class="alert alert-danger"
-         th:text="${erro}"></div>
+    <div th:if="${erro}"
+         class="alert alert-danger"
+         role="alert"
+         th:text="${erro}">
+    </div>
 
     <!-- PESQUISA -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-body">
+    <section class="funcionarios-panel mb-4">
+
+        <div class="funcionarios-panel-header">
+            <h5>🔎 Pesquisar funcionários</h5>
+        </div>
+
+        <div class="funcionarios-panel-body">
 
             <form th:action="@{/admin/funcionarios}"
                   method="get"
-                  class="row g-2">
+                  class="row g-3 align-items-end">
 
                 <div class="col-md-9">
+                    <label for="busca" class="form-label fw-semibold">
+                        Nome, CPF ou cargo
+                    </label>
+
                     <input type="text"
+                           id="busca"
                            name="busca"
                            class="form-control"
-                           placeholder="Pesquisar por nome, CPF ou cargo..."
+                           placeholder="Digite o nome, CPF ou cargo..."
                            th:value="${busca}">
                 </div>
 
                 <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary w-100">
+
+                    <button type="submit"
+                            class="btn btn-padrao flex-grow-1">
                         Pesquisar
                     </button>
 
                     <a th:href="@{/admin/funcionarios}"
-                       class="btn btn-outline-secondary">
+                       class="btn btn-padrao-outline">
                         Limpar
                     </a>
+
                 </div>
 
             </form>
 
         </div>
-    </div>
+
+    </section>
 
     <!-- LISTAGEM -->
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <section class="funcionarios-panel">
+
+        <div class="funcionarios-panel-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <h5>Lista de funcionários</h5>
+
+            <span class="text-muted small">
+                Funcionários cadastrados no sistema
+            </span>
+
+        </div>
+
+        <div class="funcionarios-panel-body">
 
             <div class="table-responsive">
 
-                <table class="table table-hover align-middle">
+                <table class="table funcionarios-table align-middle">
 
-                    <thead class="table-light">
+                    <thead>
                     <tr>
                         <th>ID</th>
                         <th>Nome</th>
@@ -94,44 +350,56 @@
 
                     <tr th:each="funcionario : ${funcionarios}">
 
-                        <td th:text="${funcionario.id}"></td>
-
-                        <td th:text="${funcionario.nome}"></td>
-
-                        <td th:text="${funcionario.cpf}"></td>
-
-                        <td th:text="${funcionario.cargo}"></td>
-
-                        <td th:text="${funcionario.telefone}"></td>
-
-                        <td>
-                                <span th:if="${funcionario.ativo}"
-                                      class="badge bg-success">
-                                    Ativo
-                                </span>
-
-                            <span th:unless="${funcionario.ativo}"
-                                  class="badge bg-danger">
-                                    Inativo
-                                </span>
+                        <td class="fw-semibold"
+                            th:text="${funcionario.id}">
                         </td>
 
+                        <td class="fw-semibold"
+                            th:text="${funcionario.nome}">
+                        </td>
+
+                        <td th:text="${funcionario.cpf}">
+                        </td>
+
+                        <td th:text="${funcionario.cargo}">
+                        </td>
+
+                        <td th:text="${funcionario.telefone}">
+                        </td>
+
+                        <!-- STATUS -->
                         <td>
+
+                            <span th:if="${funcionario.ativo}"
+                                  class="status-funcionario status-ativo">
+                                ● Ativo
+                            </span>
+
+                            <span th:unless="${funcionario.ativo}"
+                                  class="status-funcionario status-inativo">
+                                ● Inativo
+                            </span>
+
+                        </td>
+
+                        <!-- AÇÕES -->
+                        <td>
+
                             <div class="d-flex flex-wrap gap-1">
 
                                 <!-- DETALHES -->
                                 <a th:href="@{/admin/funcionarios/detalhes/{id}(id=${funcionario.id})}"
-                                   class="btn btn-sm btn-info">
+                                   class="btn btn-sm btn-detalhes">
                                     Detalhes
                                 </a>
 
                                 <!-- EDITAR -->
                                 <a th:href="@{/admin/funcionarios/editar/{id}(id=${funcionario.id})}"
-                                   class="btn btn-sm btn-warning">
+                                   class="btn btn-sm btn-editar">
                                     Editar
                                 </a>
 
-                                <!-- DESATIVAR -->
+                                <!-- INATIVAR -->
                                 <form th:if="${funcionario.ativo}"
                                       th:action="@{/admin/funcionarios/desativar/{id}(id=${funcionario.id})}"
                                       method="post">
@@ -141,10 +409,11 @@
                                            th:value="${_csrf.token}">
 
                                     <button type="submit"
-                                            class="btn btn-sm btn-danger"
+                                            class="btn btn-sm btn-inativar"
                                             onclick="return confirm('Deseja desativar este funcionário?')">
                                         Inativar
                                     </button>
+
                                 </form>
 
                                 <!-- REATIVAR -->
@@ -157,20 +426,33 @@
                                            th:value="${_csrf.token}">
 
                                     <button type="submit"
-                                            class="btn btn-sm btn-success">
+                                            class="btn btn-sm btn-reativar">
                                         Reativar
                                     </button>
+
                                 </form>
 
                             </div>
+
                         </td>
 
                     </tr>
 
+                    <!-- LISTA VAZIA -->
                     <tr th:if="${#lists.isEmpty(funcionarios)}">
-                        <td colspan="7" class="text-center text-muted py-4">
-                            Nenhum funcionário encontrado.
+
+                        <td colspan="7" class="text-center funcionario-vazio">
+
+                            <div style="font-size: 2rem;">👥</div>
+
+                            <strong>Nenhum funcionário encontrado.</strong>
+
+                            <p class="mb-0 mt-1">
+                                Verifique a pesquisa ou cadastre um novo funcionário.
+                            </p>
+
                         </td>
+
                     </tr>
 
                     </tbody>
@@ -178,18 +460,24 @@
                 </table>
 
             </div>
-        </div>
-    </div>
 
+        </div>
+
+    </section>
+
+    <!-- VOLTAR -->
     <div class="mt-4">
+
         <a th:href="@{/dashboard}"
-           class="btn btn-outline-secondary">
-            Voltar ao Dashboard
+           class="btn btn-padrao-outline">
+            ← Voltar ao Dashboard
         </a>
+
     </div>
 
 </main>
 
+<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>

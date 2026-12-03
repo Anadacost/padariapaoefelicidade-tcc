@@ -1,19 +1,34 @@
 
 /* =========================================
-   CONFIGURAÇÕES GERAIS
+   PÃO & FELICIDADE
+   IDENTIDADE VISUAL PROFISSIONAL
 ========================================= */
 
 :root {
-    --marrom-escuro: #4b2c20;
-    --marrom: #63301f;
-    --marrom-claro: #7c432e;
-    --dourado: #f4c56b;
-    --creme: #f8f1e7;
-    --branco: #fffdf8;
-    --texto: #4b2c20;
-    --borda: #ead7c2;
+    --marrom-escuro: #59382D;
+    --marrom: #704735;
+    --marrom-claro: #8B6250;
+    --caramelo: #B77B4B;
+    --dourado: #C58B55;
+    --dourado-claro: #E6BD85;
+    --creme: #F3EBDD;
+    --branco: #FFFDF8;
+    --bege: #E9DDCC;
+    --texto: #49372D;
+    --texto-suave: #79685D;
+    --borda: #E5D7C5;
+    --sucesso: #71805A;
+    --erro: #A34D42;
+
     --sombra: 0 5px 18px rgba(75, 44, 32, 0.10);
+    --sombra-forte: 0 12px 30px rgba(75, 44, 32, 0.16);
+
+    --transicao: 0.3s ease;
 }
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
 
 * {
     margin: 0;
@@ -30,11 +45,13 @@ body {
     background-color: var(--creme);
     color: var(--texto);
     line-height: 1.6;
+    animation: entradaPagina 0.55s ease both;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+    transition: color var(--transicao);
 }
 
 img {
@@ -53,6 +70,76 @@ textarea {
     width: 90%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+/* =========================================
+   ANIMAÇÕES DE PÁGINA
+========================================= */
+
+@keyframes entradaPagina {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerSuave {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes subirSuave {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Transição entre páginas em navegadores compatíveis */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: 0.2s ease both sairPagina;
+}
+
+::view-transition-new(root) {
+    animation: 0.35s ease both entrarPagina;
+}
+
+@keyframes sairPagina {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes entrarPagina {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =========================================
@@ -82,7 +169,7 @@ textarea {
 }
 
 .section-heading p {
-    color: #765f51;
+    color: var(--texto-suave);
     font-size: 16px;
 }
 
@@ -120,7 +207,7 @@ textarea {
 }
 
 .logo-area:hover {
-    color: var(--dourado);
+    color: var(--dourado-claro);
 }
 
 .logo-icon {
@@ -135,7 +222,7 @@ textarea {
 
 .logo-text span {
     font-size: 12px;
-    color: var(--dourado);
+    color: var(--dourado-claro);
 }
 
 /* =========================================
@@ -152,15 +239,16 @@ textarea {
     color: white;
     font-size: 14px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: var(--transicao);
 }
 
 .menu a:hover {
-    color: var(--dourado);
+    color: var(--dourado-claro);
+    transform: translateY(-2px);
 }
 
 /* =========================================
-   BOTÕES
+   BOTÕES PERSONALIZADOS
 ========================================= */
 
 .btn-principal,
@@ -168,10 +256,10 @@ textarea {
 .btn-secundario {
     display: inline-block;
     padding: 12px 25px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-weight: bold;
     text-align: center;
-    transition: 0.3s;
+    transition: all var(--transicao);
     cursor: pointer;
 }
 
@@ -182,21 +270,24 @@ textarea {
 }
 
 .btn-principal:hover {
-    background-color: #e9b44e;
-    border-color: #e9b44e;
-    color: var(--marrom-escuro);
-    transform: translateY(-2px);
+    background-color: var(--caramelo);
+    border-color: var(--caramelo);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
 }
 
 .btn-login {
     background-color: var(--dourado);
     color: var(--marrom-escuro);
     padding: 10px 18px;
+    border: 1px solid var(--dourado);
 }
 
 .btn-login:hover {
-    background-color: white;
+    background-color: var(--branco);
     color: var(--marrom);
+    transform: translateY(-2px);
 }
 
 .btn-secundario {
@@ -207,6 +298,67 @@ textarea {
 
 .btn-secundario:hover {
     background-color: var(--marrom);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   BOTÕES BOOTSTRAP
+========================================= */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            background-color 0.25s ease,
+            color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(75, 44, 32, 0.13);
+}
+
+.btn:active {
+    transform: scale(0.96);
+    box-shadow: none;
+}
+
+.btn-primary {
+    background-color: var(--marrom);
+    border-color: var(--marrom);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--marrom-escuro);
+    border-color: var(--marrom-escuro);
+    color: white;
+}
+
+.btn-outline-primary {
+    color: var(--marrom);
+    border-color: var(--marrom);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--marrom);
+    border-color: var(--marrom);
+    color: white;
+}
+
+.btn-warning {
+    background-color: var(--dourado);
+    border-color: var(--dourado);
+    color: var(--marrom-escuro);
+}
+
+.btn-warning:hover {
+    background-color: var(--caramelo);
+    border-color: var(--caramelo);
     color: white;
 }
 
@@ -222,14 +374,179 @@ textarea {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: var(--sombra);
-    transition: 0.3s;
+    transition: all var(--transicao);
 }
 
 .produto-card:hover,
 .servico-card:hover,
 .card-padrao:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(75, 44, 32, 0.15);
+    box-shadow: var(--sombra-forte);
+}
+
+/* Cards Bootstrap */
+
+.card {
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background-color: var(--branco);
+    box-shadow: var(--sombra);
+    transition: box-shadow var(--transicao);
+}
+
+.card:hover {
+    box-shadow: var(--sombra-forte);
+}
+
+.card-header {
+    background-color: var(--creme);
+    border-bottom: 1px solid var(--borda);
+    color: var(--marrom-escuro);
+    font-weight: bold;
+}
+
+.card-footer {
+    background-color: var(--creme);
+    border-top: 1px solid var(--borda);
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+.form-label {
+    color: var(--marrom-escuro);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: var(--texto);
+    padding: 10px 13px;
+    transition: all var(--transicao);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 0.2rem rgba(197, 139, 85, 0.18);
+    background-color: white;
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #A99A8D;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* =========================================
+   TABELAS
+========================================= */
+
+.table {
+    color: var(--texto);
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: var(--creme);
+    color: var(--marrom-escuro);
+    font-weight: bold;
+    border-bottom: 2px solid var(--borda);
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #F8F0E5;
+}
+
+.table td,
+.table th {
+    border-color: var(--borda);
+    padding: 13px 12px;
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
+.badge {
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-weight: 600;
+}
+
+.badge.bg-success {
+    background-color: #71805A !important;
+}
+
+.badge.bg-secondary {
+    background-color: #8C8177 !important;
+}
+
+/* =========================================
+   ALERTAS
+========================================= */
+
+.alert {
+    border-radius: 10px;
+    border: 1px solid transparent;
+    animation: subirSuave 0.4s ease both;
+}
+
+.alert-success {
+    background-color: #F0F1E8;
+    color: #52613E;
+    border-color: #D9DFC9;
+}
+
+.alert-danger {
+    background-color: #F8EAE7;
+    color: #963F36;
+    border-color: #EBCAC4;
+}
+
+.alert-warning {
+    background-color: #FFF3DC;
+    color: #795528;
+    border-color: #EED8AA;
+}
+
+.alert-info {
+    background-color: #F0EAE2;
+    color: var(--marrom);
+    border-color: var(--borda);
+}
+
+/* =========================================
+   LINKS E ÍCONES
+========================================= */
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 3px;
+}
+
+i,
+.icon {
+    transition: transform var(--transicao);
 }
 
 /* =========================================
@@ -256,7 +573,7 @@ textarea {
 }
 
 .footer-brand p {
-    color: var(--dourado);
+    color: var(--dourado-claro);
 }
 
 .footer-links {
@@ -267,7 +584,7 @@ textarea {
 
 .footer-links h3 {
     font-size: 17px;
-    color: var(--dourado);
+    color: var(--dourado-claro);
     margin-bottom: 8px;
 }
 
@@ -277,7 +594,8 @@ textarea {
 }
 
 .footer-links a:hover {
-    color: var(--dourado);
+    color: var(--dourado-claro);
+    transform: translateX(4px);
 }
 
 .footer-bottom {
@@ -288,7 +606,163 @@ textarea {
 }
 
 /* =========================================
-   RESPONSIVIDADE GERAL
+   MENU DO PÃO E FELICIDADE
+========================================= */
+
+.menu-padrao {
+    background-color: var(--marrom);
+    padding: 12px 0;
+    box-shadow: var(--sombra);
+}
+
+.logo-padrao {
+    display: flex;
+    flex-direction: column;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: white;
+}
+
+.logo-padrao small {
+    color: var(--dourado-claro);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.menu-padrao .navbar-nav {
+    gap: 10px;
+}
+
+.menu-padrao .nav-link {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all var(--transicao);
+}
+
+.menu-padrao .nav-link:hover,
+.menu-padrao .nav-link:focus {
+    color: var(--dourado-claro);
+    transform: translateY(-2px);
+}
+
+.menu-padrao .nav-link.active {
+    color: var(--dourado-claro);
+}
+
+.btn-login-menu {
+    background-color: var(--dourado);
+    color: var(--marrom-escuro);
+    border: 1px solid var(--dourado);
+    font-weight: bold;
+    border-radius: 8px;
+    transition: all var(--transicao);
+}
+
+.btn-login-menu:hover {
+    background-color: white;
+    color: var(--marrom);
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   FOOTER DO PÃO E FELICIDADE
+========================================= */
+
+.footer-padrao {
+    background-color: var(--marrom);
+    color: white;
+    padding: 40px 0 0;
+}
+
+.footer-conteudo {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 30px;
+}
+
+.footer-conteudo h4 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.footer-conteudo h5 {
+    color: var(--dourado-claro);
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.footer-conteudo p {
+    color: var(--dourado-claro);
+}
+
+.footer-conteudo a {
+    display: block;
+    color: white;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: all var(--transicao);
+}
+
+.footer-conteudo a:hover {
+    color: var(--dourado-claro);
+    transform: translateX(4px);
+}
+
+.footer-final {
+    text-align: center;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 13px;
+}
+
+/* =========================================
+   ELEMENTOS GERAIS BOOTSTRAP
+========================================= */
+
+.dropdown-menu {
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    box-shadow: var(--sombra-forte);
+    padding: 8px;
+}
+
+.dropdown-item {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--creme);
+    color: var(--marrom);
+}
+
+.pagination .page-link {
+    color: var(--marrom);
+    border-color: var(--borda);
+    transition: all var(--transicao);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--creme);
+    border-color: var(--dourado);
+}
+
+.pagination .active .page-link {
+    background-color: var(--marrom);
+    border-color: var(--marrom);
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVIDADE
 ========================================= */
 
 @media (max-width: 900px) {
@@ -306,6 +780,10 @@ textarea {
     }
 
     .footer-content {
+        flex-wrap: wrap;
+    }
+
+    .footer-conteudo {
         flex-wrap: wrap;
     }
 }
@@ -337,127 +815,42 @@ textarea {
         gap: 25px;
     }
 
-    .btn-principal,
-    .btn-secundario {
-        padding: 10px 18px;
-    }
-}
-
-
-
-/* =========================================
-   MENU DO PÃO E FELICIDADE
-========================================= */
-
-.menu-padrao {
-    background-color: var(--marrom);
-    padding: 12px 0;
-    box-shadow: var(--sombra);
-}
-
-.logo-padrao {
-    display: flex;
-    flex-direction: column;
-    font-family: Georgia, serif;
-    font-size: 21px;
-    font-weight: bold;
-    line-height: 1.2;
-}
-
-.logo-padrao small {
-    color: var(--dourado);
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: normal;
-}
-
-.menu-padrao .navbar-nav {
-    gap: 10px;
-}
-
-.menu-padrao .nav-link {
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.menu-padrao .nav-link:hover {
-    color: var(--dourado);
-}
-
-.btn-login-menu {
-    background-color: var(--dourado);
-    color: var(--marrom-escuro);
-    border: 1px solid var(--dourado);
-    font-weight: bold;
-}
-
-.btn-login-menu:hover {
-    background-color: white;
-    color: var(--marrom);
-    border-color: white;
-}
-
-/* =========================================
-   FOOTER DO PÃO E FELICIDADE
-========================================= */
-
-.footer-padrao {
-    background-color: var(--marrom);
-    color: white;
-    padding: 40px 0 0;
-}
-
-.footer-conteudo {
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
-    padding-bottom: 30px;
-}
-
-.footer-conteudo h4 {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    margin-bottom: 10px;
-}
-
-.footer-conteudo h5 {
-    color: var(--dourado);
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.footer-conteudo p {
-    color: var(--dourado);
-}
-
-.footer-conteudo a {
-    display: block;
-    color: white;
-    margin-bottom: 7px;
-    font-size: 14px;
-}
-
-.footer-conteudo a:hover {
-    color: var(--dourado);
-}
-
-.footer-final {
-    text-align: center;
-    padding: 18px 0;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    font-size: 13px;
-}
-
-@media (max-width: 600px) {
-
     .footer-conteudo {
         flex-direction: column;
         gap: 25px;
     }
 
+    .btn-principal,
+    .btn-secundario {
+        padding: 10px 18px;
+    }
+
     .logo-padrao {
         font-size: 18px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+   RESPEITAR MOVIMENTOS REDUZIDOS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    @view-transition {
+        navigation: none;
     }
 }

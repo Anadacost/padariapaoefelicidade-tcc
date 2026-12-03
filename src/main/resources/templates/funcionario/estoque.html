@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Consultar Estoque | Pão & Felicidade</title>
+
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Consultar estoque</h2>
+            <p class="text-muted mb-0">
+                Consulte a quantidade disponível dos produtos.
+            </p>
+        </div>
+
+        <a th:href="@{/funcionario}" class="btn btn-outline-secondary">
+            Voltar ao painel
+        </a>
+    </div>
+
+    <!-- AVISO DE ESTOQUE BAIXO -->
+    <div th:if="${not #lists.isEmpty(produtosEstoqueBaixo)}"
+         class="alert alert-warning mb-4">
+
+        <h5 class="alert-heading">
+            Atenção! Estoque baixo
+        </h5>
+
+        <p>
+            Os seguintes produtos estão com menos de 10 unidades.
+            Por favor, avise o administrador para que ele possa verificar
+            a necessidade de reposição:
+        </p>
+
+        <ul class="mb-0">
+            <li th:each="produto : ${produtosEstoqueBaixo}">
+                <strong th:text="${produto.nome}"></strong>:
+                <span th:text="${produto.quantidadeEstoque}"></span>
+                unidade(s) disponível(is).
+            </li>
+        </ul>
+    </div>
+
+    <div th:if="${#lists.isEmpty(produtos)}"
+         class="alert alert-info">
+        Nenhum produto ativo cadastrado no momento.
+    </div>
+
+    <!-- TABELA DE ESTOQUE -->
+    <div class="card shadow-sm" th:unless="${#lists.isEmpty(produtos)}">
+
+        <div class="card-header">
+            <h5 class="mb-0">Produtos em estoque</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Quantidade disponível</th>
+                        <th>Situação</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="produto : ${produtos}">
+
+                        <td th:text="${produto.nome}"></td>
+
+                        <td th:text="${produto.categoria}"></td>
+
+                        <td th:text="${produto.quantidadeEstoque}"></td>
+
+                        <td>
+                                    <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque < 10}"
+                                          class="badge bg-warning text-dark">
+                                        Estoque baixo
+                                    </span>
+
+                            <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque >= 10}"
+                                  class="badge bg-success">
+                                        Estoque normal
+                                    </span>
+                        </td>
+
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <p class="text-muted mt-3">
+        Esta tela é somente para consulta. O funcionário deve comunicar
+        o administrador quando identificar produtos com estoque baixo.
+    </p>
+
+</div>
+
+<script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

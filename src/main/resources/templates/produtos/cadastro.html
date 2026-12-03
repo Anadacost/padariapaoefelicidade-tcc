@@ -1,5 +1,8 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -15,10 +18,8 @@
 
 <body class="bg-light">
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<!-- CONTEÚDO PRINCIPAL -->
 <main class="container py-4">
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
@@ -34,14 +35,12 @@
         </a>
     </div>
 
-    <!-- MENSAGENS -->
-    <div th:if="${sucesso}" class="alert alert-success" role="alert"
+    <div th:if="${sucesso}" class="alert alert-success"
          th:text="${sucesso}"></div>
 
-    <div th:if="${erro}" class="alert alert-danger" role="alert"
+    <div th:if="${erro}" class="alert alert-danger"
          th:text="${erro}"></div>
 
-    <!-- FORMULÁRIO -->
     <div class="card shadow-sm border-0">
         <div class="card-body p-4">
 
@@ -50,14 +49,12 @@
                   method="post"
                   enctype="multipart/form-data">
 
-                <!-- TOKEN DE SEGURANÇA -->
                 <input type="hidden"
                        th:name="${_csrf.parameterName}"
                        th:value="${_csrf.token}">
 
                 <div class="row g-3">
 
-                    <!-- NOME -->
                     <div class="col-md-8">
                         <label for="nome" class="form-label fw-semibold">
                             Nome do produto *
@@ -72,7 +69,6 @@
                                required>
                     </div>
 
-                    <!-- CATEGORIA -->
                     <div class="col-md-4">
                         <label for="categoria" class="form-label fw-semibold">
                             Categoria *
@@ -91,11 +87,9 @@
                             <option value="Lanches">Lanches</option>
                             <option value="Confeitaria">Confeitaria</option>
                             <option value="Outros">Outros</option>
-
                         </select>
                     </div>
 
-                    <!-- DESCRIÇÃO -->
                     <div class="col-12">
                         <label for="descricao" class="form-label fw-semibold">
                             Descrição
@@ -109,7 +103,6 @@
                                   placeholder="Descreva as características do produto..."></textarea>
                     </div>
 
-                    <!-- PREÇO -->
                     <div class="col-md-4">
                         <label for="preco" class="form-label fw-semibold">
                             Preço (R$) *
@@ -121,13 +114,16 @@
                                th:field="*{preco}"
                                min="0.01"
                                step="0.01"
-                               placeholder="0,00"
+                               placeholder="0.00"
                                required>
                     </div>
 
-                    <!-- ESTOQUE -->
-                    <div class="col-md-4">
-                        <label for="quantidadeEstoque" class="form-label fw-semibold">
+                    <!-- ESTOQUE: SOMENTE ADMIN -->
+                    <div class="col-md-4"
+                         sec:authorize="hasRole('ADMIN')">
+
+                        <label for="quantidadeEstoque"
+                               class="form-label fw-semibold">
                             Quantidade em estoque *
                         </label>
 
@@ -141,10 +137,23 @@
                                required>
                     </div>
 
-                    <!-- IMAGEM -->
-                    <!-- UPLOAD DA IMAGEM -->
+                    <!-- AVISO PARA FUNCIONÁRIO -->
+                    <div class="col-md-4"
+                         sec:authorize="hasRole('FUNCIONARIO')">
+
+                        <label class="form-label fw-semibold">
+                            Quantidade em estoque
+                        </label>
+
+                        <div class="alert alert-info mb-0">
+                            O produto será cadastrado com estoque inicial zero.
+                            Avise o administrador para atualizar a quantidade.
+                        </div>
+                    </div>
+
                     <div class="col-md-4">
-                        <label for="arquivoImagem" class="form-label fw-semibold">
+                        <label for="arquivoImagem"
+                               class="form-label fw-semibold">
                             Imagem do produto
                         </label>
 
@@ -163,7 +172,6 @@
 
                 <hr class="my-4">
 
-                <!-- BOTÕES -->
                 <div class="d-flex justify-content-end gap-2 flex-wrap">
 
                     <a th:href="@{/produtos}"
@@ -188,7 +196,6 @@
 
 </main>
 
-<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
