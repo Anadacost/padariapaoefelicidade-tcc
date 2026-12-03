@@ -53,7 +53,6 @@
         <div class="row g-3">
 
             <!-- PRODUTOS -->
-            <!-- PRODUTOS -->
             <div class="col-md-6 col-lg-4">
 
                 <div class="card h-100 shadow-sm">
@@ -76,10 +75,11 @@
                 </div>
 
             </div>
-            <!-- PEDIDOS -->
+
+            <!-- MEUS PEDIDOS -->
             <div class="col-md-6 col-lg-4">
 
-                <div class="card h-100">
+                <div class="card h-100 shadow-sm">
 
                     <div class="card-body">
 
@@ -89,9 +89,10 @@
                             Consulte seus pedidos e acompanhe suas compras.
                         </p>
 
-                        <span class="badge text-bg-secondary">
-                                Em desenvolvimento
-                            </span>
+                        <a th:href="@{/cliente/pedidos}"
+                           class="btn btn-success">
+                            Ver meus pedidos
+                        </a>
 
                     </div>
 
@@ -99,10 +100,10 @@
 
             </div>
 
-            <!-- PERFIL -->
+            <!-- MEU PERFIL -->
             <div class="col-md-6 col-lg-4">
 
-                <div class="card h-100">
+                <div class="card h-100 shadow-sm">
 
                     <div class="card-body">
 
@@ -112,9 +113,10 @@
                             Consulte e atualize seus dados cadastrais.
                         </p>
 
-                        <span class="badge text-bg-secondary">
-                                Em desenvolvimento
-                            </span>
+                        <a th:href="@{/cliente/perfil}"
+                           class="btn btn-primary">
+                            Acessar meu perfil
+                        </a>
 
                     </div>
 

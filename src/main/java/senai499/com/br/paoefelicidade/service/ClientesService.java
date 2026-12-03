@@ -19,8 +19,6 @@ import senai499.com.br.paoefelicidade.repository.UsuariosRepository;
 @Service
 public class ClientesService {
 
-    private static final String SENHA_PADRAO = "123456789";
-
     private final ClientesRepository clientesRepository;
     private final UsuariosRepository usuariosRepository;
     private final PasswordEncoder passwordEncoder;
@@ -36,46 +34,41 @@ public class ClientesService {
     }
 
     // ==========================================
-    // AUTOCADASTRO DO CLIENTE
+    // CADASTRAR CLIENTE
     // ==========================================
-
     @Transactional
     public void cadastrar(CadastroClienteDTO form) {
 
-        validarCampos(form, true);
+        validarCampos(form);
+
+        if (form.getSenha() == null || form.getSenha().length() < 8) {
+            throw new IllegalArgumentException(
+                    "A senha deve possuir pelo menos 8 caracteres.");
+        }
 
         if (!form.getSenha().equals(form.getConfirmarSenha())) {
             throw new IllegalArgumentException(
                     "As senhas não coincidem.");
         }
 
-        if (form.getSenha().length() < 8) {
-            throw new IllegalArgumentException(
-                    "A senha deve possuir pelo menos 8 caracteres.");
-        }
-
         salvarCliente(form, form.getSenha());
     }
 
     // ==========================================
-    // CADASTRO PELO ADMINISTRADOR OU FUNCIONÁRIO
+    // CADASTRAR CLIENTE PELO SISTEMA
     // ==========================================
-
     @Transactional
     public void cadastrarPeloSistema(CadastroClienteDTO form) {
 
-        validarCampos(form, false);
+        validarCampos(form);
 
-        salvarCliente(form, SENHA_PADRAO);
+        salvarCliente(form, "12345678");
     }
 
     // ==========================================
-    // VALIDAÇÃO DOS DADOS
+    // VALIDAR CAMPOS
     // ==========================================
-
-    private void validarCampos(
-            CadastroClienteDTO form,
-            boolean validarSenha) {
+    private void validarCampos(CadastroClienteDTO form) {
 
         if (form.getNome() == null || form.getNome().isBlank()
                 || form.getCpf() == null || form.getCpf().isBlank()
@@ -85,31 +78,19 @@ public class ClientesService {
             throw new IllegalArgumentException(
                     "Preencha todos os campos obrigatórios.");
         }
-
-        if (validarSenha &&
-                (form.getSenha() == null || form.getSenha().isBlank()
-                        || form.getConfirmarSenha() == null
-                        || form.getConfirmarSenha().isBlank())) {
-
-            throw new IllegalArgumentException(
-                    "Informe e confirme a senha.");
-        }
     }
 
     // ==========================================
-    // SALVAR CLIENTE E USUÁRIO
+    // SALVAR CLIENTE
     // ==========================================
-
-    private void salvarCliente(
-            CadastroClienteDTO form,
-            String senha) {
+    private void salvarCliente(CadastroClienteDTO form, String senha) {
 
         String cpf = form.getCpf().replaceAll("\\D", "");
         String email = form.getEmail().trim().toLowerCase(Locale.ROOT);
 
         if (cpf.length() != 11) {
             throw new IllegalArgumentException(
-                    "O CPF deve conter 11 números.");
+                    "Informe um CPF válido.");
         }
 
         if (clientesRepository.existsByCpf(cpf)) {
@@ -143,82 +124,58 @@ public class ClientesService {
     }
 
     // ==========================================
-    // LISTAR E PESQUISAR CLIENTES
+    // PESQUISAR CLIENTES
     // ==========================================
-
     @Transactional(readOnly = true)
     public List<ClientesModel> pesquisar(String busca) {
 
-        List<ClientesModel> clientes = clientesRepository.findAll(
-                Sort.by(Sort.Direction.ASC, "nome"));
-
         if (busca == null || busca.isBlank()) {
-            return clientes;
+            return clientesRepository.findAll(
+                    Sort.by(Sort.Direction.ASC, "nome"));
         }
 
-        String termo = busca.trim().toLowerCase(Locale.ROOT);
-        String numeros = termo.replaceAll("\\D", "");
+        String termo = busca.trim();
 
-        return clientes.stream()
-                .filter(cliente -> {
-
-                    String nome = cliente.getNome() == null
-                            ? "" : cliente.getNome().toLowerCase(Locale.ROOT);
-
-                    String cpf = cliente.getCpf() == null
-                            ? "" : cliente.getCpf();
-
-                    String telefone = cliente.getTelefone() == null
-                            ? "" : cliente.getTelefone();
-
-                    String email = cliente.getUsuario() == null
-                            ? "" : cliente.getUsuario().getEmail()
-                            .toLowerCase(Locale.ROOT);
-
-                    return nome.contains(termo)
-                            || email.contains(termo)
-                            || (!numeros.isEmpty() && cpf.contains(numeros))
-                            || (!numeros.isEmpty()
-                            && telefone.replaceAll("\\D", "").contains(numeros));
-                })
+        return clientesRepository.findAll(
+                        Sort.by(Sort.Direction.ASC, "nome"))
+                .stream()
+                .filter(cliente ->
+                        cliente.getNome() != null
+                                && cliente.getNome().toLowerCase(Locale.ROOT)
+                                .contains(termo.toLowerCase(Locale.ROOT))
+                                || cliente.getCpf() != null
+                                && cliente.getCpf().contains(termo))
                 .toList();
     }
 
     // ==========================================
-// BUSCAR CLIENTE PARA EDIÇÃO
-// ==========================================
+    // BUSCAR CLIENTE POR ID
+    // ==========================================
     @Transactional(readOnly = true)
     public ClientesModel buscarPorId(Long id) {
 
         return clientesRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Cliente não encontrado."));
+                        new IllegalArgumentException(
+                                "Cliente não encontrado."));
     }
 
-
     // ==========================================
-// EDITAR CLIENTE
-// ==========================================
+    // ATUALIZAR CLIENTE
+    // ==========================================
     @Transactional
     public void atualizar(Long id, CadastroClienteDTO form) {
 
-        if (form.getNome() == null || form.getNome().isBlank()
-                || form.getCpf() == null || form.getCpf().isBlank()
-                || form.getEmail() == null || form.getEmail().isBlank()) {
+        validarCampos(form);
 
-            throw new IllegalArgumentException(
-                    "Preencha os campos obrigatórios.");
-        }
-
-        ClientesModel cliente = clientesRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Cliente não encontrado."));
+        ClientesModel cliente = buscarPorId(id);
 
         String cpf = form.getCpf().replaceAll("\\D", "");
-        String email = form.getEmail().trim().toLowerCase();
+        String email = form.getEmail().trim().toLowerCase(Locale.ROOT);
 
         if (cpf.length() != 11) {
-            throw new IllegalArgumentException("CPF inválido.");
+            throw new IllegalArgumentException(
+                    "Informe um CPF válido.");
         }
 
         if (clientesRepository.existsByCpfAndIdNot(cpf, id)) {
@@ -228,10 +185,65 @@ public class ClientesService {
 
         UsuariosModel usuario = cliente.getUsuario();
 
+        if (usuario != null
+                && usuariosRepository.existsByEmailIgnoreCaseAndIdNot(
+                email, usuario.getId())) {
+
+            throw new IllegalArgumentException(
+                    "Este e-mail já está cadastrado.");
+        }
+
+        cliente.setNome(form.getNome().trim());
+        cliente.setCpf(cpf);
+        cliente.setTelefone(form.getTelefone().trim());
+
+        if (usuario != null) {
+            usuario.setEmail(email);
+            usuariosRepository.save(usuario);
+        }
+
+        clientesRepository.save(cliente);
+    }
+
+    // ==========================================
+    // BUSCAR PERFIL DO CLIENTE LOGADO
+    // ==========================================
+    @Transactional(readOnly = true)
+    public ClientesModel buscarPorUsuarioId(Long usuarioId) {
+
+        return clientesRepository.findByUsuario_Id(usuarioId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Cliente não encontrado."));
+    }
+
+    // ==========================================
+    // ATUALIZAR PERFIL DO CLIENTE LOGADO
+    // ==========================================
+    @Transactional
+    public void atualizarPerfil(Long usuarioId, CadastroClienteDTO form) {
+
+        if (form.getNome() == null || form.getNome().isBlank()
+                || form.getTelefone() == null || form.getTelefone().isBlank()
+                || form.getEmail() == null || form.getEmail().isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Preencha todos os campos obrigatórios.");
+        }
+
+        ClientesModel cliente = clientesRepository.findByUsuario_Id(usuarioId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Cliente não encontrado."));
+
+        UsuariosModel usuario = cliente.getUsuario();
+
         if (usuario == null) {
             throw new IllegalArgumentException(
-                    "Este cliente não possui usuário vinculado.");
+                    "Usuário não encontrado para este cliente.");
         }
+
+        String email = form.getEmail().trim().toLowerCase(Locale.ROOT);
 
         if (usuariosRepository.existsByEmailIgnoreCaseAndIdNot(
                 email, usuario.getId())) {
@@ -241,8 +253,7 @@ public class ClientesService {
         }
 
         cliente.setNome(form.getNome().trim());
-        cliente.setCpf(cpf);
-        cliente.setTelefone(form.getTelefone());
+        cliente.setTelefone(form.getTelefone().trim());
 
         usuario.setEmail(email);
 
@@ -251,24 +262,14 @@ public class ClientesService {
     }
 
     // ==========================================
-    // INATIVAR OU REATIVAR CLIENTE
+    // ALTERAR STATUS DO CLIENTE
     // ==========================================
     @Transactional
     public void alterarStatus(Long id) {
 
-        ClientesModel cliente = clientesRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Cliente não encontrado."));
+        ClientesModel cliente = buscarPorId(id);
 
-        boolean novoStatus = !cliente.isAtivo();
-
-        cliente.setAtivo(novoStatus);
-
-        // Atualiza também o usuário para bloquear/liberar o login
-        if (cliente.getUsuario() != null) {
-            cliente.getUsuario().setAtivo(novoStatus);
-            usuariosRepository.save(cliente.getUsuario());
-        }
+        cliente.setAtivo(!cliente.isAtivo());
 
         clientesRepository.save(cliente);
     }

@@ -1,30 +1,237 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Página Modelo para os conteúdos das demais páginas do sistema">
-    <meta name="keywords" content="Modelo, Bootstrap, Sistema">
-    <meta name="author" content="SEU NOME">
-    <title>DashBoard do Sistema</title>
+
+    <title>Dashboard Administrativo | Pão & Felicidade</title>
+
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body class="bg-light">
 
 <!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<!-- =========================================================
-     2. CONTAINER PRINCIPAL
-     ========================================================= -->
 <main class="container py-4">
 
+    <div class="mb-4">
+        <h2>Dashboard Administrativo</h2>
+        <p class="text-muted">
+            Acompanhe os resultados e gerencie sua padaria.
+        </p>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTATÍSTICAS -->
+    <!-- ====================================== -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL DE PEDIDOS -->
+        <div class="col-md-4">
+            <a th:href="@{/admin/vendas}"
+               class="text-decoration-none text-dark">
+
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total de pedidos</h6>
+
+                        <h2 class="text-primary"
+                            th:text="${totalPedidos}">0</h2>
+
+                        <span class="text-primary">
+                            Consultar pedidos →
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- PEDIDOS PENDENTES -->
+        <div class="col-md-4">
+            <a th:href="@{/admin/vendas}"
+               class="text-decoration-none text-dark">
+
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Pedidos pendentes</h6>
+
+                        <h2 class="text-warning"
+                            th:text="${pedidosPendentes}">0</h2>
+
+                        <span class="text-primary">
+                            Ver pedidos pendentes →
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- TOTAL DE VENDAS -->
+        <div class="col-md-4">
+            <a th:href="@{/admin/vendas}"
+               class="text-decoration-none text-dark">
+
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total em pedidos</h6>
+
+                        <h2 class="text-success">
+                            R$
+                            <span th:text="${#numbers.formatDecimal(totalVendas, 1, 'POINT', 2, 'COMMA')}">
+                                0,00
+                            </span>
+                        </h2>
+
+                        <span class="text-primary">
+                            Consultar vendas →
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ÚLTIMOS PEDIDOS -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Últimos pedidos</h5>
+
+            <a th:href="@{/admin/vendas}"
+               class="btn btn-sm btn-primary">
+                Ver todos
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Cliente</th>
+                        <th>Data</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="pedido : ${ultimosPedidos}">
+
+                        <td th:text="${'#' + pedido.id}">#1</td>
+
+                        <td th:text="${pedido.cliente.nome}">
+                            Nome do cliente
+                        </td>
+
+                        <td th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy HH:mm')}">
+                            27/11/2026
+                        </td>
+
+                        <td>
+                            R$
+                            <span th:text="${#numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}">
+                                0,00
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark"
+                                  th:if="${pedido.status.name() == 'PENDENTE'}">
+                                Pendente
+                            </span>
+
+                            <span class="badge bg-info text-dark"
+                                  th:if="${pedido.status.name() == 'EM_PREPARACAO'}">
+                                Em preparação
+                            </span>
+
+                            <span class="badge bg-primary"
+                                  th:if="${pedido.status.name() == 'PRONTO'}">
+                                Pronto
+                            </span>
+
+                            <span class="badge bg-info text-dark"
+                                  th:if="${pedido.status.name() == 'SAIU_PARA_ENTREGA'}">
+                                Saiu para entrega
+                            </span>
+
+                            <span class="badge bg-success"
+                                  th:if="${pedido.status.name() == 'ENTREGUE'}">
+                                Entregue
+                            </span>
+
+                            <span class="badge bg-danger"
+                                  th:if="${pedido.status.name() == 'CANCELADO'}">
+                                Cancelado
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(ultimosPedidos)}">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Nenhum pedido cadastrado.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ALERTA DE ESTOQUE -->
+    <!-- ====================================== -->
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <h5>Controle de estoque</h5>
+                <p class="text-muted mb-0">
+                    Consulte os produtos e atualize as quantidades disponíveis.
+                    Na próxima etapa vamos destacar automaticamente os produtos
+                    com estoque baixo.
+                </p>
+            </div>
+
+            <a th:href="@{/produtos}" class="btn btn-warning">
+                Ver estoque e produtos
+            </a>
+
+        </div>
+    </div>
+
+    <!-- ====================================== -->
     <!-- GERENCIAMENTO -->
+    <!-- ====================================== -->
+
+    <h4 class="mb-3">Gerenciamento do sistema</h4>
+
     <div class="row g-3">
 
-        <!-- GERENCIAMENTO DE FUNCIONÁRIOS -->
+        <!-- FUNCIONÁRIOS -->
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
@@ -42,7 +249,7 @@
             </div>
         </div>
 
-        <!-- GERENCIAMENTO DE PRODUTOS -->
+        <!-- PRODUTOS -->
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
@@ -60,28 +267,28 @@
             </div>
         </div>
 
-        <!-- GERENCIAMENTO DE CLIENTES -->
+        <!-- CLIENTES -->
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
-
                     <h5 class="card-title">Clientes</h5>
 
                     <p class="card-text text-muted">
-                        Consulte, cadastre e gerencie os clientes
-                        da padaria.
+                        Consulte, cadastre e gerencie os clientes da padaria.
                     </p>
 
                     <a th:href="@{/admin/clientes}"
                        class="btn btn-primary">
                         Gerenciar clientes
                     </a>
-
                 </div>
             </div>
         </div>
+
     </div>
+
 </main>
+
 <!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 

@@ -44,11 +44,16 @@ public class UsuarioDetailsService implements UserDetailsService {
         System.out.println("AUTORIDADE: ROLE_" + usuario.getPerfil().name());
         System.out.println("===========================");
 
-        return User.builder()
+        UserDetails usuarioDetails = User.builder()
                 .username(usuario.getEmail())
                 .password(usuario.getSenha())
                 .roles(usuario.getPerfil().name())
                 .disabled(!usuario.isAtivo())
                 .build();
+
+        System.out.println("AUTORIDADES GERADAS: "
+                + usuarioDetails.getAuthorities());
+
+        return usuarioDetails;
     }
 }

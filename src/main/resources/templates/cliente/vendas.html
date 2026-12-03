@@ -1,10 +1,168 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Gerenciamento de pedidos | Pão & Felicidade</title>
+
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
-$END$
+
+<body class="bg-light">
+
+<!-- MENU -->
+<div th:replace="~{fragments/menu :: menu}"></div>
+
+<main class="container py-4">
+
+    <!-- CABEÇALHO -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2>Gerenciamento de pedidos</h2>
+
+            <p class="text-muted mb-0">
+                Consulte e acompanhe os pedidos realizados na padaria.
+            </p>
+        </div>
+
+        <a th:href="@{/dashboard}" class="btn btn-outline-secondary">
+            Voltar ao dashboard
+        </a>
+
+    </div>
+
+    <!-- LISTAGEM -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+
+            <h5 class="mb-0">
+                <i class="bi bi-receipt"></i>
+                Pedidos realizados
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                    <tr>
+                        <th>Número</th>
+                        <th>Cliente</th>
+                        <th>Data do pedido</th>
+                        <th>Recebimento</th>
+                        <th>Pagamento</th>
+                        <th>Valor total</th>
+                        <th>Status</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="pedido : ${pedidos}">
+
+                        <td th:text="${'#' + pedido.id}">
+                            #1
+                        </td>
+
+                        <td th:text="${pedido.cliente.nome}">
+                            Nome do cliente
+                        </td>
+
+                        <td th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy HH:mm')}">
+                            27/11/2026
+                        </td>
+
+                        <td th:text="${pedido.tipoRecebimento}">
+                            ENTREGA
+                        </td>
+
+                        <td th:text="${pedido.formaPagamento}">
+                            PIX
+                        </td>
+
+                        <td>
+                            R$
+                            <span th:text="${#numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}">
+                                0,00
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark"
+                                  th:if="${pedido.status.name() == 'PENDENTE'}">
+                                Pendente
+                            </span>
+
+                            <span class="badge bg-info text-dark"
+                                  th:if="${pedido.status.name() == 'EM_PREPARACAO'}">
+                                Em preparação
+                            </span>
+
+                            <span class="badge bg-primary"
+                                  th:if="${pedido.status.name() == 'PRONTO'}">
+                                Pronto
+                            </span>
+
+                            <span class="badge bg-info text-dark"
+                                  th:if="${pedido.status.name() == 'SAIU_PARA_ENTREGA'}">
+                                Saiu para entrega
+                            </span>
+
+                            <span class="badge bg-success"
+                                  th:if="${pedido.status.name() == 'ENTREGUE'}">
+                                Entregue
+                            </span>
+
+                            <span class="badge bg-danger"
+                                  th:if="${pedido.status.name() == 'CANCELADO'}">
+                                Cancelado
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- NENHUM PEDIDO -->
+                    <tr th:if="${#lists.isEmpty(pedidos)}">
+
+                        <td colspan="7"
+                            class="text-center text-muted py-4">
+
+                            Nenhum pedido foi realizado até o momento.
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
+
 </body>
 </html>

@@ -31,11 +31,33 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
             Authentication authentication)
             throws IOException, ServletException {
 
+        // ==========================================
+        // IDENTIFICAR USUÁRIO AUTENTICADO
+        // ==========================================
+
         String email = authentication.getName();
+
+        // ==========================================
+        // DIAGNÓSTICO DE AUTENTICAÇÃO
+        // ==========================================
+
+        System.out.println("========== AUTENTICAÇÃO CONCLUÍDA ==========");
+        System.out.println("USUÁRIO: " + authentication.getName());
+        System.out.println("AUTORIDADES: " + authentication.getAuthorities());
+        System.out.println("AUTENTICADO: " + authentication.isAuthenticated());
+        System.out.println("============================================");
+
+        // ==========================================
+        // BUSCAR USUÁRIO NO BANCO
+        // ==========================================
 
         UsuariosModel usuario = usuariosRepository
                 .findByEmailIgnoreCase(email)
                 .orElseThrow();
+
+        // ==========================================
+        // GRAVAR DADOS NA SESSÃO
+        // ==========================================
 
         HttpSession session = request.getSession();
 
@@ -44,6 +66,10 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
         session.setAttribute("perfil", usuario.getPerfil());
 
         session.setMaxInactiveInterval(30 * 60);
+
+        // ==========================================
+        // REDIRECIONAMENTO POR PERFIL
+        // ==========================================
 
         String destino = switch (usuario.getPerfil()) {
             case ADMIN -> "/dashboard";

@@ -12,154 +12,73 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-    // ==========================================
-    // CRIPTOGRAFIA DE SENHAS
-    // ==========================================
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // ==========================================
-    // CONFIGURAÇÃO DO SPRING SECURITY
-    // ==========================================
-
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            LoginSuccessHandler loginSuccessHandler)
-            throws Exception {
+            LoginSuccessHandler loginSuccessHandler) throws Exception {
 
         http
                 .authorizeHttpRequests(auth -> auth
 
-                        // ==========================================
                         // PÁGINAS PÚBLICAS
-                        // ==========================================
-
                         .requestMatchers(
-                                "/",
-                                "/index",
-                                "/login",
-                                "/cadastro",
-                                "/cliente/cadastro",
-                                "/acesso-negado",
-
-                                // Arquivos CSS, JavaScript e imagens
-                                "/css/**",
-                                "/js/**",
-                                "/img/**",
-                                "/images/**",
-                                "/favicon.ico",
+                                "/", "/index", "/login", "/cadastro",
+                                "/cliente/cadastro", "/acesso-negado",
+                                "/css/**", "/js/**", "/img/**",
+                                "/images/**", "/favicon.ico",
                                 "/uploads/produtos/**"
                         ).permitAll()
 
-                        // ==========================================
-                        // CARDÁPIO PÚBLICO
-                        // ==========================================
-
+                        // CARDÁPIO E CATÁLOGO PÚBLICOS
                         .requestMatchers(
-                                "/cardapio",
-                                "/cardapio/**"
+                                "/cardapio", "/cardapio/**",
+                                "/catalogo", "/catalogo/**",
+                                "/servicos", "/servicos/**"
                         ).permitAll()
 
-                        // ==========================================
-                        // OUTRAS PÁGINAS PÚBLICAS
-                        // ==========================================
-
+                        // ADMINISTRADOR
                         .requestMatchers(
-                                "/catalogo",
-                                "/catalogo/**",
-                                "/servicos",
-                                "/servicos/**"
-                        ).permitAll()
-
-                        // ==========================================
-                        // ÁREA EXCLUSIVA DO ADMINISTRADOR
-                        // ==========================================
-
-                        .requestMatchers(
-                                "/dashboard",
-                                "/dashboard/**",
-                                "/admin/funcionarios",
-                                "/admin/funcionarios/**",
-                                "/admin/vendas",
-                                "/admin/vendas/**"
+                                "/dashboard", "/dashboard/**",
+                                "/admin/funcionarios", "/admin/funcionarios/**",
+                                "/admin/vendas", "/admin/vendas/**"
                         ).hasRole("ADMIN")
 
-                        // ==========================================
-                        // GERENCIAMENTO DE PRODUTOS
-                        // ADMINISTRADOR E FUNCIONÁRIO
-                        // ==========================================
-
+                        // PRODUTOS
                         .requestMatchers(
-                                "/produtos",
-                                "/produtos/**",
-                                "/admin/produtos",
-                                "/admin/produtos/**",
-                                "/funcionario/produtos",
-                                "/funcionario/produtos/**"
+                                "/produtos", "/produtos/**",
+                                "/admin/produtos", "/admin/produtos/**",
+                                "/funcionario/produtos", "/funcionario/produtos/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // ==========================================
-                        // ÁREA DO FUNCIONÁRIO
-                        // ==========================================
-
+                        // FUNCIONÁRIO
                         .requestMatchers(
-                                "/funcionario",
-                                "/funcionario/**"
+                                "/funcionario", "/funcionario/**",
+                                "/pedidos", "/pedidos/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // ==========================================
-                        // PEDIDOS
-                        // ADMINISTRADOR E FUNCIONÁRIO
-                        // ==========================================
-
+                        // CLIENTE
                         .requestMatchers(
-                                "/pedidos",
-                                "/pedidos/**"
-                        ).hasAnyRole("ADMIN", "FUNCIONARIO")
-
-                        // ==========================================
-                        // ÁREA DO CLIENTE
-                        // ==========================================
-
-                        .requestMatchers(
-                                "/cliente",
-                                "/cliente/**"
+                                "/cliente", "/cliente/**"
                         ).hasRole("CLIENTE")
 
-                        // ==========================================
-                        // PERFIL E ALTERAÇÃO DE SENHA
-                        // TODOS OS USUÁRIOS AUTENTICADOS
-                        // ==========================================
-
+                        // PERFIL
                         .requestMatchers(
-                                "/perfil",
-                                "/perfil/**"
+                                "/perfil", "/perfil/**"
                         ).authenticated()
 
-                        // ==========================================
                         // GERENCIAMENTO DE CLIENTES
-                        // ADMINISTRADOR E FUNCIONÁRIO
-                        // ==========================================
-
                         .requestMatchers(
-                                "/admin/clientes",
-                                "/admin/clientes/**"
+                                "/admin/clientes", "/admin/clientes/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // ==========================================
                         // DEMAIS ROTAS
-                        // ==========================================
-
                         .anyRequest().denyAll()
                 )
-
-                // ==========================================
-                // LOGIN PERSONALIZADO
-                // ==========================================
 
                 .formLogin(form -> form
                         .loginPage("/login")
@@ -171,10 +90,6 @@ public class SecurityConfig {
                         .permitAll()
                 )
 
-                // ==========================================
-                // LOGOUT
-                // ==========================================
-
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?sair")
@@ -182,10 +97,6 @@ public class SecurityConfig {
                         .deleteCookies("JSESSIONID")
                         .permitAll()
                 )
-
-                // ==========================================
-                // ACESSO NEGADO
-                // ==========================================
 
                 .exceptionHandling(exception -> exception
                         .accessDeniedPage("/acesso-negado")
