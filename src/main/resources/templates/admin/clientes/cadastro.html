@@ -10,132 +10,188 @@
 
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cadastro-cliente.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-cadastro-cliente">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container py-5">
 
-    <div class="row justify-content-center">
+    <div class="cadastro-container">
 
-        <div class="col-12 col-lg-8">
+        <!-- CABEÇALHO -->
+        <div class="cadastro-cabecalho">
 
-            <div class="card shadow-sm">
+            <div>
+                <span class="cadastro-etiqueta">ÁREA ADMINISTRATIVA</span>
 
-                <div class="card-body p-4">
+                <h2>Cadastrar cliente</h2>
 
-                    <h2 class="mb-2">Cadastrar Cliente</h2>
+                <p>
+                    Preencha os dados abaixo para cadastrar um novo cliente.
+                </p>
+            </div>
 
-                    <p class="text-muted">
-                        Preencha os dados para cadastrar um novo cliente.
-                    </p>
-
-                    <!-- ERRO -->
-                    <div th:if="${erro}"
-                         class="alert alert-danger"
-                         th:text="${erro}">
-                    </div>
-
-                    <form th:action="@{/admin/clientes/salvar}"
-                          th:object="${cliente}"
-                          method="post">
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Nome completo
-                            </label>
-
-                            <input type="text"
-                                   th:field="*{nome}"
-                                   class="form-control"
-                                   placeholder="Digite o nome completo"
-                                   required>
-
-                        </div>
-
-                        <div class="row">
-
-                            <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    CPF
-                                </label>
-
-                                <input type="text"
-                                       th:field="*{cpf}"
-                                       class="form-control"
-                                       placeholder="Digite o CPF"
-                                       maxlength="14"
-                                       required>
-
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Telefone
-                                </label>
-
-                                <input type="tel"
-                                       th:field="*{telefone}"
-                                       class="form-control"
-                                       placeholder="Digite o telefone"
-                                       required>
-
-                            </div>
-
-                        </div>
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                E-mail
-                            </label>
-
-                            <input type="email"
-                                   th:field="*{email}"
-                                   class="form-control"
-                                   placeholder="Digite o e-mail"
-                                   required>
-
-                        </div>
-
-                        <div class="alert alert-info">
-
-                            <strong>Senha inicial do cliente:</strong>
-                            123456789
-
-                            <p class="mb-0 mt-1">
-                                A senha será criptografada e o cliente
-                                poderá alterá-la posteriormente.
-                            </p>
-
-                        </div>
-
-                        <div class="d-flex gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-                                Cadastrar cliente
-                            </button>
-
-                            <a th:href="@{/admin/clientes}"
-                               class="btn btn-outline-secondary">
-                                Cancelar
-                            </a>
-
-                        </div>
-
-                    </form>
-
-                </div>
-
+            <div class="cadastro-icone">
+                <span aria-hidden="true">👤</span>
             </div>
 
         </div>
+
+        <!-- FORMULÁRIO -->
+        <section class="cadastro-card">
+
+            <div class="cadastro-card-header">
+                <div>
+                    <h5>Informações do cliente</h5>
+                    <p>Informe os dados pessoais e de contato.</p>
+                </div>
+            </div>
+
+            <div class="cadastro-card-body">
+
+                <!-- MENSAGEM DE ERRO -->
+                <div th:if="${erro}"
+                     class="alert alert-danger cadastro-alerta"
+                     role="alert"
+                     th:text="${erro}">
+                </div>
+
+                <form th:action="@{/admin/clientes/salvar}"
+                      th:object="${cliente}"
+                      method="post">
+
+                    <!-- NOME -->
+                    <div class="campo-cadastro campo-completo">
+
+                        <label for="nome">
+                            Nome completo
+                            <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="nome"
+                               th:field="*{nome}"
+                               class="form-control"
+                               placeholder="Digite o nome completo"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <!-- CPF E TELEFONE -->
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="campo-cadastro">
+
+                                <label for="cpf">
+                                    CPF
+                                    <span>*</span>
+                                </label>
+
+                                <input type="text"
+                                       id="cpf"
+                                       th:field="*{cpf}"
+                                       class="form-control"
+                                       placeholder="000.000.000-00"
+                                       maxlength="14"
+                                       inputmode="numeric"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="campo-cadastro">
+
+                                <label for="telefone">
+                                    Telefone
+                                    <span>*</span>
+                                </label>
+
+                                <input type="tel"
+                                       id="telefone"
+                                       th:field="*{telefone}"
+                                       class="form-control"
+                                       placeholder="(00) 00000-0000"
+                                       autocomplete="tel"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- E-MAIL -->
+                    <div class="campo-cadastro campo-completo">
+
+                        <label for="email">
+                            E-mail
+                            <span>*</span>
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               th:field="*{email}"
+                               class="form-control"
+                               placeholder="exemplo@email.com"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <!-- SENHA INICIAL -->
+                    <div class="senha-inicial">
+
+                        <div class="senha-icone">
+                            <span aria-hidden="true">🔐</span>
+                        </div>
+
+                        <div>
+                            <strong>Senha inicial do cliente</strong>
+
+                            <p class="senha-valor">123456789</p>
+
+                            <small>
+                                A senha será criptografada e o cliente
+                                poderá alterá-la posteriormente.
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÕES -->
+                    <div class="cadastro-acoes">
+
+                        <button type="submit"
+                                class="btn-cadastrar-cliente">
+                            <span aria-hidden="true">✓</span>
+                            Cadastrar cliente
+                        </button>
+
+                        <a th:href="@{/admin/clientes}"
+                           class="btn-cancelar-cliente">
+                            Cancelar
+                        </a>
+
+                    </div>
+
+                    <p class="cadastro-observacao">
+                        <span>*</span> Campos de preenchimento obrigatório.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
 
     </div>
 

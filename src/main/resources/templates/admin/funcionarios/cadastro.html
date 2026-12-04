@@ -8,38 +8,45 @@
 
     <meta name="description" content="Cadastro de funcionários da padaria Pão e Felicidade">
 
-    <title>Cadastrar Funcionário | Pão e Felicidade</title>
+    <title>Cadastrar Funcionário | Pão & Felicidade</title>
 
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cadastro-funcionario.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-cadastro-funcionario">
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container cadastro-funcionario-container">
 
-    <!-- TÍTULO -->
-    <div class="mb-4">
-        <h1 class="h3">Cadastrar Funcionário</h1>
+    <header class="cadastro-funcionario-cabecalho">
+        <span class="cadastro-funcionario-etiqueta">EQUIPE PÃO & FELICIDADE</span>
 
-        <p class="text-muted">
-            Preencha os dados para cadastrar um novo funcionário.
-        </p>
-    </div>
+        <div class="cadastro-funcionario-titulo">
+            <div class="cadastro-funcionario-icone">👨‍🍳</div>
 
-    <!-- MENSAGEM DE ERRO -->
+            <div>
+                <h1>Cadastrar Funcionário</h1>
+                <p>Adicione um novo integrante à nossa equipe.</p>
+            </div>
+        </div>
+    </header>
+
     <div th:if="${erro}"
-         class="alert alert-danger"
+         class="alert alert-danger cadastro-funcionario-alerta"
          th:text="${erro}">
     </div>
 
-    <!-- FORMULÁRIO -->
-    <div class="card shadow-sm">
+    <section class="cadastro-funcionario-card">
 
-        <div class="card-body p-4">
+        <div class="cadastro-funcionario-card-header">
+            <h2>Ficha de cadastro</h2>
+            <p>Preencha todos os campos obrigatórios (*)</p>
+        </div>
+
+        <div class="cadastro-funcionario-card-body">
 
             <form th:action="@{/admin/funcionarios/salvar}"
                   th:object="${funcionario}"
@@ -49,138 +56,145 @@
                        th:name="${_csrf.parameterName}"
                        th:value="${_csrf.token}">
 
-                <!-- DADOS PESSOAIS -->
-                <h5 class="mb-3">Dados pessoais</h5>
+                <section class="secao-funcionario">
 
-                <div class="row g-3">
-
-                    <!-- NOME -->
-                    <div class="col-md-6">
-                        <label class="form-label">Nome completo *</label>
-
-                        <input type="text"
-                               th:field="*{nome}"
-                               class="form-control"
-                               placeholder="Digite o nome completo"
-                               maxlength="150"
-                               required>
+                    <div class="secao-funcionario-titulo">
+                        <span>01</span>
+                        <div>
+                            <h3>Dados pessoais</h3>
+                            <p>Informações de identificação do funcionário.</p>
+                        </div>
                     </div>
 
-                    <!-- CPF -->
-                    <div class="col-md-6">
-                        <label class="form-label">CPF *</label>
+                    <div class="row g-4">
 
-                        <input type="text"
-                               th:field="*{cpf}"
-                               class="form-control"
-                               placeholder="Digite o CPF"
-                               maxlength="14"
-                               required>
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="nome">Nome completo *</label>
+                            <input type="text"
+                                   id="nome"
+                                   th:field="*{nome}"
+                                   class="form-control"
+                                   placeholder="Digite o nome completo"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="cpf">CPF *</label>
+                            <input type="text"
+                                   id="cpf"
+                                   th:field="*{cpf}"
+                                   class="form-control"
+                                   placeholder="Digite o CPF"
+                                   maxlength="14"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="telefone">Telefone *</label>
+                            <input type="tel"
+                                   id="telefone"
+                                   th:field="*{telefone}"
+                                   class="form-control"
+                                   placeholder="(00) 00000-0000"
+                                   maxlength="20"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="cargo">Cargo *</label>
+                            <select id="cargo"
+                                    th:field="*{cargo}"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Selecione o cargo</option>
+
+                                <option th:each="cargo : ${cargos}"
+                                        th:value="${cargo}"
+                                        th:text="${cargo.descricao}">
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="dataAdmissao">Data de admissão *</label>
+                            <input type="date"
+                                   id="dataAdmissao"
+                                   th:field="*{dataAdmissao}"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="divisor-funcionario"></div>
+
+                <section class="secao-funcionario">
+
+                    <div class="secao-funcionario-titulo">
+                        <span>02</span>
+                        <div>
+                            <h3>Dados de acesso</h3>
+                            <p>Informações para entrar no sistema.</p>
+                        </div>
                     </div>
 
-                    <!-- TELEFONE -->
-                    <div class="col-md-6">
-                        <label class="form-label">Telefone *</label>
+                    <div class="row g-4">
 
-                        <input type="tel"
-                               th:field="*{telefone}"
-                               class="form-control"
-                               placeholder="(00) 00000-0000"
-                               maxlength="20"
-                               required>
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="email">E-mail *</label>
+                            <input type="email"
+                                   id="email"
+                                   th:field="*{email}"
+                                   class="form-control"
+                                   placeholder="funcionario@email.com"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6 campo-funcionario">
+                            <label for="senha">Senha *</label>
+                            <input type="password"
+                                   id="senha"
+                                   th:field="*{senha}"
+                                   class="form-control"
+                                   placeholder="Mínimo de 8 caracteres"
+                                   minlength="8"
+                                   required>
+
+                            <small>A senha será armazenada de forma criptografada.</small>
+                        </div>
+
                     </div>
+                </section>
 
-                    <!-- CARGO -->
-                    <div class="col-md-6">
-                        <label class="form-label">Cargo *</label>
+                <div class="cadastro-funcionario-acoes">
 
-                        <select th:field="*{cargo}"
-                                class="form-select"
-                                required>
-
-                            <option value="">Selecione o cargo</option>
-
-                            <option th:each="cargo : ${cargos}"
-                                    th:value="${cargo}"
-                                    th:text="${cargo.descricao}">
-                            </option>
-
-                        </select>
-                    </div>
-
-                    <!-- DATA DE ADMISSÃO -->
-                    <div class="col-md-6">
-                        <label class="form-label">Data de admissão *</label>
-
-                        <input type="date"
-                               th:field="*{dataAdmissao}"
-                               class="form-control"
-                               required>
-                    </div>
-
-                </div>
-
-                <hr class="my-4">
-
-                <!-- DADOS DE ACESSO -->
-                <h5 class="mb-3">Dados de acesso ao sistema</h5>
-
-                <div class="row g-3">
-
-                    <!-- EMAIL -->
-                    <div class="col-md-6">
-                        <label class="form-label">E-mail *</label>
-
-                        <input type="email"
-                               th:field="*{email}"
-                               class="form-control"
-                               placeholder="funcionario@email.com"
-                               maxlength="150"
-                               required>
-                    </div>
-
-                    <!-- SENHA -->
-                    <div class="col-md-6">
-                        <label class="form-label">Senha *</label>
-
-                        <input type="password"
-                               th:field="*{senha}"
-                               class="form-control"
-                               placeholder="Mínimo de 8 caracteres"
-                               minlength="8"
-                               required>
-
-                        <small class="text-muted">
-                            A senha será armazenada de forma criptografada.
-                        </small>
-                    </div>
-
-                </div>
-
-                <hr class="my-4">
-
-                <!-- BOTÕES -->
-                <div class="d-flex gap-2 flex-wrap">
-
-                    <button type="submit" class="btn btn-primary">
-                        Cadastrar funcionário
+                    <button type="submit" class="btn-salvar-funcionario">
+                        <span>✓</span> Cadastrar funcionário
                     </button>
 
                     <a th:href="@{/admin/funcionarios}"
-                       class="btn btn-outline-secondary">
+                       class="btn-cancelar-funcionario">
                         Cancelar
                     </a>
 
                 </div>
 
+                <p class="cadastro-funcionario-observacao">
+                    * Todos os campos são obrigatórios.
+                </p>
+
             </form>
 
         </div>
-    </div>
+    </section>
 
 </main>
 
-<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>

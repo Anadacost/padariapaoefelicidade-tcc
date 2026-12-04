@@ -1,0 +1,339 @@
+
+/* ==========================================
+   CADASTRO DE FUNCIONÁRIO
+   PÃO & FELICIDADE
+========================================== */
+
+.pagina-cadastro-funcionario {
+    background: #fffaf2;
+    color: #49372d;
+    min-height: 100vh;
+}
+
+/* CONTAINER */
+
+.cadastro-funcionario-container {
+    max-width: 1050px;
+    padding-top: 45px;
+    padding-bottom: 60px;
+}
+
+/* CABEÇALHO */
+
+.cadastro-funcionario-cabecalho {
+    margin-bottom: 30px;
+    animation: entradaCadastroFuncionario 0.6s ease;
+}
+
+.cadastro-funcionario-etiqueta {
+    display: inline-block;
+    color: #9b6843;
+    background: #f3e5d3;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.cadastro-funcionario-titulo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cadastro-funcionario-icone {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #efe0ce;
+    border-radius: 18px;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.cadastro-funcionario-titulo h1 {
+    color: #493025;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.cadastro-funcionario-titulo p {
+    color: #927d6c;
+    margin: 0;
+    font-size: 15px;
+}
+
+/* CARD */
+
+.cadastro-funcionario-card {
+    background: #ffffff;
+    border: 1px solid #eadbc9;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(70, 43, 28, 0.07);
+    animation: entradaCadastroFuncionario 0.8s ease;
+}
+
+.cadastro-funcionario-card-header {
+    padding: 25px 32px;
+    background: #59382d;
+    border-bottom: 4px solid #c99b65;
+}
+
+.cadastro-funcionario-card-header h2 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 750;
+    margin: 0 0 6px;
+}
+
+.cadastro-funcionario-card-header p {
+    color: #ead8c5;
+    font-size: 13px;
+    margin: 0;
+}
+
+.cadastro-funcionario-card-body {
+    padding: 35px;
+}
+
+/* SEÇÕES */
+
+.secao-funcionario {
+    margin-bottom: 15px;
+}
+
+.secao-funcionario-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 27px;
+}
+
+.secao-funcionario-titulo > span {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1e4d5;
+    color: #704735;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.secao-funcionario-titulo h3 {
+    color: #59382d;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 4px;
+}
+
+.secao-funcionario-titulo p {
+    color: #998675;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* CAMPOS */
+
+.campo-funcionario label {
+    display: block;
+    color: #59382d;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.campo-funcionario .form-control,
+.campo-funcionario .form-select {
+    min-height: 48px;
+    border: 1px solid #e5d5c4;
+    border-radius: 10px;
+    background-color: #fffdf9;
+    color: #49372d;
+    font-size: 14px;
+    padding: 11px 14px;
+    transition: border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.campo-funcionario .form-control:focus,
+.campo-funcionario .form-select:focus {
+    border-color: #b77b4b;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(183, 123, 75, 0.13);
+    outline: none;
+}
+
+.campo-funcionario .form-control::placeholder {
+    color: #b5a597;
+}
+
+.campo-funcionario small {
+    display: block;
+    color: #927d6c;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* DIVISOR */
+
+.divisor-funcionario {
+    height: 1px;
+    background: #eee2d5;
+    margin: 32px 0;
+}
+
+/* ALERTA */
+
+.cadastro-funcionario-alerta {
+    border-radius: 10px;
+    margin-bottom: 22px;
+    animation: entradaCadastroFuncionario 0.4s ease;
+}
+
+/* BOTÕES */
+
+.cadastro-funcionario-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 38px;
+    padding-top: 25px;
+    border-top: 1px solid #eee2d5;
+}
+
+.btn-salvar-funcionario,
+.btn-cancelar-funcionario {
+    min-height: 47px;
+    padding: 12px 23px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: all 0.25s ease;
+}
+
+.btn-salvar-funcionario {
+    border: 1px solid #59382d;
+    background: #59382d;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.btn-salvar-funcionario:hover {
+    background: #704735;
+    border-color: #704735;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(89, 56, 45, 0.2);
+}
+
+.btn-salvar-funcionario:active,
+.btn-cancelar-funcionario:active {
+    transform: scale(0.97);
+}
+
+.btn-salvar-funcionario span {
+    font-size: 17px;
+}
+
+.btn-cancelar-funcionario {
+    background: #ffffff;
+    color: #704735;
+    border: 1px solid #d9c5b0;
+}
+
+.btn-cancelar-funcionario:hover {
+    background: #f5ece2;
+    color: #59382d;
+    border-color: #b99572;
+    transform: translateY(-2px);
+}
+
+/* OBSERVAÇÃO */
+
+.cadastro-funcionario-observacao {
+    color: #998675;
+    font-size: 12px;
+    margin: 18px 0 0;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes entradaCadastroFuncionario {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .cadastro-funcionario-container {
+        padding-top: 28px;
+        padding-bottom: 35px;
+    }
+
+    .cadastro-funcionario-titulo h1 {
+        font-size: 23px;
+    }
+
+    .cadastro-funcionario-icone {
+        width: 55px;
+        height: 55px;
+        font-size: 25px;
+    }
+
+    .cadastro-funcionario-card-header {
+        padding: 22px;
+    }
+
+    .cadastro-funcionario-card-body {
+        padding: 23px 18px;
+    }
+
+    .cadastro-funcionario-acoes {
+        flex-direction: column;
+    }
+
+    .btn-salvar-funcionario,
+    .btn-cancelar-funcionario {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .cadastro-funcionario-titulo {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .cadastro-funcionario-titulo h1 {
+        font-size: 20px;
+    }
+
+    .cadastro-funcionario-titulo p {
+        font-size: 13px;
+    }
+}

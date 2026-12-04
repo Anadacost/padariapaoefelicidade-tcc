@@ -1,0 +1,400 @@
+
+/* ==================================================
+   PÃO & FELICIDADE
+   CADASTRO DE CLIENTES
+   Arquivo: cadastro-cliente.css
+================================================== */
+
+/* FUNDO */
+
+.pagina-cadastro-cliente {
+    min-height: 100vh;
+    background: #fffaf2;
+    color: #49372d;
+}
+
+.pagina-cadastro-cliente main {
+    min-height: 75vh;
+}
+
+/* CONTAINER */
+
+.cadastro-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* CABEÇALHO */
+
+.cadastro-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+    animation: cadastroEntrada .5s ease both;
+}
+
+.cadastro-etiqueta {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #b77b4b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cadastro-cabecalho h2 {
+    margin-bottom: 9px;
+    color: #38251f;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.cadastro-cabecalho p {
+    margin: 0;
+    color: #806d60;
+    font-size: 14px;
+}
+
+.cadastro-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 62px;
+    height: 62px;
+    border: 1px solid #e5c69f;
+    border-radius: 17px;
+    background: #f1dfc8;
+    font-size: 29px;
+}
+
+/* CARTÃO */
+
+.cadastro-card {
+    overflow: hidden;
+    border: 1px solid #eee3d3;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(56, 37, 31, .08);
+    animation: cadastroEntrada .65s ease both;
+}
+
+/* CABEÇALHO DO CARTÃO */
+
+.cadastro-card-header {
+    padding: 23px 28px;
+    border-bottom: 1px solid #eee3d3;
+    background: linear-gradient(110deg, #fffaf2, #f3e8d8);
+}
+
+.cadastro-card-header h5 {
+    margin-bottom: 6px;
+    color: #38251f;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.cadastro-card-header p {
+    margin: 0;
+    color: #806d60;
+    font-size: 13px;
+}
+
+/* CORPO */
+
+.cadastro-card-body {
+    padding: 30px;
+}
+
+/* CAMPOS */
+
+.campo-cadastro {
+    margin-bottom: 23px;
+}
+
+.campo-cadastro label {
+    display: block;
+    margin-bottom: 9px;
+    color: #59382d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo-cadastro label span {
+    color: #b45a43;
+}
+
+.campo-cadastro .form-control {
+    min-height: 47px;
+    padding: 11px 14px;
+    border: 1px solid #e5d6c5;
+    border-radius: 9px;
+    background: #fffdf9;
+    color: #49372d;
+    font-size: 14px;
+    transition: border-color .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.campo-cadastro .form-control::placeholder {
+    color: #ad9c8e;
+    font-size: 13px;
+}
+
+.campo-cadastro .form-control:hover {
+    border-color: #c99b6c;
+}
+
+.campo-cadastro .form-control:focus {
+    border-color: #b77b4b;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(183, 123, 75, .14);
+    outline: none;
+}
+
+.campo-completo {
+    width: 100%;
+}
+
+/* SENHA INICIAL */
+
+.senha-inicial {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 5px;
+    margin-bottom: 28px;
+    padding: 19px;
+    border: 1px solid #ead5b9;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #fff8ec, #f8eddd);
+}
+
+.senha-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #f0dfc7;
+    font-size: 21px;
+}
+
+.senha-inicial strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #59382d;
+    font-size: 13px;
+}
+
+.senha-valor {
+    margin-bottom: 5px;
+    color: #80512f;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.senha-inicial small {
+    display: block;
+    color: #806d60;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ALERTA DE ERRO */
+
+.cadastro-alerta {
+    margin-bottom: 25px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* AÇÕES */
+
+.cadastro-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 5px;
+}
+
+/* BOTÃO CADASTRAR */
+
+.btn-cadastrar-cliente {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 23px;
+    border: 1px solid #59382d;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #38251f, #704735);
+    color: #fffaf2;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.btn-cadastrar-cliente:hover {
+    transform: translateY(-3px);
+    border-color: #b77b4b;
+    background: linear-gradient(110deg, #704735, #59382d);
+    box-shadow: 0 7px 17px rgba(56, 37, 31, .18);
+}
+
+.btn-cadastrar-cliente:active {
+    transform: scale(.97);
+}
+
+.btn-cadastrar-cliente:focus-visible {
+    outline: 3px solid rgba(183, 123, 75, .35);
+    outline-offset: 3px;
+}
+
+/* BOTÃO CANCELAR */
+
+.btn-cancelar-cliente {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 11px 23px;
+    border: 1px solid #d6a66f;
+    border-radius: 30px;
+    background: #fffaf2;
+    color: #59382d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .3s ease;
+}
+
+.btn-cancelar-cliente:hover {
+    transform: translateY(-3px);
+    border-color: #59382d;
+    background: #f3e8d8;
+    color: #38251f;
+}
+
+/* OBSERVAÇÃO */
+
+.cadastro-observacao {
+    margin: 20px 0 0;
+    color: #958477;
+    font-size: 11px;
+}
+
+.cadastro-observacao span {
+    color: #b45a43;
+    font-weight: 800;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes cadastroEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    .cadastro-container {
+        max-width: 100%;
+    }
+
+    .cadastro-cabecalho h2 {
+        font-size: 26px;
+    }
+
+    .cadastro-card-body {
+        padding: 23px;
+    }
+
+    .cadastro-card-header {
+        padding: 20px 23px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+
+    .pagina-cadastro-cliente main {
+        padding-top: 25px !important;
+        padding-bottom: 25px !important;
+    }
+
+    .cadastro-cabecalho {
+        align-items: flex-start;
+    }
+
+    .cadastro-cabecalho h2 {
+        font-size: 23px;
+    }
+
+    .cadastro-icone {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .cadastro-card {
+        border-radius: 12px;
+    }
+
+    .cadastro-card-body {
+        padding: 19px;
+    }
+
+    .cadastro-card-header {
+        padding: 18px 19px;
+    }
+
+    .cadastro-acoes {
+        flex-direction: column;
+    }
+
+    .btn-cadastrar-cliente,
+    .btn-cancelar-cliente {
+        width: 100%;
+    }
+
+    .senha-inicial {
+        padding: 15px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cadastro-cabecalho,
+    .cadastro-card {
+        animation: none;
+    }
+
+    .btn-cadastrar-cliente,
+    .btn-cancelar-cliente,
+    .campo-cadastro .form-control {
+        transition: none;
+    }
+}
