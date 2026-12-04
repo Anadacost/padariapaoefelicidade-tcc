@@ -1,0 +1,465 @@
+
+/* ==================================================
+   PÃO & FELICIDADE
+   CONSULTAR PEDIDOS - ÁREA DO FUNCIONÁRIO
+   Arquivo: vendas.css
+================================================== */
+
+/* FUNDO GERAL */
+
+.pedidos-funcionario {
+    min-height: 100vh;
+    background-color: #fffaf2;
+    color: #49372d;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.pedidos-funcionario main {
+    min-height: 75vh;
+}
+
+/* CABEÇALHO */
+
+.pedidos-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 30px;
+    animation: vendasEntrada .5s ease both;
+}
+
+.pedidos-subtitulo {
+    display: inline-block;
+    color: #b77b4b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.pedidos-cabecalho h2 {
+    color: #38251f;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.pedidos-cabecalho p {
+    color: #806d60;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* BOTÃO VOLTAR */
+
+.btn-voltar-pedidos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 20px;
+    color: #59382d;
+    background: #fffaf2;
+    border: 1px solid #d6a66f;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.btn-voltar-pedidos:hover {
+    color: #fffaf2;
+    background: #59382d;
+    border-color: #59382d;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 17px rgba(56, 37, 31, .16);
+}
+
+.btn-voltar-pedidos:focus {
+    outline: 3px solid rgba(214, 166, 111, .35);
+    outline-offset: 3px;
+}
+
+/* CARTÃO DE PEDIDOS */
+
+.pedidos-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #eee3d3;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(56, 37, 31, .08);
+    animation: vendasEntrada .6s ease both;
+}
+
+/* CABEÇALHO DO CARTÃO */
+
+.pedidos-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 23px 26px;
+    background: linear-gradient(110deg, #fffaf2, #f3e8d8);
+    border-bottom: 1px solid #eee3d3;
+}
+
+.pedidos-card-header h5 {
+    color: #38251f;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.pedidos-card-header p {
+    color: #806d60;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ÍCONE */
+
+.pedidos-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #f1dfc8;
+    border: 1px solid #e5c69f;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+/* ÁREA DE ROLAGEM DA TABELA */
+
+.pedidos-card .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* TABELA */
+
+.tabela-pedidos {
+    width: 100%;
+    min-width: 1100px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* CABEÇALHO DA TABELA */
+
+.tabela-pedidos thead th {
+    padding: 16px 13px;
+    color: #fffaf2;
+    background: linear-gradient(110deg, #38251f, #704735);
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* CÉLULAS */
+
+.tabela-pedidos tbody td {
+    padding: 17px 13px;
+    color: #49372d;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee3d3;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.tabela-pedidos tbody tr {
+    transition: background-color .25s ease;
+}
+
+.tabela-pedidos tbody tr:hover td {
+    background-color: #fff8ed;
+}
+
+.tabela-pedidos tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* NÚMERO DO PEDIDO */
+
+.pedido-numero {
+    display: inline-block;
+    padding: 7px 11px;
+    color: #59382d;
+    background: #f4e7d5;
+    border: 1px solid #ead5b9;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* NOME DO CLIENTE */
+
+.pedido-cliente {
+    color: #38251f;
+    font-weight: 700;
+}
+
+/* DATA */
+
+.pedido-data {
+    color: #806d60;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* COLUNA DE PRODUTOS */
+
+.coluna-produtos {
+    min-width: 220px;
+}
+
+/* PRODUTOS DO PEDIDO */
+
+.produto-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #e8d7c3;
+}
+
+.produto-pedido:last-child {
+    border-bottom: none;
+}
+
+.produto-pedido strong {
+    color: #59382d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.produto-pedido span {
+    color: #806d60;
+    font-size: 11px;
+}
+
+.produto-pedido b {
+    color: #49372d;
+    font-weight: 700;
+}
+
+/* QUANDO NÃO HOUVER PRODUTOS */
+
+.produto-vazio {
+    color: #9b8b7e;
+    font-size: 12px;
+}
+
+/* RECEBIMENTO E PAGAMENTO */
+
+.pedido-informacao {
+    display: inline-block;
+    padding: 7px 10px;
+    color: #59382d;
+    background: #f8f0e5;
+    border: 1px solid #eadbc8;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* VALOR TOTAL */
+
+.pedido-total {
+    color: #80512f;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* STATUS DOS PEDIDOS */
+
+.status-pedido {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* PENDENTE */
+
+.status-pendente {
+    color: #80540b;
+    background: #fff0c7;
+    border: 1px solid #f1d98f;
+}
+
+/* EM PREPARAÇÃO */
+
+.status-preparacao {
+    color: #245b73;
+    background: #dceff7;
+    border: 1px solid #b9dce9;
+}
+
+/* PRONTO */
+
+.status-pronto {
+    color: #315a91;
+    background: #e1ebfb;
+    border: 1px solid #c5d7f3;
+}
+
+/* SAIU PARA ENTREGA */
+
+.status-entrega {
+    color: #65518a;
+    background: #eee6fa;
+    border: 1px solid #d9c9ee;
+}
+
+/* ENTREGUE */
+
+.status-entregue {
+    color: #286344;
+    background: #dff2e6;
+    border: 1px solid #bde2c9;
+}
+
+/* CANCELADO */
+
+.status-cancelado {
+    color: #923b35;
+    background: #f9e1df;
+    border: 1px solid #efc3bf;
+}
+
+/* NENHUM PEDIDO CADASTRADO */
+
+.pedidos-vazio {
+    padding: 55px 20px !important;
+    text-align: center;
+    background: #fffdf9 !important;
+}
+
+.pedidos-vazio span {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 38px;
+}
+
+.pedidos-vazio strong {
+    display: block;
+    color: #59382d;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.pedidos-vazio p {
+    color: #958477;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes vendasEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE - TABLETS */
+
+@media (max-width: 768px) {
+
+    .pedidos-funcionario main {
+        padding-top: 30px !important;
+        padding-bottom: 30px !important;
+    }
+
+    .pedidos-cabecalho {
+        align-items: flex-start;
+    }
+
+    .pedidos-cabecalho h2 {
+        font-size: 25px;
+    }
+
+    .btn-voltar-pedidos {
+        width: 100%;
+    }
+
+    .pedidos-card-header {
+        padding: 18px;
+    }
+
+    .pedidos-card-header h5 {
+        font-size: 17px;
+    }
+
+    .pedidos-icone {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+}
+
+/* RESPONSIVIDADE - CELULARES */
+
+@media (max-width: 480px) {
+
+    .pedidos-cabecalho h2 {
+        font-size: 23px;
+    }
+
+    .pedidos-subtitulo {
+        font-size: 10px;
+    }
+
+    .pedidos-card {
+        border-radius: 10px;
+    }
+
+    .pedidos-card-header {
+        padding: 15px;
+    }
+
+    .pedidos-vazio {
+        padding: 35px 15px !important;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pedidos-cabecalho,
+    .pedidos-card {
+        animation: none;
+    }
+
+    .btn-voltar-pedidos,
+    .tabela-pedidos tbody tr {
+        transition: none;
+    }
+}
