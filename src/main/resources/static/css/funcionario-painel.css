@@ -1,0 +1,307 @@
+
+    /* =========================================
+       PAINEL DO FUNCIONÁRIO
+       PÃO & FELICIDADE
+    ========================================= */
+.historico-icon {
+        background: #eee2d5;
+    }
+.funcionario-page {
+    animation: painelEntrada 0.5s ease;
+}
+
+.funcionario-header {
+    background: linear-gradient(120deg, #4b2c20, #80513b);
+    color: #fffdf8;
+    padding: 38px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 8px 24px rgba(75, 44, 32, 0.13);
+}
+
+.funcionario-etiqueta,
+.perfil-etiqueta {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.funcionario-etiqueta {
+    color: #f4c56b;
+}
+
+.funcionario-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.funcionario-header p {
+    color: #f3e8da;
+    max-width: 650px;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+.funcionario-header-icon {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    border-radius: 22px;
+    background: rgba(255, 253, 248, 0.13);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.2rem;
+}
+
+/* TÍTULOS */
+
+.secao-titulo h2 {
+    color: #4b2c20;
+    font-weight: 800;
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+}
+
+.secao-titulo p {
+    color: #806b5d;
+    margin-bottom: 0;
+}
+
+/* CARTÕES PRINCIPAIS */
+
+.funcionario-card {
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 18px rgba(75, 44, 32, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.funcionario-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(75, 44, 32, 0.12);
+}
+
+.card-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    font-size: 2rem;
+    margin-bottom: 22px;
+}
+
+.estoque-icon {
+    background: #f3e5d3;
+}
+
+.pedidos-icon {
+    background: #f8e9d2;
+}
+
+.funcionario-card h3 {
+    color: #4b2c20;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.funcionario-card p {
+    color: #806b5d;
+    line-height: 1.7;
+    flex-grow: 1;
+    margin-bottom: 25px;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.btn-funcionario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #704735;
+    color: #fffdf8;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-funcionario:hover {
+    background: #4b2c20;
+    color: #fffdf8;
+    transform: translateY(-2px);
+}
+
+.btn-funcionario:active {
+    transform: scale(0.98);
+}
+
+/* MINHA ÁREA */
+
+.funcionario-perfil {
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 18px rgba(75, 44, 32, 0.05);
+}
+
+.perfil-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.perfil-etiqueta {
+    color: #a16b3d;
+}
+
+.funcionario-perfil h2 {
+    color: #4b2c20;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.funcionario-perfil p {
+    color: #806b5d;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.perfil-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-perfil {
+    display: inline-block;
+    text-decoration: none;
+    background: #704735;
+    color: #fffdf8;
+    padding: 11px 18px;
+    border: 1px solid #704735;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-perfil:hover {
+    background: #4b2c20;
+    color: #fffdf8;
+    transform: translateY(-2px);
+}
+
+.btn-perfil-secundario {
+    background: transparent;
+    color: #704735;
+}
+
+.btn-perfil-secundario:hover {
+    background: #f3e5d3;
+    color: #4b2c20;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes painelEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .funcionario-header {
+        padding: 25px;
+    }
+
+    .funcionario-header h1 {
+        font-size: 1.55rem;
+    }
+
+    .funcionario-header-icon {
+        width: 70px;
+        height: 70px;
+        min-width: 70px;
+        font-size: 2.3rem;
+    }
+
+    .funcionario-card {
+        padding: 23px;
+    }
+
+    .funcionario-perfil {
+        padding: 22px;
+    }
+
+    .perfil-conteudo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .perfil-acoes {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .funcionario-header {
+        padding: 22px;
+    }
+
+    .funcionario-header-icon {
+        display: none;
+    }
+
+    .perfil-acoes {
+        flex-direction: column;
+    }
+
+    .btn-perfil {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .funcionario-page,
+    .funcionario-card,
+    .btn-funcionario,
+    .btn-perfil {
+        animation: none;
+        transition: none;
+    }
+
+    .funcionario-card:hover,
+    .btn-funcionario:hover,
+    .btn-perfil:hover {
+        transform: none;
+    }
+}

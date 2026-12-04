@@ -1,5 +1,5 @@
 
-package senai499.com.br.paoefelicidade.controller;
+        package senai499.com.br.paoefelicidade.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,7 +29,10 @@ public class AdminVendasController {
         this.itensPedidoRepository = itensPedidoRepository;
     }
 
+    // =========================================
     // LISTAR TODOS OS PEDIDOS
+    // Mais recentes primeiro
+    // =========================================
     @GetMapping
     public String listarVendas(Model model) {
 
@@ -38,12 +41,17 @@ public class AdminVendasController {
                 pedidosRepository.findAllByOrderByDataPedidoDesc()
         );
 
-        model.addAttribute("statusDisponiveis", StatusPedidos.values());
+        model.addAttribute(
+                "statusDisponiveis",
+                StatusPedidos.values()
+        );
 
         return "admin/vendas";
     }
 
+    // =========================================
     // HISTÓRICO DE PRODUTOS VENDIDOS
+    // =========================================
     @GetMapping("/historico")
     public String consultarHistoricoVendas(Model model) {
 
@@ -58,23 +66,27 @@ public class AdminVendasController {
         return "admin/consultar-vendas";
     }
 
+    // =========================================
     // LISTAR SOMENTE PEDIDOS PENDENTES
+    // Mais antigos primeiro
+    // =========================================
     @GetMapping("/pendentes")
     public String listarPendentes(Model model) {
 
         model.addAttribute(
                 "pedidos",
-                pedidosRepository.findByStatusOrderByDataPedidoDesc(
+                pedidosRepository.findByStatusOrderByDataPedidoAsc(
                         StatusPedidos.PENDENTE
                 )
         );
 
-        model.addAttribute("statusDisponiveis", StatusPedidos.values());
-
         return "admin/vendas-pendentes";
     }
 
+    // =========================================
     // ALTERAR STATUS DO PEDIDO
+    // Disponível na página geral de vendas
+    // =========================================
     @PostMapping("/alterar-status/{id}")
     public String alterarStatus(
             @PathVariable Long id,
@@ -93,6 +105,14 @@ public class AdminVendasController {
 
             return "redirect:/admin/vendas";
 
-        }).orElse("redirect:/admin/vendas");
+        }).orElseGet(() -> {
+
+            redirectAttributes.addFlashAttribute(
+                    "mensagem",
+                    "Pedido não encontrado."
+            );
+
+            return "redirect:/admin/vendas";
+        });
     }
 }

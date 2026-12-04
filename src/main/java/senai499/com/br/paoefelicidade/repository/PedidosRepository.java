@@ -1,5 +1,5 @@
 
-package senai499.com.br.paoefelicidade.repository;
+        package senai499.com.br.paoefelicidade.repository;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -36,13 +36,23 @@ public interface PedidosRepository extends JpaRepository<PedidosModel, Long> {
     })
     List<PedidosModel> findAllByOrderByDataPedidoDesc();
 
-    // PEDIDOS FILTRADOS POR STATUS
+    // PEDIDOS FILTRADOS POR STATUS - MAIS RECENTES PRIMEIRO
     @EntityGraph(attributePaths = {
             "cliente",
             "itens",
             "itens.produto"
     })
     List<PedidosModel> findByStatusOrderByDataPedidoDesc(
+            StatusPedidos status
+    );
+
+    // PEDIDOS PENDENTES - MAIS ANTIGOS PRIMEIRO
+    @EntityGraph(attributePaths = {
+            "cliente",
+            "itens",
+            "itens.produto"
+    })
+    List<PedidosModel> findByStatusOrderByDataPedidoAsc(
             StatusPedidos status
     );
 

@@ -1,38 +1,113 @@
 
 <footer th:fragment="footer"
         xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
         class="footer-padrao">
 
     <div class="container">
 
         <div class="footer-conteudo">
 
-            <div>
-                <h4>🥖 Pão e Felicidade</h4>
-                <p>Feito com amor e carinho.</p>
+            <!-- MARCA -->
+            <div class="footer-marca">
+                <a th:href="@{/}" class="footer-logo">
+                    <span class="footer-logo-simbolo">❧</span>
+                    <span>Pão <strong>&</strong> Felicidade</span>
+                </a>
+
+                <p class="footer-slogan">
+                    Feito com amor e carinho.
+                </p>
+
+                <p class="footer-descricao">
+                    Tradição, carinho e sabor em cada detalhe.
+                    É sempre um prazer fazer parte dos seus momentos.
+                </p>
             </div>
 
-            <div>
+            <!-- NAVEGAÇÃO -->
+            <div class="footer-coluna">
                 <h5>Navegação</h5>
+
                 <a th:href="@{/}">Início</a>
-                <a href="/#sobre">Sobre nós</a>
-                <a href="/#produtos">Produtos</a>
-                <a href="/#contato">Contato</a>
+                <a th:href="@{/#sobre}">Sobre nós</a>
+                <a th:href="@{/cardapio}">Cardápio</a>
+                <a th:href="@{/#servicos}">Serviços</a>
+                <a th:href="@{/#contato}">Contato</a>
             </div>
 
-            <div>
+            <!-- CONTA -->
+            <div class="footer-coluna">
                 <h5>Minha conta</h5>
-                <a th:href="@{/login}">Entrar</a>
+
+                <a sec:authorize="!isAuthenticated()"
+                   th:href="@{/login}">
+                    Entrar
+                </a>
+
+                <a sec:authorize="hasRole('CLIENTE')"
+                   th:href="@{/cliente/painel}">
+                    Meu painel
+                </a>
+
+                <a sec:authorize="hasRole('CLIENTE')"
+                   th:href="@{/cliente/pedidos}">
+                    Meus pedidos
+                </a>
+
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/dashboard}">
+                    Administração
+                </a>
+
+                <a sec:authorize="hasRole('FUNCIONARIO')"
+                   th:href="@{/funcionario/painel}">
+                    Área do funcionário
+                </a>
+            </div>
+
+            <!-- ATENDIMENTO -->
+            <div class="footer-coluna footer-atendimento">
+                <h5>Atendimento</h5>
+
+                <div class="footer-info">
+                    <span class="footer-icone">◷</span>
+                    <div>
+                        <strong>Horário de funcionamento</strong>
+                        <p>Das 05h00 às 18h30</p>
+                    </div>
+                </div>
+
+                <div class="footer-info">
+                    <span class="footer-icone">⌖</span>
+                    <div>
+                        <strong>Fale conosco</strong>
+                        <a th:href="@{/#contato}">
+                            Entre em contato
+                        </a>
+                    </div>
+                </div>
             </div>
 
         </div>
 
+        <!-- RODAPÉ INFERIOR -->
         <div class="footer-final">
-            <p class="mb-0">
-                Sistema de Gestão Pão e Felicidade &copy; 2026
+
+            <p>
+                © <span th:text="${#dates.year(#dates.createNow())}">2026</span>
+                Pão & Felicidade. Todos os direitos reservados.
             </p>
+
+            <p class="footer-assinatura">
+                Feito com <span>♥</span> e carinho.
+            </p>
+
+            <a th:href="@{/}" class="footer-topo">
+                Voltar ao topo ↑
+            </a>
+
         </div>
 
     </div>
-
 </footer>

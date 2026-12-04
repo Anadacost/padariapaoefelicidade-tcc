@@ -6,205 +6,167 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Painel do Funcionário | Pão e Felicidade</title>
+    <title>Painel do Funcionário | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/funcionario-painel.css}">
 </head>
 
-<body class="bg-light">
+<body>
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container py-5 funcionario-page">
 
-    <div class="mb-4">
-        <h2 class="fw-bold">Painel do Funcionário</h2>
-        <p class="text-muted">
-            Bem-vindo à sua área de controle do Pão e Felicidade!
-        </p>
-    </div>
+    <!-- CABEÇALHO -->
+    <section class="funcionario-header mb-5">
 
-    <!-- RESUMO -->
-    <div class="row g-3 mb-4">
+        <div>
+            <span class="funcionario-etiqueta">ÁREA DE TRABALHO</span>
 
-        <!-- VER ESTOQUE -->
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Ver estoque</h5>
+            <h1>Painel do Funcionário</h1>
 
-                    <p class="text-muted">
-                        Consulte a quantidade disponível dos produtos.
+            <p>
+                Bem-vindo à sua área de controle do Pão & Felicidade!
+                Aqui você pode consultar o estoque e acompanhar os pedidos.
+            </p>
+        </div>
+
+        <div class="funcionario-header-icon">
+            <span>👨‍🍳</span>
+        </div>
+
+    </section>
+
+    <!-- ACESSOS PRINCIPAIS -->
+    <section class="mb-5">
+
+        <div class="secao-titulo mb-4">
+            <h2>Acessos principais</h2>
+            <p>Escolha o que deseja consultar.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- ESTOQUE -->
+            <div class="col-md-4">
+
+                <article class="funcionario-card h-100">
+
+                    <div class="card-icon estoque-icon">
+                        📦
+                    </div>
+
+                    <h3>Ver Estoque</h3>
+
+                    <p>
+                        Consulte os produtos cadastrados e verifique
+                        as quantidades disponíveis para identificar
+                        o que precisa de reposição.
                     </p>
 
                     <a th:href="@{/funcionario/estoque}"
-                       class="btn btn-primary">
+                       class="btn-funcionario">
                         Consultar estoque
+                        <span>→</span>
                     </a>
-                </div>
+
+                </article>
+
             </div>
-        </div>
 
-        <!-- ATENDIMENTOS -->
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Atendimentos</h5>
+            <!-- PEDIDOS -->
+            <div class="col-md-4">
 
-                    <h2 class="fw-bold">—</h2>
+                <article class="funcionario-card h-100">
 
-                    <p class="text-muted mb-0">
-                        Consulte os atendimentos dos clientes.
-                    </p>
-                </div>
-            </div>
-        </div>
+                    <div class="card-icon pedidos-icon">
+                        🛍️
+                    </div>
 
-        <!-- PEDIDOS -->
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h5 class="card-title">Pedidos</h5>
+                    <h3>Ver Pedidos</h3>
 
-                    <p class="text-muted">
-                        Acompanhe os pedidos recebidos pela padaria.
+                    <p>
+                        Consulte os pedidos realizados pelos clientes,
+                        confira os produtos escolhidos e acompanhe
+                        as informações de cada pedido.
                     </p>
 
                     <a th:href="@{/funcionario/pedidos}"
-                       class="btn btn-primary">
+                       class="btn-funcionario">
                         Consultar pedidos
+                        <span>→</span>
                     </a>
-                </div>
+
+                </article>
+
             </div>
-        </div>
 
-    </div>
+            <!-- HISTÓRICO DE VENDAS -->
+            <div class="col-md-4">
 
-    <!-- ESTOQUE -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body">
+                <article class="funcionario-card h-100">
 
-            <h4 class="fw-bold mb-3">Consultar estoque</h4>
-
-            <p class="text-muted">
-                Verifique a quantidade disponível dos produtos e
-                identifique aqueles que precisam de reposição.
-            </p>
-
-            <a th:href="@{/funcionario/estoque}"
-               class="btn btn-primary">
-                <i class="bi bi-box-seam"></i>
-                Ver estoque
-            </a>
-
-        </div>
-    </div>
-
-    <!-- PEDIDOS E VENDAS -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body">
-
-            <h4 class="fw-bold mb-3">Pedidos e vendas</h4>
-
-            <p class="text-muted">
-                Acesse as informações dos pedidos realizados na padaria.
-            </p>
-
-            <div class="row g-3">
-
-                <!-- CONSULTAR PEDIDOS -->
-                <div class="col-md-4">
-                    <div class="card h-100 border">
-                        <div class="card-body d-flex flex-column">
-
-                            <h5 class="fw-bold">Consultar pedidos</h5>
-
-                            <p class="text-muted">
-                                Consulte os pedidos, produtos escolhidos e status.
-                            </p>
-
-                            <a th:href="@{/funcionario/pedidos}"
-                               class="btn btn-primary mt-auto">
-                                Acessar pedidos
-                            </a>
-
-                        </div>
+                    <div class="card-icon historico-icon">
+                        📊
                     </div>
-                </div>
 
-                <!-- PEDIDOS PENDENTES -->
-                <div class="col-md-4">
-                    <div class="card h-100 border">
-                        <div class="card-body d-flex flex-column">
+                    <h3>Histórico de Vendas</h3>
 
-                            <h5 class="fw-bold">Pedidos pendentes</h5>
+                    <p>
+                        Consulte o histórico das vendas realizadas
+                        pela padaria.
+                    </p>
 
-                            <p class="text-muted">
-                                Consulte os pedidos que aguardam atendimento.
-                            </p>
+                    <a th:href="@{/funcionario/pedidos/historico}"
+                       class="btn-funcionario">
+                        Ver histórico
+                        <span>→</span>
+                    </a>
 
-                            <a th:href="@{/funcionario/pedidos/pendentes}"
-                               class="btn btn-outline-primary mt-auto">
-                                Consultar pendentes
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HISTÓRICO DE VENDAS -->
-                <div class="col-md-4">
-                    <div class="card h-100 border">
-                        <div class="card-body d-flex flex-column">
-
-                            <h5 class="fw-bold">Histórico de vendas</h5>
-
-                            <p class="text-muted">
-                                Consulte o histórico de vendas realizadas.
-                            </p>
-
-                            <a th:href="@{/funcionario/pedidos/historico}"
-                               class="btn btn-outline-primary mt-auto">
-                                Ver histórico
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
+                </article>
 
             </div>
 
         </div>
-    </div>
+
+    </section>
 
     <!-- MINHA ÁREA -->
-    <div class="card shadow-sm border-0">
-        <div class="card-body">
+    <section class="funcionario-perfil">
 
-            <h4 class="fw-bold mb-3">Minha área</h4>
+        <div class="perfil-conteudo">
 
-            <p class="text-muted">
-                Aqui você poderá gerenciar suas atividades e seus dados.
-            </p>
+            <div>
+                <span class="perfil-etiqueta">DADOS PESSOAIS</span>
 
-            <div class="d-flex flex-wrap gap-2">
+                <h2>Minha Área</h2>
+
+                <p>
+                    Consulte seus dados pessoais ou atualize sua senha
+                    de acesso ao sistema.
+                </p>
+            </div>
+
+            <div class="perfil-acoes">
 
                 <a th:href="@{/funcionario/perfil}"
-                   class="btn btn-outline-primary">
+                   class="btn-perfil">
                     Meu perfil
                 </a>
 
                 <a th:href="@{/funcionario/senha}"
-                   class="btn btn-outline-secondary">
+                   class="btn-perfil btn-perfil-secundario">
                     Alterar senha
                 </a>
 
             </div>
 
         </div>
-    </div>
+
+    </section>
 
 </main>
 

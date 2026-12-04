@@ -8,36 +8,355 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Produtos | Pão e Felicidade</title>
+    <title>Produtos | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        :root {
+            --marrom-escuro: #4b2c20;
+            --marrom: #63301f;
+            --marrom-claro: #7c432e;
+            --dourado: #f4c56b;
+            --creme: #f8f1e7;
+            --branco: #fffdf8;
+            --borda: #ead7c2;
+        }
+
+        body {
+            background: var(--creme);
+            color: var(--marrom-escuro);
+            font-family: Arial, sans-serif;
+        }
+
+        .produtos-main {
+            padding-top: 38px;
+            padding-bottom: 55px;
+        }
+
+        .produtos-cabecalho {
+            background: linear-gradient(135deg, var(--marrom-escuro), var(--marrom-claro));
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 22px rgba(75, 44, 32, .13);
+        }
+
+        .produtos-cabecalho h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .produtos-cabecalho p {
+            color: #f4e5d5;
+            margin: 0;
+        }
+
+        .produtos-etiqueta {
+            color: var(--dourado);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .btn-novo-produto {
+            background: var(--dourado);
+            color: var(--marrom-escuro);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .btn-novo-produto:hover {
+            background: #e9b653;
+            color: var(--marrom-escuro);
+            transform: translateY(-2px);
+        }
+
+        .produto-card {
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(75, 44, 32, .06);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .produto-card-cabecalho {
+            padding: 20px 23px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .produto-card-cabecalho h2 {
+            color: var(--marrom-escuro);
+            font-size: 19px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .produto-card-corpo {
+            padding: 23px;
+        }
+
+        .form-label {
+            color: var(--marrom-escuro);
+            font-weight: 700;
+        }
+
+        .form-control {
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus {
+            border-color: var(--marrom-claro);
+            box-shadow: 0 0 0 3px rgba(124, 67, 46, .10);
+        }
+
+        .btn-pesquisar {
+            background: var(--marrom);
+            border: 1px solid var(--marrom);
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn-pesquisar:hover {
+            background: var(--marrom-escuro);
+            color: white;
+        }
+
+        .btn-limpar {
+            border: 1px solid var(--borda);
+            color: var(--marrom);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-limpar:hover {
+            background: var(--creme);
+            color: var(--marrom-escuro);
+        }
+
+        .tabela-produtos {
+            margin: 0;
+            min-width: 850px;
+        }
+
+        .tabela-produtos thead th {
+            background: #f2e5d5;
+            color: var(--marrom-escuro);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: 15px 12px;
+            border: none;
+        }
+
+        .tabela-produtos tbody td {
+            padding: 14px 12px;
+            border-color: #f0e5d9;
+            color: #594237;
+        }
+
+        .tabela-produtos tbody tr:hover {
+            background: #fff9f0;
+        }
+
+        .produto-imagem {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--borda);
+            background: var(--creme);
+        }
+
+        .produto-sem-imagem {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--creme);
+            color: var(--marrom-claro);
+            font-size: 23px;
+        }
+
+        .produto-nome {
+            color: var(--marrom-escuro);
+            font-weight: 700;
+        }
+
+        .produto-preco {
+            color: var(--marrom);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .estoque-baixo {
+            color: #b42318;
+            font-weight: 800;
+        }
+
+        .estoque-normal {
+            color: #477047;
+            font-weight: 700;
+        }
+
+        .status-ativo {
+            background: #e8f0e4;
+            color: #41633c;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .status-inativo {
+            background: #eee9e4;
+            color: #74675d;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .btn-acao {
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 10px;
+        }
+
+        .btn-detalhes {
+            color: #79512f;
+            border: 1px solid #d8b98e;
+        }
+
+        .btn-detalhes:hover {
+            background: #f7ead7;
+            color: var(--marrom-escuro);
+        }
+
+        .btn-editar {
+            color: var(--marrom);
+            border: 1px solid #c99d83;
+        }
+
+        .btn-editar:hover {
+            background: var(--creme);
+            color: var(--marrom-escuro);
+        }
+
+        .btn-inativar {
+            color: #a93226;
+            border: 1px solid #d9aaa5;
+        }
+
+        .btn-inativar:hover {
+            background: #f9e8e6;
+            color: #8c2118;
+        }
+
+        .btn-ativar {
+            color: #41633c;
+            border: 1px solid #a8c29f;
+        }
+
+        .btn-ativar:hover {
+            background: #e8f0e4;
+            color: #304c2b;
+        }
+
+        .produtos-voltar {
+            display: inline-block;
+            margin-top: 5px;
+            color: var(--marrom);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .produtos-voltar:hover {
+            color: var(--marrom-claro);
+        }
+
+        .lista-vazia {
+            padding: 45px 15px !important;
+            color: #88776a !important;
+            text-align: center;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .produtos-main {
+                padding-top: 22px;
+            }
+
+            .produtos-cabecalho {
+                padding: 24px 20px;
+            }
+
+            .produtos-cabecalho h1 {
+                font-size: 25px;
+            }
+
+            .btn-novo-produto {
+                width: 100%;
+                text-align: center;
+            }
+
+            .produto-card-corpo {
+                padding: 15px;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container produtos-main">
 
     <!-- CABEÇALHO -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <section class="produtos-cabecalho">
 
-        <div>
-            <h2 class="fw-bold">Produtos</h2>
-            <p class="text-muted mb-0">
-                Gerencie os produtos da padaria.
-            </p>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+                <span class="produtos-etiqueta">PAINEL DE ADMINISTRAÇÃO</span>
+
+                <h1>Gestão de produtos</h1>
+
+                <p>
+                    Gerencie o catálogo, preços, imagens e estoque da padaria.
+                </p>
+            </div>
+
+            <a th:href="@{/produtos/cadastro}"
+               class="btn-novo-produto"
+               sec:authorize="hasRole('ADMIN')">
+                + Novo produto
+            </a>
+
         </div>
 
-        <a th:href="@{/produtos/cadastro}"
-           class="btn btn-primary"
-           sec:authorize="hasAnyRole('ADMIN', 'FUNCIONARIO')">
-            + Novo produto
-        </a>
-
-    </div>
+    </section>
 
     <!-- MENSAGENS -->
     <div class="alert alert-success"
@@ -50,32 +369,30 @@
          th:text="${erro}">
     </div>
 
-    <!-- AVISO DE ESTOQUE BAIXO -->
-    <div class="alert alert-warning"
-         sec:authorize="hasRole('FUNCIONARIO')">
-        <strong>Atenção!</strong>
-        Existem produtos com estoque abaixo de 10 unidades.
-        Avise o administrador para realizar a reposição.
-    </div>
-
     <!-- PESQUISA -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body">
+    <section class="produto-card">
+
+        <div class="produto-card-cabecalho">
+            <h2>Pesquisar produtos</h2>
+        </div>
+
+        <div class="produto-card-corpo">
 
             <form th:action="@{/produtos}"
                   method="get"
-                  class="row g-2 align-items-end">
+                  class="row g-3 align-items-end">
 
                 <div class="col-md-9">
 
-                    <label class="form-label">
-                        Pesquisar produto
+                    <label for="busca" class="form-label">
+                        Nome ou categoria
                     </label>
 
                     <input type="text"
+                           id="busca"
                            name="busca"
                            class="form-control"
-                           placeholder="Digite o nome ou a categoria..."
+                           placeholder="Ex.: pão francês, bolos, bebidas..."
                            th:value="${busca}">
 
                 </div>
@@ -83,12 +400,12 @@
                 <div class="col-md-3 d-flex gap-2">
 
                     <button type="submit"
-                            class="btn btn-primary w-100">
+                            class="btn btn-pesquisar flex-fill">
                         Pesquisar
                     </button>
 
                     <a th:href="@{/produtos}"
-                       class="btn btn-outline-secondary">
+                       class="btn btn-limpar">
                         Limpar
                     </a>
 
@@ -97,164 +414,194 @@
             </form>
 
         </div>
+
+    </section>
+
+    <!-- AVISO DE ESTOQUE BAIXO -->
+    <div class="alert alert-warning"
+         sec:authorize="hasRole('ADMIN')">
+        <strong>Atenção ao estoque!</strong>
+        Confira os produtos com menos de 10 unidades disponíveis.
     </div>
 
-    <!-- TABELA DE PRODUTOS -->
-    <div class="card shadow-sm border-0">
+    <!-- LISTAGEM -->
+    <section class="produto-card">
 
-        <div class="card-body">
+        <div class="produto-card-cabecalho d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-            <h5 class="fw-bold mb-3">
-                Produtos cadastrados
-            </h5>
+            <h2>Produtos cadastrados</h2>
 
-            <div class="table-responsive">
-
-                <table class="table table-hover align-middle">
-
-                    <thead class="table-light">
-                    <tr>
-                        <th>Produto</th>
-                        <th>Categoria</th>
-                        <th>Preço</th>
-                        <th>Estoque</th>
-                        <th>Status</th>
-                        <th class="text-center">Ações</th>
-                    </tr>
-                    </thead>
-
-                    <tbody>
-
-                    <tr th:each="produto : ${produtos}">
-
-                        <!-- NOME -->
-                        <td>
-                            <strong th:text="${produto.nome}"></strong>
-                        </td>
-
-                        <!-- CATEGORIA -->
-                        <td th:text="${produto.categoria}"></td>
-
-                        <!-- PREÇO -->
-                        <td th:text="${#numbers.formatCurrency(produto.preco)}"></td>
-
-                        <!-- ESTOQUE -->
-                        <td>
-
-                            <span th:text="${produto.quantidadeEstoque}"
-                                  th:classappend="${produto.quantidadeEstoque < 10} ? 'text-danger fw-bold' : ''">
-                            </span>
-
-                            <small th:if="${produto.quantidadeEstoque < 10}"
-                                   class="text-danger d-block">
-                                Estoque baixo
-                            </small>
-
-                        </td>
-
-                        <!-- STATUS -->
-                        <td>
-
-                            <span th:if="${produto.ativo}"
-                                  class="badge bg-success">
-                                Ativo
-                            </span>
-
-                            <span th:unless="${produto.ativo}"
-                                  class="badge bg-secondary">
-                                Inativo
-                            </span>
-
-                        </td>
-
-                        <!-- AÇÕES -->
-                        <td>
-
-                            <div class="d-flex justify-content-center flex-wrap gap-1">
-
-                                <!-- DETALHES -->
-                                <a th:href="@{/produtos/detalhes/{id}(id=${produto.id})}"
-                                   class="btn btn-sm btn-outline-info">
-                                    Detalhes
-                                </a>
-
-                                <!-- EDITAR -->
-                                <a th:href="@{/produtos/editar/{id}(id=${produto.id})}"
-                                   class="btn btn-sm btn-outline-primary">
-                                    Editar
-                                </a>
-
-                                <!-- INATIVAR -->
-                                <form th:if="${produto.ativo}"
-                                      th:action="@{/produtos/inativar/{id}(id=${produto.id})}"
-                                      method="post">
-
-                                    <input type="hidden"
-                                           th:name="${_csrf.parameterName}"
-                                           th:value="${_csrf.token}">
-
-                                    <button type="submit"
-                                            class="btn btn-sm btn-outline-danger"
-                                            onclick="return confirm('Deseja realmente inativar este produto?')">
-                                        Inativar
-                                    </button>
-
-                                </form>
-
-                                <!-- ATIVAR -->
-                                <form th:unless="${produto.ativo}"
-                                      th:action="@{/produtos/ativar/{id}(id=${produto.id})}"
-                                      method="post">
-
-                                    <input type="hidden"
-                                           th:name="${_csrf.parameterName}"
-                                           th:value="${_csrf.token}">
-
-                                    <button type="submit"
-                                            class="btn btn-sm btn-outline-success">
-                                        Ativar
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- LISTA VAZIA -->
-                    <tr th:if="${#lists.isEmpty(produtos)}">
-
-                        <td colspan="6"
-                            class="text-center py-4 text-muted">
-                            Nenhum produto encontrado.
-                        </td>
-
-                    </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
+            <span class="text-muted small">
+                Catálogo da padaria
+            </span>
 
         </div>
-    </div>
 
-    <!-- VOLTAR -->
-    <div class="mt-3">
+        <div class="table-responsive">
 
-        <a th:href="@{/funcionario/painel}"
-           class="btn btn-outline-secondary"
-           sec:authorize="hasRole('FUNCIONARIO')">
-            Voltar ao painel
-        </a>
+            <table class="table tabela-produtos align-middle">
+
+                <thead>
+                <tr>
+                    <th>Imagem</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Status</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="produto : ${produtos}">
+
+                    <!-- IMAGEM -->
+                    <td>
+
+                        <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
+                             th:src="@{${produto.imagem}}"
+                             th:alt="${produto.nome}"
+                             class="produto-imagem">
+
+                        <div th:if="${produto.imagem == null or produto.imagem.isEmpty()}"
+                             class="produto-sem-imagem">
+                            ♡
+                        </div>
+
+                    </td>
+
+                    <!-- NOME -->
+                    <td>
+                        <span class="produto-nome"
+                              th:text="${produto.nome}">
+                        </span>
+                    </td>
+
+                    <!-- CATEGORIA -->
+                    <td th:text="${produto.categoria}"></td>
+
+                    <!-- PREÇO -->
+                    <td class="produto-preco"
+                        th:text="${#numbers.formatCurrency(produto.preco)}">
+                    </td>
+
+                    <!-- ESTOQUE -->
+                    <td>
+
+                        <span th:text="${produto.quantidadeEstoque}"
+                              th:class="${produto.quantidadeEstoque < 10} ? 'estoque-baixo' : 'estoque-normal'">
+                        </span>
+
+                        <small th:if="${produto.quantidadeEstoque < 10}"
+                               class="text-danger d-block">
+                            Estoque baixo
+                        </small>
+
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+
+                        <span th:if="${produto.ativo}"
+                              class="status-ativo">
+                            Ativo
+                        </span>
+
+                        <span th:unless="${produto.ativo}"
+                              class="status-inativo">
+                            Inativo
+                        </span>
+
+                    </td>
+
+                    <!-- AÇÕES -->
+                    <td>
+
+                        <div class="d-flex justify-content-center flex-wrap gap-1">
+
+                            <a th:href="@{/produtos/detalhes/{id}(id=${produto.id})}"
+                               class="btn btn-sm btn-acao btn-detalhes">
+                                Detalhes
+                            </a>
+
+                            <a th:href="@{/produtos/editar/{id}(id=${produto.id})}"
+                               class="btn btn-sm btn-acao btn-editar">
+                                Editar
+                            </a>
+
+                            <!-- INATIVAR -->
+                            <form th:if="${produto.ativo}"
+                                  th:action="@{/produtos/inativar/{id}(id=${produto.id})}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-acao btn-inativar"
+                                        onclick="return confirm('Deseja realmente inativar este produto?')">
+                                    Inativar
+                                </button>
+
+                            </form>
+
+                            <!-- ATIVAR -->
+                            <form th:unless="${produto.ativo}"
+                                  th:action="@{/produtos/ativar/{id}(id=${produto.id})}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-acao btn-ativar">
+                                    Ativar
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                <!-- LISTA VAZIA -->
+                <tr th:if="${#lists.isEmpty(produtos)}">
+
+                    <td colspan="7" class="lista-vazia">
+                        <strong>Nenhum produto encontrado.</strong>
+                        <br>
+                        <small>Tente pesquisar por outro nome ou categoria.</small>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- VOLTAR AO PAINEL -->
+    <div class="mt-4">
 
         <a th:href="@{/dashboard}"
-           class="btn btn-outline-secondary"
+           class="produtos-voltar"
            sec:authorize="hasRole('ADMIN')">
-            Voltar ao painel
+            ← Voltar ao painel administrativo
+        </a>
+
+        <a th:href="@{/funcionario/painel}"
+           class="produtos-voltar"
+           sec:authorize="hasRole('FUNCIONARIO')">
+            ← Voltar ao painel do funcionário
         </a>
 
     </div>

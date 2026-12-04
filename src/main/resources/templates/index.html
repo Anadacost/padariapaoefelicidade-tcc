@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -7,359 +6,381 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Pão e Felicidade: pães, bolos, doces e salgados preparados com carinho.">
+          content="Pão & Felicidade: pães, bolos, doces e salgados preparados com amor e carinho.">
 
-    <title>Início | Pão e Felicidade</title>
+    <meta name="theme-color" content="#38251f">
 
-    <!-- Bootstrap local -->
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <title>Início | Pão & Felicidade</title>
 
-    <!-- CSS geral -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-
-    <!-- CSS da página inicial -->
     <link rel="stylesheet" th:href="@{/css/index.css}">
 </head>
 
 <body>
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-
-<!-- CAROUSEL -->
-<section class="carousel-section">
-
+<!-- DESTAQUE PRINCIPAL -->
+<section class="hero-section">
     <div id="carouselPadaria"
-         class="carousel slide"
-         data-bs-ride="carousel">
+         class="carousel slide carousel-fade"
+         data-bs-ride="carousel"
+         data-bs-interval="5500">
 
         <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselPadaria"
+                    data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Primeiro destaque"></button>
 
-            <button type="button"
-                    data-bs-target="#carouselPadaria"
-                    data-bs-slide-to="0"
-                    class="active"
-                    aria-current="true"
-                    aria-label="Slide 1">
-            </button>
+            <button type="button" data-bs-target="#carouselPadaria"
+                    data-bs-slide-to="1" aria-label="Segundo destaque"></button>
 
-            <button type="button"
-                    data-bs-target="#carouselPadaria"
-                    data-bs-slide-to="1"
-                    aria-label="Slide 2">
-            </button>
-
-            <button type="button"
-                    data-bs-target="#carouselPadaria"
-                    data-bs-slide-to="2"
-                    aria-label="Slide 3">
-            </button>
-
+            <button type="button" data-bs-target="#carouselPadaria"
+                    data-bs-slide-to="2" aria-label="Terceiro destaque"></button>
         </div>
 
         <div class="carousel-inner">
 
             <div class="carousel-item active">
+                <img th:src="@{/img/banner1.jpg}" class="hero-image"
+                     alt="Pães artesanais fresquinhos">
+                <div class="hero-overlay"></div>
 
-                <img src="/img/banner1.jpg"
-                     class="d-block w-100"
-                     alt="Pães fresquinhos">
+                <div class="container hero-container">
+                    <div class="hero-caption">
+                        <span class="hero-label">PÃO & FELICIDADE</span>
 
-                <div class="carousel-caption">
-                    <h2>O sabor que acolhe</h2>
+                        <h1>
+                            O sabor que transforma
+                            <span>momentos em felicidade.</span>
+                        </h1>
 
-                    <p>
-                        Produtos fresquinhos preparados com carinho
-                        para fazer parte do seu dia.
-                    </p>
+                        <p>
+                            Pães, doces e delícias preparados
+                            com carinho para fazer parte do seu dia.
+                        </p>
 
-                    <a href="#produtos" class="btn-principal">
-                        Conheça nossos produtos
-                    </a>
+                        <a th:href="@{/cardapio}" class="btn-hero">
+                            Conheça nosso cardápio <span>→</span>
+                        </a>
+                    </div>
                 </div>
-
             </div>
 
             <div class="carousel-item">
+                <img th:src="@{/img/banner2.jpg}" class="hero-image"
+                     alt="Bolos e doces preparados artesanalmente">
+                <div class="hero-overlay"></div>
 
-                <img src="/img/banner2.jpg"
-                     class="d-block w-100"
-                     alt="Bolos e doces">
+                <div class="container hero-container">
+                    <div class="hero-caption">
+                        <span class="hero-label">MOMENTOS ESPECIAIS</span>
 
-                <div class="carousel-caption">
-                    <h2>Momentos mais doces</h2>
+                        <h2>
+                            Um toque de doçura
+                            <span>em cada ocasião.</span>
+                        </h2>
 
-                    <p>
-                        Bolos e delícias especiais para compartilhar
-                        com quem você ama.
-                    </p>
+                        <p>
+                            Delícias preparadas para acompanhar
+                            suas comemorações e momentos especiais.
+                        </p>
 
-                    <a href="#produtos" class="btn-principal">
-                        Ver produtos
-                    </a>
+                        <a href="#servicos" class="btn-hero">
+                            Conheça nossos serviços <span>→</span>
+                        </a>
+                    </div>
                 </div>
-
             </div>
 
             <div class="carousel-item">
+                <img th:src="@{/img/banner3.jpg}" class="hero-image"
+                     alt="Café servido em uma padaria aconchegante">
+                <div class="hero-overlay"></div>
 
-                <img src="/img/banner3.jpg"
-                     class="d-block w-100"
-                     alt="Café da padaria">
+                <div class="container hero-container">
+                    <div class="hero-caption">
+                        <span class="hero-label">FEITO COM AMOR E CARINHO</span>
 
-                <div class="carousel-caption">
-                    <h2>Seu momento especial</h2>
+                        <h2>
+                            Seu dia merece
+                            <span>um sabor especial.</span>
+                        </h2>
 
-                    <p>
-                        Um bom café e aquele sabor que lembra casa.
-                    </p>
+                        <p>
+                            Um ambiente acolhedor e sabores
+                            que tornam os pequenos momentos especiais.
+                        </p>
 
-                    <a href="#sobre" class="btn-principal">
-                        Nossa história
-                    </a>
+                        <a href="#sobre" class="btn-hero">
+                            Conheça nossa história <span>→</span>
+                        </a>
+                    </div>
                 </div>
-
             </div>
 
         </div>
 
-        <button class="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselPadaria"
-                data-bs-slide="prev">
-
-            <span class="carousel-control-prev-icon"
-                  aria-hidden="true"></span>
-
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#carouselPadaria" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Anterior</span>
-
         </button>
 
-        <button class="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselPadaria"
-                data-bs-slide="next">
-
-            <span class="carousel-control-next-icon"
-                  aria-hidden="true"></span>
-
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#carouselPadaria" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Próximo</span>
-
         </button>
-
     </div>
-
 </section>
 
-
-<!-- SOBRE -->
-<section id="sobre" class="sobre-section">
-
+<!-- DIFERENCIAIS -->
+<section class="diferenciais-section">
     <div class="container">
+        <div class="diferenciais-grid">
 
+            <div class="diferencial-item">
+                <span class="diferencial-icon">✦</span>
+                <div>
+                    <strong>Feito com carinho</strong>
+                    <small>Dedicação em cada detalhe</small>
+                </div>
+            </div>
+
+            <div class="diferencial-item">
+                <span class="diferencial-icon">❧</span>
+                <div>
+                    <strong>Sabor especial</strong>
+                    <small>Delícias para seu dia</small>
+                </div>
+            </div>
+
+            <div class="diferencial-item">
+                <span class="diferencial-icon">♡</span>
+                <div>
+                    <strong>Tradição e cuidado</strong>
+                    <small>Um carinho a cada visita</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SOBRE NÓS -->
+<section id="sobre" class="sobre-section pagina-section">
+    <div class="container">
         <div class="sobre-content">
 
             <div class="sobre-image">
-                <img src="/img/sobre.jpg"
-                     alt="Ambiente da padaria Pão e Felicidade">
+                <img th:src="@{/img/sobre.png}"
+                     alt="Ambiente da Pão & Felicidade" loading="lazy">
+
+                <div class="sobre-image-detalhe">
+                    <span>♡</span>
+                    Feito com amor e carinho
+                </div>
             </div>
 
             <div class="sobre-text">
+                <span class="section-label">NOSSA HISTÓRIA</span>
 
-                <span class="section-label">Nossa história</span>
+                <h2>
+                    Mais que uma padaria,
+                    <span>um lugar especial.</span>
+                </h2>
 
-                <h2>Mais que uma padaria, um lugar especial</h2>
+                <div class="titulo-detalhe"></div>
 
                 <p>
-                    O Pão e Felicidade nasceu com o propósito de levar
-                    sabor, carinho e qualidade para a mesa de cada cliente.
+                    A Pão & Felicidade nasceu com o propósito
+                    de levar sabor, carinho e qualidade para
+                    a mesa de cada cliente.
                 </p>
 
                 <p>
-                    Acreditamos que os melhores momentos são aqueles
-                    compartilhados com pessoas especiais, acompanhados
-                    de um pão quentinho, um café ou uma deliciosa sobremesa.
+                    Acreditamos que os melhores momentos são
+                    aqueles compartilhados com pessoas especiais,
+                    acompanhados de um pão quentinho, um café
+                    ou uma deliciosa sobremesa.
                 </p>
 
                 <p>
-                    Cada produto é preparado pensando em proporcionar
-                    uma experiência especial, com dedicação e carinho.
+                    Cada produto é preparado pensando em
+                    proporcionar uma experiência especial,
+                    com dedicação e carinho.
                 </p>
 
                 <a href="#contato" class="btn-secundario">
-                    Entre em contato
+                    Venha nos conhecer <span>→</span>
                 </a>
-
             </div>
 
         </div>
-
     </div>
-
 </section>
 
-
 <!-- PRODUTOS -->
-<section id="produtos" class="produtos-section">
-
+<section id="produtos" class="produtos-section pagina-section">
     <div class="container">
 
         <div class="section-heading">
-
-            <span class="section-label">Nossas delícias</span>
-
-            <h2>Conheça nossos produtos</h2>
+            <span class="section-label">NOSSAS DELÍCIAS</span>
+            <h2>Sabores que encantam</h2>
 
             <p>
-                Sabores preparados com carinho para todos os momentos.
+                Preparados com carinho para acompanhar
+                os melhores momentos do seu dia.
             </p>
 
+            <div class="titulo-detalhe titulo-centralizado"></div>
         </div>
 
         <div class="produtos-grid">
 
             <article class="produto-card">
-
-                <img src="/img/paes.jpg" alt="Pães">
-
-                <div class="produto-info">
-                    <h3>Pães</h3>
-
-                    <p>
-                        Pães fresquinhos e saborosos para começar
-                        bem o seu dia.
-                    </p>
+                <div class="produto-imagem">
+                    <img th:src="@{/img/paes.jpg}"
+                         alt="Pães fresquinhos" loading="lazy">
                 </div>
 
+                <div class="produto-info">
+                    <span class="produto-numero">01</span>
+                    <h3>Pães</h3>
+                    <p>
+                        Pães fresquinhos e saborosos
+                        para começar bem o seu dia.
+                    </p>
+                </div>
             </article>
 
             <article class="produto-card">
-
-                <img src="/img/bolos.jpg" alt="Bolos e doces">
+                <div class="produto-imagem">
+                    <img th:src="@{/img/bolos.jpg}"
+                         alt="Bolos e doces" loading="lazy">
+                </div>
 
                 <div class="produto-info">
+                    <span class="produto-numero">02</span>
                     <h3>Bolos e doces</h3>
-
                     <p>
-                        Delícias especiais para acompanhar
+                        Delícias especiais para adoçar
                         seus melhores momentos.
                     </p>
                 </div>
-
             </article>
 
             <article class="produto-card">
-
-                <img src="/img/salgados.jpg" alt="Salgados">
+                <div class="produto-imagem">
+                    <img th:src="@{/img/salgados.jpg}"
+                         alt="Salgados variados" loading="lazy">
+                </div>
 
                 <div class="produto-info">
+                    <span class="produto-numero">03</span>
                     <h3>Salgados</h3>
-
                     <p>
-                        Opções deliciosas para o café da manhã,
+                        Opções deliciosas para seu café,
                         lanche ou qualquer hora do dia.
                     </p>
                 </div>
-
             </article>
 
         </div>
 
         <div class="section-action">
-
-            <a th:href="@{/login}" class="btn-principal">
-                Faça seu pedido
+            <a th:href="@{/cardapio}" class="btn-principal">
+                Ver nosso cardápio <span>→</span>
             </a>
-
         </div>
 
     </div>
-
 </section>
 
-
 <!-- SERVIÇOS -->
-<section id="servicos" class="servicos-section">
-
+<section id="servicos" class="servicos-section pagina-section">
     <div class="container">
 
         <div class="section-heading">
-
-            <span class="section-label">Como podemos ajudar?</span>
-
+            <span class="section-label">PENSAMOS EM VOCÊ</span>
             <h2>Nossos serviços</h2>
 
             <p>
-                Mais praticidade e sabor para o seu dia.
+                Mais praticidade para você aproveitar
+                tudo o que temos de melhor.
             </p>
 
+            <div class="titulo-detalhe titulo-centralizado"></div>
         </div>
 
         <div class="servicos-grid">
 
             <article class="servico-card">
-
                 <div class="servico-icon">🎂</div>
-
                 <h3>Encomendas</h3>
-
                 <p>
-                    Faça encomendas de bolos e outros produtos
-                    para suas comemorações.
+                    Encomende bolos e outros produtos
+                    para comemorações e momentos especiais.
                 </p>
-
+                <a href="#contato" class="servico-link">Saiba mais →</a>
             </article>
 
             <article class="servico-card">
-
                 <div class="servico-icon">🛍️</div>
-
                 <h3>Retirada</h3>
-
                 <p>
-                    Faça seu pedido e retire seus produtos
-                    diretamente na padaria.
+                    Organize seu pedido e retire seus
+                    produtos diretamente na padaria.
                 </p>
-
+                <a href="#contato" class="servico-link">Saiba mais →</a>
             </article>
 
             <article class="servico-card">
-
                 <div class="servico-icon">🚚</div>
-
                 <h3>Entrega</h3>
-
                 <p>
                     Consulte a disponibilidade de entrega
                     para sua região.
                 </p>
-
+                <a href="#contato" class="servico-link">Saiba mais →</a>
             </article>
 
         </div>
-
     </div>
-
 </section>
 
+<!-- HORÁRIO DE FUNCIONAMENTO -->
+<section class="horario-section">
+    <div class="container">
+        <div class="horario-card">
 
-<!-- CONTATO E MAPA -->
-<section id="contato" class="contato-section">
+            <div class="horario-simbolo">◷</div>
 
+            <div class="horario-texto">
+                <span>ESTAMOS ESPERANDO POR VOCÊ</span>
+                <h2>Nosso horário de funcionamento</h2>
+                <p>
+                    Todos os dias, das
+                    <strong>05h00 às 18h30.</strong>
+                </p>
+            </div>
+
+            <a href="#contato" class="btn-horario">Fale conosco →</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato-section pagina-section">
     <div class="container">
 
         <div class="section-heading">
-
-            <span class="section-label">Venha nos visitar</span>
-
-            <h2>Localização e contato</h2>
-
-            <p>
-                Será um prazer receber você!
-            </p>
-
+            <span class="section-label">SERÁ UM PRAZER RECEBER VOCÊ</span>
+            <h2>Entre em contato</h2>
+            <p>Estamos esperando sua visita!</p>
+            <div class="titulo-detalhe titulo-centralizado"></div>
         </div>
 
         <div class="contato-content">
@@ -367,74 +388,85 @@
             <div class="contato-info">
 
                 <div class="contato-item">
-
-                    <span class="contato-icon">📍</span>
-
+                    <span class="contato-icon">⌖</span>
                     <div>
                         <h3>Nosso endereço</h3>
-                        <p>Insira aqui o endereço da padaria.</p>
+                        <p>Endereço da padaria a informar.</p>
                     </div>
-
                 </div>
 
                 <div class="contato-item">
-
-                    <span class="contato-icon">📞</span>
-
+                    <span class="contato-icon">☎</span>
                     <div>
-                        <h3>Telefone</h3>
-                        <p>(15) 00000-0000</p>
+                        <h3>Telefone e WhatsApp</h3>
+                        <p>Contato da padaria a informar.</p>
+                        <a class="contato-link"
+                           href="https://w.app/drgr4o"
+                           target="_blank" rel="noopener noreferrer">
+                            Fale conosco pelo WhatsApp →
+                        </a>
                     </div>
-
                 </div>
 
                 <div class="contato-item">
+                    <span class="contato-icon">◎</span>
+                    <div>
+                        <h3>Instagram</h3>
+                        <p>
+                            <a class="contato-link"
+                               href="https://www.instagram.com/paodefelicidade/"
+                               target="_blank" rel="noopener noreferrer">
+                                @paodefelicidade
+                            </a>
+                        </p>
+                    </div>
+                </div>
 
-                    <span class="contato-icon">✉️</span>
-
+                <div class="contato-item">
+                    <span class="contato-icon">✉</span>
                     <div>
                         <h3>E-mail</h3>
-                        <p>contato@paoefelicidade.com.br</p>
+                        <p>E-mail da padaria a informar.</p>
                     </div>
-
                 </div>
 
                 <div class="contato-item">
-
-                    <span class="contato-icon">🕒</span>
-
+                    <span class="contato-icon">◷</span>
                     <div>
-                        <h3>Horário de atendimento</h3>
-                        <p>Consulte nossos horários de funcionamento.</p>
+                        <h3>Horário de funcionamento</h3>
+                        <p>Todos os dias, das 05h00 às 18h30.</p>
                     </div>
-
                 </div>
 
             </div>
 
+            <!-- GOOGLE MAPS -->
             <div class="mapa-container">
+                <div class="mapa-placeholder">
+                    <span>⌖</span>
+                    <h3>Venha nos visitar!</h3>
 
-                <iframe
-                        src="https://www.google.com/maps?q=P%C3%A3o%20e%20Felicidade&output=embed"
-                        loading="lazy"
-                        allowfullscreen
-                        title="Localização da padaria">
-                </iframe>
+                    <p>
+                        Confira a localização da Pão & Felicidade
+                        diretamente no Google Maps.
+                    </p>
 
+                    <a class="btn-mapa"
+                       href="https://share.google/QWucsflRdZ2uyUtie"
+                       target="_blank" rel="noopener noreferrer">
+                        Como chegar pelo Google Maps →
+                    </a>
+                </div>
             </div>
 
         </div>
-
     </div>
-
 </section>
-
 
 <!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-
-<!-- BOOTSTRAP JS -->
+<!-- BOOTSTRAP -->
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
 
 </body>

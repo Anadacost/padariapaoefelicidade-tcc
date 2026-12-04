@@ -6,175 +6,296 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Consultar pedidos | Pão & Felicidade</title>
+    <title>Consultar Pedidos | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/funcionario-pedidos.css}">
 </head>
 
-<body class="bg-light">
+<body>
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container py-5 funcionario-pedidos-page">
 
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <!-- CABEÇALHO -->
+    <section class="pedidos-header mb-4">
+
+        <div class="pedidos-header-conteudo">
+
+            <span class="pedidos-etiqueta">ÁREA DO FUNCIONÁRIO</span>
+
+            <h1>Consultar Pedidos</h1>
+
+            <p>
+                Acompanhe os pedidos realizados pelos clientes,
+                confira os produtos e consulte as informações de cada venda.
+            </p>
+
+            <a th:href="@{/funcionario}" class="btn-voltar-pedidos">
+                <span>←</span> Voltar ao painel
+            </a>
+
+        </div>
+
+        <div class="pedidos-header-icone">
+            🛍️
+        </div>
+
+    </section>
+
+    <!-- RESUMO -->
+    <section class="pedidos-resumo mb-4">
+
+        <div class="resumo-icone">
+            📋
+        </div>
 
         <div>
-            <h2>Consultar pedidos</h2>
-            <p class="text-muted mb-0">
-                Consulte os pedidos realizados pelos clientes da padaria.
+            <span>Total de pedidos registrados</span>
+
+            <strong th:text="${#lists.size(pedidos)}">0</strong>
+        </div>
+
+    </section>
+
+    <!-- LISTAGEM -->
+    <section class="pedidos-conteudo">
+
+        <div class="pedidos-titulo">
+
+            <div>
+                <span class="pedidos-subtitulo">ACOMPANHAMENTO</span>
+                <h2>Todos os pedidos</h2>
+                <p>Consulte os detalhes dos pedidos realizados na padaria.</p>
+            </div>
+
+            <span class="pedidos-contador"
+                  th:text="${#lists.size(pedidos)} + ' pedido(s)'">
+                0 pedido(s)
+            </span>
+
+        </div>
+
+        <!-- NENHUM PEDIDO -->
+        <div th:if="${#lists.isEmpty(pedidos)}"
+             class="pedidos-vazio">
+
+            <div class="pedidos-vazio-icone">🛍️</div>
+
+            <h3>Nenhum pedido encontrado</h3>
+
+            <p>
+                Ainda não existem pedidos cadastrados no sistema.
             </p>
+
         </div>
 
-        <a th:href="@{/funcionario}" class="btn btn-outline-secondary">
-            Voltar ao painel
-        </a>
+        <!-- TABELA DE PEDIDOS -->
+        <div class="table-responsive"
+             th:unless="${#lists.isEmpty(pedidos)}">
 
-    </div>
+            <table class="table tabela-pedidos align-middle mb-0">
 
-    <div class="card shadow-sm">
+                <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Data do pedido</th>
+                    <th>Produtos escolhidos</th>
+                    <th>Recebimento</th>
+                    <th>Pagamento</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
 
-        <div class="card-header bg-white">
-            <h5 class="mb-0">Todos os pedidos</h5>
-        </div>
+                <tbody>
 
-        <div class="card-body">
+                <tr th:each="pedido : ${pedidos}">
 
-            <div class="table-responsive">
+                    <!-- NÚMERO -->
+                    <td>
+                        <span class="pedido-numero"
+                              th:text="${'#' + pedido.id}">
+                            #1
+                        </span>
+                    </td>
 
-                <table class="table table-hover align-middle">
+                    <!-- CLIENTE -->
+                    <td>
+                        <div class="cliente-identificacao">
 
-                    <thead>
-                    <tr>
-                        <th>Número</th>
-                        <th>Cliente</th>
-                        <th>Data</th>
-                        <th>Produtos escolhidos</th>
-                        <th>Recebimento</th>
-                        <th>Pagamento</th>
-                        <th>Total do pedido</th>
-                        <th>Status</th>
-                    </tr>
-                    </thead>
+                            <span class="cliente-icone">👤</span>
 
-                    <tbody>
+                            <strong th:text="${pedido.cliente != null ? pedido.cliente.nome : 'Cliente não informado'}">
+                                Cliente
+                            </strong>
 
-                    <tr th:each="pedido : ${pedidos}">
+                        </div>
+                    </td>
 
-                        <td th:text="${'#' + pedido.id}">#1</td>
+                    <!-- DATA -->
+                    <td class="data-pedido">
 
-                        <td th:text="${pedido.cliente.nome}">
-                            Cliente
-                        </td>
-
-                        <td class="text-nowrap"
-                            th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy HH:mm')}">
+                        <span th:text="${pedido.dataPedido != null ? #temporals.format(pedido.dataPedido, 'dd/MM/yyyy') : 'Não informada'}">
                             03/12/2026
-                        </td>
+                        </span>
 
-                        <!-- PRODUTOS ESCOLHIDOS -->
-                        <td style="min-width: 220px;">
+                        <small th:if="${pedido.dataPedido != null}"
+                               th:text="${#temporals.format(pedido.dataPedido, 'HH:mm')}">
+                            10:30
+                        </small>
 
-                            <div th:if="${pedido.itens != null and !pedido.itens.isEmpty()}">
+                    </td>
 
-                                <div th:each="item : ${pedido.itens}"
-                                     class="border-bottom pb-2 mb-2">
+                    <!-- PRODUTOS -->
+                    <td class="coluna-produtos">
 
-                                    <strong th:text="${item.produto.nome}">
-                                        Nome do produto
+                        <div th:if="${pedido.itens != null and !pedido.itens.isEmpty()}"
+                             class="lista-produtos-pedido">
+
+                            <div th:each="item : ${pedido.itens}"
+                                 class="produto-pedido">
+
+                                <div class="produto-pedido-nome">
+
+                                    <span>🥖</span>
+
+                                    <strong th:text="${item.produto != null ? item.produto.nome : 'Produto não encontrado'}">
+                                        Produto
                                     </strong>
 
-                                    <div class="small text-muted">
-                                        Quantidade:
-                                        <span th:text="${item.quantidade}">1</span>
-                                    </div>
+                                </div>
 
-                                    <div class="small text-muted">
-                                        Preço unitário: R$
-                                        <span th:text="${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">
+                                <div class="produto-pedido-detalhes">
+
+                                    <span>
+                                        Quantidade:
+                                        <strong th:text="${item.quantidade}">1</strong>
+                                    </span>
+
+                                    <span>
+                                        Unitário: R$
+                                        <strong th:text="${item.precoUnitario != null ? #numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA') : '0,00'}">
                                             0,00
-                                        </span>
-                                    </div>
+                                        </strong>
+                                    </span>
 
                                 </div>
 
                             </div>
 
-                            <span th:if="${pedido.itens == null or pedido.itens.isEmpty()}"
-                                  class="text-muted small">
-                                Nenhum produto encontrado.
-                            </span>
+                        </div>
 
-                        </td>
+                        <span th:if="${pedido.itens == null or pedido.itens.isEmpty()}"
+                              class="produto-nao-encontrado">
+                            Nenhum produto encontrado.
+                        </span>
 
-                        <td th:text="${pedido.tipoRecebimento}">
+                    </td>
+
+                    <!-- RECEBIMENTO -->
+                    <td>
+                        <span class="informacao-pedido"
+                              th:text="${pedido.tipoRecebimento != null ? pedido.tipoRecebimento : 'Não informado'}">
                             BALCAO
-                        </td>
+                        </span>
+                    </td>
 
-                        <td th:text="${pedido.formaPagamento}">
+                    <!-- PAGAMENTO -->
+                    <td>
+                        <span class="informacao-pedido"
+                              th:text="${pedido.formaPagamento != null ? pedido.formaPagamento : 'Não informado'}">
                             PIX
-                        </td>
+                        </span>
+                    </td>
 
-                        <!-- TOTAL DO PEDIDO -->
-                        <td class="fw-bold text-nowrap">
-                            R$
-                            <span th:text="${#numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA')}">
-                                0,00
-                            </span>
-                        </td>
+                    <!-- TOTAL -->
+                    <td>
+                        <div class="total-pedido">
 
-                        <!-- STATUS SOMENTE PARA CONSULTA -->
-                        <td class="text-nowrap">
+                            <small>Total</small>
 
-                            <span th:if="${pedido.status.name() == 'PENDENTE'}"
-                                  class="badge bg-warning text-dark">
-                                Pendente
-                            </span>
+                            <strong>
+                                R$
+                                <span th:text="${pedido.valorTotal != null ? #numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA') : '0,00'}">
+                                    0,00
+                                </span>
+                            </strong>
 
-                            <span th:if="${pedido.status.name() == 'EM_PREPARACAO'}"
-                                  class="badge bg-info text-dark">
-                                Em andamento
-                            </span>
+                        </div>
+                    </td>
 
-                            <span th:if="${pedido.status.name() == 'PRONTO'}"
-                                  class="badge bg-primary">
-                                Pronto
-                            </span>
+                    <!-- STATUS SOMENTE PARA CONSULTA -->
+                    <td>
 
-                            <span th:if="${pedido.status.name() == 'SAIU_PARA_ENTREGA'}"
-                                  class="badge bg-secondary">
-                                Saiu para entrega
-                            </span>
+                        <span th:if="${pedido.status != null and pedido.status.name() == 'PENDENTE'}"
+                              class="status-pedido status-pendente">
+                            <span class="status-ponto"></span>
+                            Pendente
+                        </span>
 
-                            <span th:if="${pedido.status.name() == 'ENTREGUE'}"
-                                  class="badge bg-success">
-                                Concluído
-                            </span>
+                        <span th:if="${pedido.status != null and pedido.status.name() == 'EM_PREPARACAO'}"
+                              class="status-pedido status-preparacao">
+                            <span class="status-ponto"></span>
+                            Em preparação
+                        </span>
 
-                            <span th:if="${pedido.status.name() == 'CANCELADO'}"
-                                  class="badge bg-danger">
-                                Cancelado
-                            </span>
+                        <span th:if="${pedido.status != null and pedido.status.name() == 'PRONTO'}"
+                              class="status-pedido status-pronto">
+                            <span class="status-ponto"></span>
+                            Pronto
+                        </span>
 
-                        </td>
+                        <span th:if="${pedido.status != null and pedido.status.name() == 'SAIU_PARA_ENTREGA'}"
+                              class="status-pedido status-entrega">
+                            <span class="status-ponto"></span>
+                            Em entrega
+                        </span>
 
-                    </tr>
+                        <span th:if="${pedido.status != null and pedido.status.name() == 'ENTREGUE'}"
+                              class="status-pedido status-entregue">
+                            <span class="status-ponto"></span>
+                            Entregue
+                        </span>
 
-                    <tr th:if="${#lists.isEmpty(pedidos)}">
-                        <td colspan="8" class="text-center text-muted py-4">
-                            Nenhum pedido cadastrado.
-                        </td>
-                    </tr>
+                        <span th:if="${pedido.status != null and pedido.status.name() == 'CANCELADO'}"
+                              class="status-pedido status-cancelado">
+                            <span class="status-ponto"></span>
+                            Cancelado
+                        </span>
 
-                    </tbody>
+                        <span th:if="${pedido.status == null}"
+                              class="status-pedido status-indefinido">
+                            Não informado
+                        </span>
 
-                </table>
+                    </td>
 
-            </div>
+                </tr>
+
+                </tbody>
+
+            </table>
 
         </div>
+
+    </section>
+
+    <!-- AVISO -->
+    <div class="pedidos-aviso">
+
+        <span>ℹ️</span>
+
+        <p>
+            Esta página é destinada somente à consulta.
+            O funcionário pode acompanhar os pedidos e verificar seus detalhes,
+            mas não pode alterar o status. Essa função é exclusiva do administrador.
+        </p>
+
     </div>
 
 </main>

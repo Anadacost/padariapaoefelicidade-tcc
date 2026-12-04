@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -10,110 +11,224 @@
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/funcionario-estoque.css}">
 </head>
 
 <body>
 
-<div class="container py-4">
+<main class="container py-5 estoque-page">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2>Consultar estoque</h2>
-            <p class="text-muted mb-0">
-                Consulte a quantidade disponível dos produtos.
+    <!-- CABEÇALHO -->
+    <section class="estoque-header mb-4">
+
+        <div class="estoque-header-conteudo">
+            <span class="estoque-etiqueta">ÁREA DO FUNCIONÁRIO</span>
+
+            <h1>Consultar Estoque</h1>
+
+            <p>
+                Acompanhe os produtos cadastrados e confira
+                as quantidades disponíveis na padaria.
             </p>
+
+            <a th:href="@{/funcionario}" class="btn-voltar-estoque">
+                <span>←</span> Voltar ao painel
+            </a>
         </div>
 
-        <a th:href="@{/funcionario}" class="btn btn-outline-secondary">
-            Voltar ao painel
-        </a>
-    </div>
-
-    <!-- AVISO DE ESTOQUE BAIXO -->
-    <div th:if="${not #lists.isEmpty(produtosEstoqueBaixo)}"
-         class="alert alert-warning mb-4">
-
-        <h5 class="alert-heading">
-            Atenção! Estoque baixo
-        </h5>
-
-        <p>
-            Os seguintes produtos estão com menos de 10 unidades.
-            Por favor, avise o administrador para que ele possa verificar
-            a necessidade de reposição:
-        </p>
-
-        <ul class="mb-0">
-            <li th:each="produto : ${produtosEstoqueBaixo}">
-                <strong th:text="${produto.nome}"></strong>:
-                <span th:text="${produto.quantidadeEstoque}"></span>
-                unidade(s) disponível(is).
-            </li>
-        </ul>
-    </div>
-
-    <div th:if="${#lists.isEmpty(produtos)}"
-         class="alert alert-info">
-        Nenhum produto ativo cadastrado no momento.
-    </div>
-
-    <!-- TABELA DE ESTOQUE -->
-    <div class="card shadow-sm" th:unless="${#lists.isEmpty(produtos)}">
-
-        <div class="card-header">
-            <h5 class="mb-0">Produtos em estoque</h5>
+        <div class="estoque-header-icone">
+            📦
         </div>
 
-        <div class="card-body">
+    </section>
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
+    <!-- INDICADORES -->
+    <section class="row g-3 mb-4">
 
-                    <thead>
-                    <tr>
-                        <th>Produto</th>
-                        <th>Categoria</th>
-                        <th>Quantidade disponível</th>
-                        <th>Situação</th>
-                    </tr>
-                    </thead>
+        <div class="col-md-6">
+            <article class="estoque-indicador">
+                <div class="indicador-icone indicador-total">
+                    📋
+                </div>
 
-                    <tbody>
-                    <tr th:each="produto : ${produtos}">
+                <div>
+                    <span>Produtos cadastrados</span>
+                    <strong th:text="${#lists.size(produtos)}">0</strong>
+                </div>
+            </article>
+        </div>
 
-                        <td th:text="${produto.nome}"></td>
+        <div class="col-md-6">
+            <article class="estoque-indicador">
+                <div class="indicador-icone indicador-alerta">
+                    ⚠️
+                </div>
 
-                        <td th:text="${produto.categoria}"></td>
+                <div>
+                    <span>Produtos com estoque baixo</span>
+                    <strong th:text="${#lists.size(produtosEstoqueBaixo)}">0</strong>
+                </div>
+            </article>
+        </div>
 
-                        <td th:text="${produto.quantidadeEstoque}"></td>
+    </section>
 
-                        <td>
-                                    <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque < 10}"
-                                          class="badge bg-warning text-dark">
-                                        Estoque baixo
-                                    </span>
+    <!-- ALERTA DE ESTOQUE BAIXO -->
+    <section th:if="${not #lists.isEmpty(produtosEstoqueBaixo)}"
+             class="estoque-alerta mb-4">
 
-                            <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque >= 10}"
-                                  class="badge bg-success">
-                                        Estoque normal
-                                    </span>
-                        </td>
+        <div class="alerta-icone">!</div>
 
-                    </tr>
-                    </tbody>
+        <div class="alerta-conteudo">
+            <h2>Atenção: estoque baixo</h2>
 
-                </table>
+            <p>
+                Estes produtos possuem menos de 10 unidades disponíveis.
+                Avise o administrador para que ele verifique a necessidade
+                de reposição.
+            </p>
+
+            <div class="alerta-lista">
+
+                <div class="alerta-produto"
+                     th:each="produto : ${produtosEstoqueBaixo}">
+
+                    <strong th:text="${produto.nome}">Produto</strong>
+
+                    <span>
+                        <b th:text="${produto.quantidadeEstoque}">0</b>
+                        unidade(s)
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <section class="estoque-conteudo">
+
+        <div class="estoque-titulo-tabela">
+            <div>
+                <span class="estoque-etiqueta">CONTROLE DE PRODUTOS</span>
+                <h2>Produtos em estoque</h2>
+                <p>Confira a disponibilidade atual dos produtos.</p>
             </div>
 
+            <span class="total-produtos"
+                  th:text="${#lists.size(produtos)} + ' produto(s)'">
+                0 produto(s)
+            </span>
         </div>
+
+        <!-- ESTADO VAZIO -->
+        <div th:if="${#lists.isEmpty(produtos)}"
+             class="estoque-vazio">
+
+            <div class="vazio-icone">📦</div>
+
+            <h3>Nenhum produto encontrado</h3>
+
+            <p>
+                Não existem produtos ativos cadastrados no momento.
+            </p>
+
+        </div>
+
+        <!-- TABELA -->
+        <div class="table-responsive"
+             th:unless="${#lists.isEmpty(produtos)}">
+
+            <table class="table tabela-estoque align-middle mb-0">
+
+                <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Quantidade disponível</th>
+                    <th>Situação</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="produto : ${produtos}">
+
+                    <td>
+                        <div class="produto-identificacao">
+                            <span class="produto-icone">🥖</span>
+
+                            <strong th:text="${produto.nome}">
+                                Nome do produto
+                            </strong>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="categoria-produto"
+                              th:text="${produto.categoria != null and !#strings.isEmpty(produto.categoria) ? produto.categoria : 'Sem categoria'}">
+                            Categoria
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong class="quantidade-produto"
+                                th:text="${produto.quantidadeEstoque != null ? produto.quantidadeEstoque : 'Não informado'}">
+                            0
+                        </strong>
+
+                        <span class="unidade-produto"
+                              th:if="${produto.quantidadeEstoque != null}">
+                            unidades
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque < 10}"
+                              class="status-estoque status-baixo">
+                            <span class="status-ponto"></span>
+                            Estoque baixo
+                        </span>
+
+                        <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque >= 10}"
+                              class="status-estoque status-normal">
+                            <span class="status-ponto"></span>
+                            Estoque normal
+                        </span>
+
+                        <span th:if="${produto.quantidadeEstoque == null}"
+                              class="status-estoque status-indefinido">
+                            Não informado
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- AVISO FINAL -->
+    <div class="estoque-aviso-final">
+        <span>ℹ️</span>
+
+        <p>
+            Esta página é somente para consulta.
+            Caso identifique produtos com estoque baixo,
+            comunique o administrador. Somente ele pode alterar
+            as quantidades do estoque.
+        </p>
     </div>
 
-    <p class="text-muted mt-3">
-        Esta tela é somente para consulta. O funcionário deve comunicar
-        o administrador quando identificar produtos com estoque baixo.
-    </p>
-
-</div>
+</main>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
 

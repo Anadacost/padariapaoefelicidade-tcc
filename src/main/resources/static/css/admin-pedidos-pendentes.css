@@ -1,0 +1,402 @@
+
+    /* =========================================
+       PEDIDOS PENDENTES - PÃO & FELICIDADE
+    ========================================= */
+
+.pedidos-pendentes-page {
+    min-height: 100vh;
+    background: #f8f1e7;
+    color: #4b2c20;
+}
+
+/* CABEÇALHO */
+
+.pendentes-header {
+    background: linear-gradient(125deg, #4b2c20, #7c432e);
+    color: #fffdf8;
+    padding: 35px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 8px 22px rgba(75, 44, 32, 0.14);
+}
+
+.pendentes-eyebrow {
+    color: #f4c56b;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pendentes-header h1 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.pendentes-header p {
+    color: #f3e4d3;
+    margin: 0;
+}
+
+.pendentes-header-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-pendentes-secundario,
+.btn-pendentes-voltar {
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.btn-pendentes-secundario {
+    color: #4b2c20;
+    background: #f4c56b;
+    border: 0;
+}
+
+.btn-pendentes-secundario:hover {
+    color: #4b2c20;
+    background: #ffda8a;
+}
+
+.btn-pendentes-voltar {
+    color: #fffdf8;
+    border: 1px solid #e8d5c3;
+    background: transparent;
+}
+
+.btn-pendentes-voltar:hover {
+    color: #4b2c20;
+    background: #fffdf8;
+}
+
+/* AVISO DE PRIORIDADE */
+
+.prioridade-aviso {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff8e9;
+    border: 1px solid #e9d2a9;
+    border-radius: 13px;
+    padding: 17px 20px;
+}
+
+.prioridade-icone {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4c56b;
+    color: #4b2c20;
+    border-radius: 50%;
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.prioridade-aviso strong {
+    color: #63301f;
+}
+
+.prioridade-aviso p {
+    color: #806a57;
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+}
+
+/* RESUMO */
+
+.pendentes-resumo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 23px;
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(75, 44, 32, 0.05);
+}
+
+.pendentes-resumo-icone {
+    width: 48px;
+    height: 48px;
+    background: #f5e5ca;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.pendentes-resumo span {
+    display: block;
+    color: #806a57;
+    font-size: 0.85rem;
+}
+
+.pendentes-resumo strong {
+    color: #63301f;
+    font-size: 1.6rem;
+}
+
+.pendentes-contador {
+    margin-left: auto;
+    background: #f5e8c9;
+    color: #75501d !important;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-weight: 800;
+}
+
+/* CARD DA LISTAGEM */
+
+.pendentes-card {
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(75, 44, 32, 0.06);
+}
+
+.pendentes-card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.pendentes-card-topo h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #4b2c20;
+    margin: 0 0 5px;
+}
+
+.pendentes-card-topo p {
+    color: #927b68;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.pendentes-ordem {
+    color: #75501d;
+    background: #f5e8c9;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* TABELA */
+
+.pendentes-tabela {
+    min-width: 1050px;
+    margin-bottom: 0;
+}
+
+.pendentes-tabela thead th {
+    background: #f5eadb;
+    color: #63301f;
+    border-bottom: 1px solid #e6d2bb;
+    padding: 15px 12px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pendentes-tabela tbody td {
+    color: #654b3a;
+    border-bottom: 1px solid #f0e5d8;
+    padding: 15px 12px;
+    font-size: 0.86rem;
+}
+
+.pendentes-tabela tbody tr:hover {
+    background: #fcf7ef;
+}
+
+/* PEDIDO MAIS ANTIGO */
+
+.pedido-mais-antigo {
+    background: #fff9eb;
+}
+
+.pedido-numero {
+    display: block;
+    color: #63301f;
+    font-weight: 900;
+    font-size: 1rem;
+}
+
+.pedido-prioridade {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 5px 8px;
+    background: #f4c56b;
+    color: #4b2c20;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 900;
+}
+
+.pedido-data {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* CLIENTE */
+
+.pedido-cliente {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 140px;
+}
+
+.pedido-cliente strong {
+    color: #4b2c20;
+}
+
+.pedido-avatar {
+    width: 33px;
+    height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3e3cc;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* PRODUTOS */
+
+.pedido-produtos {
+    min-width: 190px;
+}
+
+.pedido-produto-item {
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #eee1d1;
+}
+
+.pedido-produto-item:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+}
+
+.pedido-produto-item strong {
+    color: #63301f;
+}
+
+.pedido-produto-item span {
+    display: block;
+    color: #927b68;
+    font-size: 0.78rem;
+    margin-top: 3px;
+}
+
+/* VALOR E STATUS */
+
+.pedido-valor {
+    color: #63301f !important;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.pedido-status {
+    display: inline-block;
+    background: #f5e8c9;
+    color: #75501d;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* VAZIO */
+
+.pendentes-vazio {
+    text-align: center;
+    padding: 55px 15px !important;
+}
+
+.pendentes-vazio-icone {
+    font-size: 2.5rem;
+    color: #9a7442;
+    margin-bottom: 12px;
+}
+
+.pendentes-vazio strong {
+    display: block;
+    color: #63301f;
+    font-size: 1.1rem;
+}
+
+.pendentes-vazio p {
+    color: #927b68;
+    margin: 8px 0 0;
+}
+
+/* RODAPÉ */
+
+.pendentes-rodape {
+    border-top: 1px solid #eadfd2;
+    margin-top: 15px;
+    padding-top: 15px;
+    color: #927b68;
+    font-size: 0.83rem;
+}
+
+/* ALERTA */
+
+.pendentes-alerta {
+    background: #f5e8c9;
+    color: #75501d;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .pendentes-header {
+        padding: 25px 20px;
+    }
+
+    .pendentes-header-acoes {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .pendentes-header-acoes a {
+        text-align: center;
+    }
+
+    .pendentes-card {
+        padding: 17px;
+    }
+
+    .pendentes-resumo {
+        flex-wrap: wrap;
+    }
+
+    .pendentes-contador {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+}

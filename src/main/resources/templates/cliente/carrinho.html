@@ -1,205 +1,281 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Seu carrinho de compras - Pão & Felicidade">
 
     <title>Meu Carrinho | Pão & Felicidade</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/carrinho.css}">
 </head>
 
-<body>
+<body class="carrinho-body">
 
+<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main>
 
-    <div class="mb-4">
-        <h1 class="fw-bold">Meu Carrinho</h1>
-        <p class="text-muted">
-            Confira seus produtos antes de finalizar o pedido.
-        </p>
-    </div>
+    <!-- CABEÇALHO -->
+    <section class="carrinho-banner">
+        <div class="container">
+            <span class="carrinho-etiqueta">PÃO & FELICIDADE</span>
 
-    <!-- Mensagens -->
-    <div th:if="${sucesso}"
-         class="alert alert-success"
-         th:text="${sucesso}">
-    </div>
+            <h1>Meu carrinho</h1>
 
-    <div th:if="${erro}"
-         class="alert alert-danger"
-         th:text="${erro}">
-    </div>
+            <p>
+                Suas delícias favoritas estão quase prontas
+                para chegar até você.
+            </p>
+        </div>
+    </section>
 
-    <!-- Carrinho vazio -->
-    <div th:if="${carrinho.itens == null or carrinho.itens.isEmpty()}"
-         class="text-center py-5">
+    <div class="container carrinho-conteudo">
 
-        <h3>Seu carrinho está vazio!</h3>
+        <!-- MENSAGENS -->
+        <div th:if="${sucesso}"
+             class="alert alert-success carrinho-alerta"
+             role="alert"
+             th:text="${sucesso}">
+        </div>
 
-        <p class="text-muted">
-            Que tal escolher algumas delícias do nosso cardápio?
-        </p>
+        <div th:if="${erro}"
+             class="alert alert-danger carrinho-alerta"
+             role="alert"
+             th:text="${erro}">
+        </div>
 
-        <a th:href="@{/cardapio}"
-           class="btn btn-primary mt-3">
-            Ver cardápio
-        </a>
+        <!-- CARRINHO VAZIO -->
+        <section
+                th:if="${carrinho.itens == null or carrinho.itens.isEmpty()}"
+                class="carrinho-vazio">
 
-    </div>
+            <div class="carrinho-vazio-icone">🛍</div>
 
-    <!-- Carrinho com produtos -->
-    <div th:unless="${carrinho.itens == null or carrinho.itens.isEmpty()}">
+            <span class="carrinho-etiqueta">
+                    SEU CARRINHO
+                </span>
 
-        <div class="row g-4">
+            <h2>Seu carrinho está vazio!</h2>
 
-            <!-- Lista de produtos -->
-            <div class="col-lg-8">
+            <p>
+                Que tal escolher algumas delícias
+                do nosso cardápio?
+            </p>
 
-                <div class="card mb-3"
-                     th:each="item : ${carrinho.itens}">
+            <a th:href="@{/cardapio}"
+               class="carrinho-botao-principal">
+                Explorar cardápio <span>→</span>
+            </a>
 
-                    <div class="card-body">
+        </section>
 
-                        <div class="row align-items-center g-3">
+        <!-- CARRINHO COM PRODUTOS -->
+        <section
+                th:unless="${carrinho.itens == null or carrinho.itens.isEmpty()}">
 
-                            <!-- Imagem -->
-                            <div class="col-4 col-md-3">
+            <div class="carrinho-titulo-lista">
+                <div>
+                        <span class="carrinho-etiqueta">
+                            SUA SELEÇÃO
+                        </span>
 
-                                <img th:if="${item.produto.imagem != null and !item.produto.imagem.isEmpty()}"
-                                     th:src="${item.produto.imagem}"
-                                     th:alt="${item.produto.nome}"
-                                     class="img-fluid rounded">
+                    <h2>Produtos escolhidos</h2>
+                </div>
 
-                                <div th:if="${item.produto.imagem == null or item.produto.imagem.isEmpty()}"
-                                     class="bg-light text-muted text-center rounded p-3">
-                                    Sem imagem
+                <span class="carrinho-contador"
+                      th:text="${carrinho.itens.size()} + ' produto(s)'">
+                    </span>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- LISTA DE PRODUTOS -->
+                <div class="col-lg-8">
+
+                    <div class="carrinho-lista">
+
+                        <article class="carrinho-produto"
+                                 th:each="item : ${carrinho.itens}">
+
+                            <!-- IMAGEM -->
+                            <div class="carrinho-produto-imagem">
+
+                                <img
+                                        th:if="${item.produto.imagem != null and !item.produto.imagem.isEmpty()}"
+                                        th:src="${item.produto.imagem}"
+                                        th:alt="${item.produto.nome}">
+
+                                <div
+                                        th:if="${item.produto.imagem == null or item.produto.imagem.isEmpty()}"
+                                        class="carrinho-sem-imagem">
+                                    <span>🥖</span>
+                                    <small>Sem imagem</small>
                                 </div>
 
                             </div>
 
-                            <!-- Informações -->
-                            <div class="col-8 col-md-9">
+                            <!-- INFORMAÇÕES -->
+                            <div class="carrinho-produto-info">
 
-                                <h5 class="fw-bold"
-                                    th:text="${item.produto.nome}">
-                                </h5>
+                                <div class="carrinho-produto-cabecalho">
+                                    <div>
+                                            <span class="carrinho-categoria"
+                                                  th:text="${item.produto.categoria}">
+                                            </span>
 
-                                <p class="text-muted mb-2"
-                                   th:text="${item.produto.categoria}">
-                                </p>
+                                        <h3 th:text="${item.produto.nome}">
+                                        </h3>
+                                    </div>
+                                </div>
 
-                                <p class="mb-2">
+                                <p class="carrinho-preco-unitario">
                                     Preço unitário:
                                     <strong>
                                         R$
-                                        <span th:text="${#numbers.formatDecimal(item.produto.preco, 1, 'POINT', 2, 'COMMA')}"></span>
+                                        <span th:text="${#numbers.formatDecimal(item.produto.preco, 1, 'POINT', 2, 'COMMA')}">
+                                            </span>
                                     </strong>
                                 </p>
 
-                                <!-- Quantidade -->
-                                <form th:action="@{/cliente/carrinho/atualizar/{id}(id=${item.id})}"
-                                      method="post"
-                                      class="d-flex align-items-center gap-2 mb-2">
+                                <!-- ATUALIZAR QUANTIDADE -->
+                                <form
+                                        th:action="@{/cliente/carrinho/atualizar/{id}(id=${item.id})}"
+                                        method="post"
+                                        class="carrinho-form-quantidade">
 
-                                    <label class="form-label mb-0">
+                                    <label th:for="'quantidade-' + ${item.id}">
                                         Quantidade:
                                     </label>
 
-                                    <input type="number"
-                                           name="quantidade"
-                                           min="1"
-                                           th:value="${item.quantidade}"
-                                           class="form-control"
-                                           style="max-width: 90px"
-                                           required>
+                                    <input
+                                            type="number"
+                                            name="quantidade"
+                                            th:id="'quantidade-' + ${item.id}"
+                                            min="1"
+                                            th:value="${item.quantidade}"
+                                            required>
 
                                     <button type="submit"
-                                            class="btn btn-outline-primary btn-sm">
+                                            class="carrinho-botao-atualizar">
                                         Atualizar
                                     </button>
 
                                 </form>
 
-                                <!-- Subtotal -->
-                                <p class="mb-2">
-                                    Subtotal:
-                                    <strong>
-                                        R$
-                                        <span th:text="${#numbers.formatDecimal(subtotais.get(item.id), 1, 'POINT', 2, 'COMMA')}"></span>
-                                    </strong>
-                                </p>
+                                <!-- SUBTOTAL -->
+                                <div class="carrinho-produto-rodape">
 
-                                <!-- Remover -->
-                                <form th:action="@{/cliente/carrinho/remover/{id}(id=${item.id})}"
-                                      method="post">
+                                    <div class="carrinho-subtotal">
+                                        Subtotal:
+                                        <strong>
+                                            R$
+                                            <span th:text="${#numbers.formatDecimal(subtotais.get(item.id), 1, 'POINT', 2, 'COMMA')}">
+                                                </span>
+                                        </strong>
+                                    </div>
 
-                                    <button type="submit"
-                                            class="btn btn-outline-danger btn-sm">
-                                        Remover produto
-                                    </button>
+                                    <!-- REMOVER PRODUTO -->
+                                    <form
+                                            th:action="@{/cliente/carrinho/remover/{id}(id=${item.id})}"
+                                            method="post">
 
-                                </form>
+                                        <button type="submit"
+                                                class="carrinho-botao-remover">
+                                            <span>×</span>
+                                            Remover
+                                        </button>
+
+                                    </form>
+
+                                </div>
 
                             </div>
 
-                        </div>
+                        </article>
 
                     </div>
 
+                    <!-- CONTINUAR COMPRANDO -->
+                    <a th:href="@{/cardapio}"
+                       class="carrinho-continuar">
+                        <span>←</span>
+                        Continuar comprando
+                    </a>
+
                 </div>
 
-                <a th:href="@{/cardapio}"
-                   class="btn btn-outline-secondary">
-                    Continuar comprando
-                </a>
+                <!-- RESUMO -->
+                <div class="col-lg-4">
 
-            </div>
+                    <aside class="carrinho-resumo">
 
-            <!-- Resumo da compra -->
-            <div class="col-lg-4">
+                        <div class="carrinho-resumo-cabecalho">
+                            <span>RESUMO DA COMPRA</span>
+                            <h2>Seu pedido</h2>
+                        </div>
 
-                <div class="card shadow-sm">
+                        <div class="carrinho-resumo-linha">
+                            <span>Produtos no carrinho</span>
 
-                    <div class="card-body">
-
-                        <h4 class="fw-bold mb-4">
-                            Resumo do pedido
-                        </h4>
-
-                        <div class="d-flex justify-content-between mb-3">
-                            <span>Quantidade de itens:</span>
-
-                            <strong th:text="${#aggregates.sum(carrinho.itens.![quantidade])}">
+                            <strong
+                                    th:text="${carrinho.itens.size()}">
                             </strong>
                         </div>
 
-                        <hr>
+                        <div class="carrinho-resumo-linha">
+                            <span>Quantidade de itens</span>
 
-                        <div class="d-flex justify-content-between mb-4">
+                            <strong
+                                    th:text="${#aggregates.sum(carrinho.itens.![quantidade])}">
+                            </strong>
+                        </div>
 
-                            <h5>Total:</h5>
+                        <div class="carrinho-resumo-divisor"></div>
 
-                            <h5 class="fw-bold text-success">
+                        <div class="carrinho-total">
+                            <span>Valor total</span>
+
+                            <strong>
                                 R$
-                                <span th:text="${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}"></span>
-                            </h5>
-
+                                <span th:text="${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}">
+                                    </span>
+                            </strong>
                         </div>
 
                         <a th:href="@{/cliente/checkout}"
-                           class="btn btn-success w-100">
+                           class="carrinho-finalizar">
                             Continuar para finalizar
+                            <span>→</span>
+                        </a>
+
+                        <div class="carrinho-seguranca">
+                            <span>♡</span>
+                            Compra preparada com carinho.
+                        </div>
+
+                    </aside>
+
+                    <!-- AJUDA PELO WHATSAPP -->
+                    <div class="carrinho-ajuda">
+
+                        <strong>Precisa de ajuda?</strong>
+
+                        <p>
+                            Estamos à disposição para ajudar
+                            com seu pedido.
+                        </p>
+
+                        <a href="https://w.app/drgr4o"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Fale conosco pelo WhatsApp →
                         </a>
 
                     </div>
@@ -208,15 +284,16 @@
 
             </div>
 
-        </div>
+        </section>
 
     </div>
 
 </main>
 
+<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
 
 </body>
 </html>
