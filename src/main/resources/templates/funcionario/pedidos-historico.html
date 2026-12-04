@@ -11,141 +11,271 @@
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/funcionario-historico.css}">
 </head>
 
-<body class="bg-light">
+<body>
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container py-5 historico-page">
 
     <!-- CABEÇALHO -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <section class="historico-header mb-4">
+
+        <div class="historico-header-conteudo">
+
+            <span class="historico-etiqueta">ÁREA DO FUNCIONÁRIO</span>
+
+            <h1>Histórico de Vendas</h1>
+
+            <p>
+                Consulte as vendas realizadas na padaria,
+                confira os produtos vendidos e acompanhe os valores registrados.
+            </p>
+
+            <a th:href="@{/funcionario}" class="btn-voltar-historico">
+                <span>←</span> Voltar ao painel
+            </a>
+
+        </div>
+
+        <div class="historico-header-icone">
+            📊
+        </div>
+
+    </section>
+
+    <!-- RESUMO -->
+    <section class="historico-resumo mb-4">
+
+        <div class="resumo-icone">
+            🧾
+        </div>
 
         <div>
-            <h2 class="fw-bold">Histórico de vendas</h2>
-            <p class="text-muted mb-0">
-                Consulte os produtos e as vendas realizadas na padaria.
-            </p>
+            <span>Itens registrados no histórico</span>
+            <strong th:text="${#lists.size(itensVendidos)}">0</strong>
         </div>
 
-        <a th:href="@{/funcionario}"
-           class="btn btn-outline-secondary">
-            Voltar ao painel
-        </a>
+    </section>
 
-    </div>
+    <!-- CONTEÚDO -->
+    <section class="historico-conteudo">
 
-    <!-- HISTÓRICO -->
-    <div class="card shadow-sm border-0">
+        <div class="historico-titulo">
 
-        <div class="card-header bg-white">
-            <h5 class="mb-0">Vendas realizadas</h5>
-        </div>
+            <div>
+                <span class="historico-subtitulo">REGISTROS DE VENDAS</span>
 
-        <div class="card-body">
+                <h2>Vendas realizadas</h2>
 
-            <div class="table-responsive">
-
-                <table class="table table-hover align-middle">
-
-                    <thead>
-                    <tr>
-                        <th>Número do pedido</th>
-                        <th>Data</th>
-                        <th>Cliente</th>
-                        <th>Produto</th>
-                        <th>Quantidade</th>
-                        <th>Preço unitário</th>
-                        <th>Subtotal</th>
-                        <th>Status</th>
-                    </tr>
-                    </thead>
-
-                    <tbody>
-
-                    <tr th:each="item : ${itensVendidos}">
-
-                        <td th:text="${'#' + item.pedido.id}">
-                            #1
-                        </td>
-
-                        <td class="text-nowrap"
-                            th:text="${#temporals.format(item.pedido.dataPedido, 'dd/MM/yyyy HH:mm')}">
-                            03/12/2026
-                        </td>
-
-                        <td th:text="${item.pedido.cliente.nome}">
-                            Cliente
-                        </td>
-
-                        <td th:text="${item.produto.nome}">
-                            Produto
-                        </td>
-
-                        <td th:text="${item.quantidade}">
-                            1
-                        </td>
-
-                        <td class="text-nowrap">
-                            R$
-                            <span th:text="${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">
-                                0,00
-                            </span>
-                        </td>
-
-                        <td class="fw-bold text-nowrap">
-                            R$
-                            <span th:text="${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}">
-                                0,00
-                            </span>
-                        </td>
-
-                        <td class="text-nowrap">
-
-                            <span th:if="${item.pedido.status.name() == 'ENTREGUE'}"
-                                  class="badge bg-success">
-                                Concluído
-                            </span>
-
-                            <span th:if="${item.pedido.status.name() == 'PRONTO'}"
-                                  class="badge bg-primary">
-                                Pronto
-                            </span>
-
-                            <span th:if="${item.pedido.status.name() == 'EM_PREPARACAO'}"
-                                  class="badge bg-info text-dark">
-                                Em andamento
-                            </span>
-
-                            <span th:if="${item.pedido.status.name() == 'SAIU_PARA_ENTREGA'}"
-                                  class="badge bg-secondary">
-                                Saiu para entrega
-                            </span>
-
-                            <span th:if="${item.pedido.status.name() == 'PENDENTE'}"
-                                  class="badge bg-warning text-dark">
-                                Pendente
-                            </span>
-
-                        </td>
-
-                    </tr>
-
-                    <tr th:if="${#lists.isEmpty(itensVendidos)}">
-                        <td colspan="8"
-                            class="text-center text-muted py-4">
-                            Nenhuma venda encontrada no histórico.
-                        </td>
-                    </tr>
-
-                    </tbody>
-
-                </table>
-
+                <p>
+                    Confira os detalhes dos produtos vendidos e seus respectivos pedidos.
+                </p>
             </div>
 
+            <span class="historico-contador"
+                  th:text="${#lists.size(itensVendidos)} + ' registro(s)'">
+                0 registro(s)
+            </span>
+
         </div>
+
+        <!-- HISTÓRICO VAZIO -->
+        <div th:if="${#lists.isEmpty(itensVendidos)}"
+             class="historico-vazio">
+
+            <div class="historico-vazio-icone">📊</div>
+
+            <h3>Nenhuma venda encontrada</h3>
+
+            <p>
+                Ainda não existem vendas registradas no histórico.
+            </p>
+
+        </div>
+
+        <!-- TABELA -->
+        <div class="table-responsive"
+             th:unless="${#lists.isEmpty(itensVendidos)}">
+
+            <table class="table tabela-historico align-middle mb-0">
+
+                <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Data da venda</th>
+                    <th>Cliente</th>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Preço unitário</th>
+                    <th>Subtotal</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="item : ${itensVendidos}">
+
+                    <!-- PEDIDO -->
+                    <td>
+                        <span class="historico-numero"
+                              th:text="${item.pedido != null ? '#' + item.pedido.id : 'N/D'}">
+                            #1
+                        </span>
+                    </td>
+
+                    <!-- DATA -->
+                    <td class="historico-data">
+
+                        <span th:if="${item.pedido != null and item.pedido.dataPedido != null}"
+                              th:text="${#temporals.format(item.pedido.dataPedido, 'dd/MM/yyyy')}">
+                            03/12/2026
+                        </span>
+
+                        <small th:if="${item.pedido != null and item.pedido.dataPedido != null}"
+                               th:text="${#temporals.format(item.pedido.dataPedido, 'HH:mm')}">
+                            10:30
+                        </small>
+
+                        <span th:if="${item.pedido == null or item.pedido.dataPedido == null}">
+                            Não informada
+                        </span>
+
+                    </td>
+
+                    <!-- CLIENTE -->
+                    <td>
+                        <div class="historico-cliente">
+
+                            <span class="cliente-icone">👤</span>
+
+                            <strong th:text="${item.pedido != null and item.pedido.cliente != null ? item.pedido.cliente.nome : 'Não informado'}">
+                                Cliente
+                            </strong>
+
+                        </div>
+                    </td>
+
+                    <!-- PRODUTO -->
+                    <td>
+                        <div class="historico-produto">
+
+                            <span class="produto-icone">🥖</span>
+
+                            <strong th:text="${item.produto != null ? item.produto.nome : 'Produto não encontrado'}">
+                                Produto
+                            </strong>
+
+                        </div>
+                    </td>
+
+                    <!-- QUANTIDADE -->
+                    <td>
+                        <span class="historico-quantidade"
+                              th:text="${item.quantidade}">
+                            1
+                        </span>
+                    </td>
+
+                    <!-- PREÇO UNITÁRIO -->
+                    <td class="historico-valor">
+
+                        R$
+
+                        <span th:text="${item.precoUnitario != null ? #numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA') : '0,00'}">
+                            0,00
+                        </span>
+
+                    </td>
+
+                    <!-- SUBTOTAL -->
+                    <td>
+
+                        <div class="historico-subtotal">
+
+                            <small>Subtotal</small>
+
+                            <strong>
+                                R$
+
+                                <span th:text="${item.subtotal != null ? #numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA') : '0,00'}">
+                                    0,00
+                                </span>
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+
+                        <span th:if="${item.pedido != null and item.pedido.status != null and item.pedido.status.name() == 'ENTREGUE'}"
+                              class="historico-status status-entregue">
+                            <span class="status-ponto"></span>
+                            Concluído
+                        </span>
+
+                        <span th:if="${item.pedido != null and item.pedido.status != null and item.pedido.status.name() == 'PRONTO'}"
+                              class="historico-status status-pronto">
+                            <span class="status-ponto"></span>
+                            Pronto
+                        </span>
+
+                        <span th:if="${item.pedido != null and item.pedido.status != null and item.pedido.status.name() == 'EM_PREPARACAO'}"
+                              class="historico-status status-preparacao">
+                            <span class="status-ponto"></span>
+                            Em andamento
+                        </span>
+
+                        <span th:if="${item.pedido != null and item.pedido.status != null and item.pedido.status.name() == 'SAIU_PARA_ENTREGA'}"
+                              class="historico-status status-entrega">
+                            <span class="status-ponto"></span>
+                            Em entrega
+                        </span>
+
+                        <span th:if="${item.pedido != null and item.pedido.status != null and item.pedido.status.name() == 'PENDENTE'}"
+                              class="historico-status status-pendente">
+                            <span class="status-ponto"></span>
+                            Pendente
+                        </span>
+
+                        <span th:if="${item.pedido != null and item.pedido.status != null and item.pedido.status.name() == 'CANCELADO'}"
+                              class="historico-status status-cancelado">
+                            <span class="status-ponto"></span>
+                            Cancelado
+                        </span>
+
+                        <span th:if="${item.pedido == null or item.pedido.status == null}"
+                              class="historico-status status-indefinido">
+                            Não informado
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- AVISO -->
+    <div class="historico-aviso">
+
+        <span>ℹ️</span>
+
+        <p>
+            Esta página é destinada somente à consulta do histórico.
+            Os registros de vendas não podem ser alterados pelo funcionário.
+        </p>
+
     </div>
 
 </main>

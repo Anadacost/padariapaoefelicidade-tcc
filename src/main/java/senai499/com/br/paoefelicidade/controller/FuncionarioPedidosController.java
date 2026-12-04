@@ -43,7 +43,7 @@ public class FuncionarioPedidosController {
 
         model.addAttribute(
                 "pedidos",
-                pedidosRepository.findByStatusOrderByDataPedidoDesc(
+                pedidosRepository.findByStatusOrderByDataPedidoAsc(
                         StatusPedidos.PENDENTE
                 )
         );
