@@ -30,7 +30,7 @@ public interface ProdutosRepository extends JpaRepository<ProdutosModel, Long> {
     // Listar somente produtos inativos
     List<ProdutosModel> findByAtivoFalseOrderByNomeAsc();
 
-    // Pesquisar por nome ou categoria
-    List<ProdutosModel> findByNomeContainingIgnoreCaseOrCategoriaContainingIgnoreCaseOrderByNomeAsc(
+    // Pesquisar somente produtos ativos por nome ou categoria
+    List<ProdutosModel> findByAtivoTrueAndNomeContainingIgnoreCaseOrAtivoTrueAndCategoriaContainingIgnoreCaseOrderByNomeAsc(
             String nome, String categoria);
 }

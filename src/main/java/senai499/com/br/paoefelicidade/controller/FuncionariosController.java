@@ -1,25 +1,31 @@
 
 package senai499.com.br.paoefelicidade.controller;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import senai499.com.br.paoefelicidade.dto.CadastroFuncionarioDTO;
-import senai499.com.br.paoefelicidade.model.FuncionariosModel;
-import senai499.com.br.paoefelicidade.service.FuncionariosService;
 import senai499.com.br.paoefelicidade.model.Cargo;
+import senai499.com.br.paoefelicidade.model.FuncionariosModel;
+import senai499.com.br.paoefelicidade.repository.HistoricoDesligamentoRepository;
+import senai499.com.br.paoefelicidade.service.FuncionariosService;
 
 @Controller
 @RequestMapping("/admin/funcionarios")
 public class FuncionariosController {
 
     private final FuncionariosService funcionariosService;
+    private final HistoricoDesligamentoRepository historicoRepository;
 
     public FuncionariosController(
-            FuncionariosService funcionariosService) {
+            FuncionariosService funcionariosService,
+            HistoricoDesligamentoRepository historicoRepository) {
+
         this.funcionariosService = funcionariosService;
+        this.historicoRepository = historicoRepository;
     }
 
     // ==========================================
@@ -31,7 +37,8 @@ public class FuncionariosController {
             @RequestParam(required = false) String busca,
             Model model) {
 
-        model.addAttribute("funcionarios",
+        model.addAttribute(
+                "funcionarios",
                 funcionariosService.pesquisar(busca));
 
         model.addAttribute("busca", busca);
@@ -39,8 +46,14 @@ public class FuncionariosController {
         return "admin/funcionarios/index";
     }
 
+    // ==========================================
+    // DETALHES DO FUNCIONÁRIO
+    // ==========================================
+
     @GetMapping("/detalhes/{id}")
-    public String detalhes(@PathVariable Long id, Model model) {
+    public String detalhes(
+            @PathVariable Long id,
+            Model model) {
 
         FuncionariosModel funcionario =
                 funcionariosService.buscarPorId(id);
@@ -51,15 +64,15 @@ public class FuncionariosController {
     }
 
     // ==========================================
-    // ABRIR FORMULÁRIO DE CADASTRO
+    // FORMULÁRIO DE CADASTRO
     // ==========================================
+
     @GetMapping("/novo")
     public String novo(Model model) {
 
         model.addAttribute(
                 "funcionario",
-                new CadastroFuncionarioDTO()
-        );
+                new CadastroFuncionarioDTO());
 
         model.addAttribute("cargos", Cargo.values());
 
@@ -67,7 +80,7 @@ public class FuncionariosController {
     }
 
     // ==========================================
-    // CADASTRAR FUNCIONÁRIO
+    // SALVAR FUNCIONÁRIO
     // ==========================================
 
     @PostMapping("/salvar")
@@ -82,21 +95,21 @@ public class FuncionariosController {
 
             redirectAttributes.addFlashAttribute(
                     "sucesso",
-                    "Funcionário cadastrado com sucesso!"
-            );
+                    "Funcionário cadastrado com sucesso!");
 
             return "redirect:/admin/funcionarios";
 
         } catch (IllegalArgumentException e) {
 
             model.addAttribute("erro", e.getMessage());
+            model.addAttribute("cargos", Cargo.values());
 
             return "admin/funcionarios/cadastro";
         }
     }
 
     // ==========================================
-    // ABRIR FORMULÁRIO DE EDIÇÃO
+    // FORMULÁRIO DE EDIÇÃO
     // ==========================================
 
     @GetMapping("/editar/{id}")
@@ -115,11 +128,7 @@ public class FuncionariosController {
         form.setTelefone(funcionario.getTelefone());
         form.setCargo(funcionario.getCargo());
         form.setDataAdmissao(funcionario.getDataAdmissao());
-        System.out.println("Data no banco: " + funcionario.getDataAdmissao());
-        System.out.println("Data no formulário: " + form.getDataAdmissao());
         form.setEmail(funcionario.getUsuario().getEmail());
-
-        // A senha fica vazia para não alterar a senha atual
         form.setSenha("");
 
         model.addAttribute("funcionario", form);
@@ -130,7 +139,7 @@ public class FuncionariosController {
     }
 
     // ==========================================
-    // SALVAR EDIÇÃO
+    // ATUALIZAR FUNCIONÁRIO
     // ==========================================
 
     @PostMapping("/editar/{id}")
@@ -146,8 +155,7 @@ public class FuncionariosController {
 
             redirectAttributes.addFlashAttribute(
                     "sucesso",
-                    "Funcionário atualizado com sucesso!"
-            );
+                    "Funcionário atualizado com sucesso!");
 
             return "redirect:/admin/funcionarios";
 
@@ -155,13 +163,14 @@ public class FuncionariosController {
 
             model.addAttribute("erro", e.getMessage());
             model.addAttribute("id", id);
+            model.addAttribute("cargos", Cargo.values());
 
             return "admin/funcionarios/editar";
         }
     }
 
     // ==========================================
-    // DESATIVAR FUNCIONÁRIO
+    // INATIVAR FUNCIONÁRIO
     // ==========================================
 
     @PostMapping("/desativar/{id}")
@@ -173,14 +182,13 @@ public class FuncionariosController {
 
         redirectAttributes.addFlashAttribute(
                 "sucesso",
-                "Funcionário desativado com sucesso!"
-        );
+                "Funcionário inativado com sucesso!");
 
         return "redirect:/admin/funcionarios";
     }
 
     // ==========================================
-    // REATIVAR FUNCIONÁRIO
+    // ATIVAR FUNCIONÁRIO
     // ==========================================
 
     @PostMapping("/reativar/{id}")
@@ -192,9 +200,100 @@ public class FuncionariosController {
 
         redirectAttributes.addFlashAttribute(
                 "sucesso",
-                "Funcionário reativado com sucesso!"
-        );
+                "Funcionário reativado com sucesso!");
 
         return "redirect:/admin/funcionarios";
+    }
+
+    // ==========================================
+    // ABRIR TELA DE EXCLUSÃO
+    // ==========================================
+
+    @GetMapping("/excluir/{id}")
+    public String confirmarExclusao(
+            @PathVariable Long id,
+            Model model) {
+
+        FuncionariosModel funcionario =
+                funcionariosService.buscarPorId(id);
+
+        model.addAttribute("funcionario", funcionario);
+
+        return "admin/funcionarios/excluir";
+    }
+
+    // ==========================================
+    // EXCLUIR E REGISTRAR NO HISTÓRICO
+    // ==========================================
+
+    @PostMapping("/excluir/{id}")
+    public String excluir(
+            @PathVariable Long id,
+            @RequestParam String motivo,
+            @RequestParam String justificativa,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+
+            funcionariosService.excluirDefinitivamente(
+                    id,
+                    motivo,
+                    justificativa);
+
+            redirectAttributes.addFlashAttribute(
+                    "sucesso",
+                    "Funcionário desligado e registrado no histórico com sucesso!");
+
+            return "redirect:/admin/funcionarios/historico";
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    e.getMessage());
+
+            return "redirect:/admin/funcionarios/excluir/" + id;
+
+        } catch (DataIntegrityViolationException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    "Não foi possível excluir este funcionário porque existem registros vinculados à sua conta. O histórico não foi alterado.");
+
+            return "redirect:/admin/funcionarios";
+        }
+    }
+
+    // ==========================================
+    // HISTÓRICO DE DESLIGAMENTOS
+    // ==========================================
+
+    @GetMapping("/historico")
+    public String historico(Model model) {
+
+        model.addAttribute(
+                "historicos",
+                historicoRepository.findAllByOrderByDataDesligamentoDesc());
+
+        return "admin/funcionarios/historico";
+    }
+
+    // ==========================================
+    // DETALHES DO DESLIGAMENTO
+    // ==========================================
+
+    @GetMapping("/historico/detalhes/{id}")
+    public String detalhesHistorico(
+            @PathVariable Long id,
+            Model model) {
+
+        var historico = historicoRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Registro de desligamento não encontrado."));
+
+        model.addAttribute("historico", historico);
+
+        return "admin/funcionarios/historico-detalhes";
     }
 }

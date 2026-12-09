@@ -77,6 +77,7 @@
                                class="form-control"
                                placeholder="Digite o nome completo"
                                autocomplete="name"
+                               maxlength="150"
                                required>
 
                     </div>
@@ -100,6 +101,7 @@
                                        placeholder="000.000.000-00"
                                        maxlength="14"
                                        inputmode="numeric"
+                                       autocomplete="off"
                                        required>
 
                             </div>
@@ -120,6 +122,8 @@
                                        th:field="*{telefone}"
                                        class="form-control"
                                        placeholder="(00) 00000-0000"
+                                       maxlength="15"
+                                       inputmode="numeric"
                                        autocomplete="tel"
                                        required>
 
@@ -143,6 +147,7 @@
                                class="form-control"
                                placeholder="exemplo@email.com"
                                autocomplete="email"
+                               maxlength="150"
                                required>
 
                     </div>
@@ -200,6 +205,7 @@
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/mascaras-cadastro.js}"></script>
 
 </body>
 </html>

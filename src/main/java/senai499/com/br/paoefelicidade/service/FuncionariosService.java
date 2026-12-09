@@ -9,12 +9,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import senai499.com.br.paoefelicidade.dto.CadastroFuncionarioDTO;
 import senai499.com.br.paoefelicidade.model.FuncionariosModel;
+import senai499.com.br.paoefelicidade.model.HistoricoDesligamentoModel;
 import senai499.com.br.paoefelicidade.model.PerfilUsuario;
 import senai499.com.br.paoefelicidade.model.UsuariosModel;
 import senai499.com.br.paoefelicidade.repository.FuncionariosRepository;
+import senai499.com.br.paoefelicidade.repository.HistoricoDesligamentoRepository;
 import senai499.com.br.paoefelicidade.repository.UsuariosRepository;
-
-import senai499.com.br.paoefelicidade.model.Cargo;
 
 @Service
 public class FuncionariosService {
@@ -22,17 +22,19 @@ public class FuncionariosService {
     private final FuncionariosRepository funcionariosRepository;
     private final UsuariosRepository usuariosRepository;
     private final PasswordEncoder passwordEncoder;
+    private final HistoricoDesligamentoRepository historicoRepository;
 
     public FuncionariosService(
             FuncionariosRepository funcionariosRepository,
             UsuariosRepository usuariosRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            HistoricoDesligamentoRepository historicoRepository) {
 
         this.funcionariosRepository = funcionariosRepository;
         this.usuariosRepository = usuariosRepository;
         this.passwordEncoder = passwordEncoder;
+        this.historicoRepository = historicoRepository;
     }
-
 
     // ==========================================
     // CADASTRAR FUNCIONÁRIO
@@ -52,14 +54,12 @@ public class FuncionariosService {
 
         if (funcionariosRepository.existsByCpf(cpf)) {
             throw new IllegalArgumentException(
-                    "Este CPF já está cadastrado."
-            );
+                    "Este CPF já está cadastrado.");
         }
 
         if (usuariosRepository.existsByEmailIgnoreCase(email)) {
             throw new IllegalArgumentException(
-                    "Este e-mail já está cadastrado."
-            );
+                    "Este e-mail já está cadastrado.");
         }
 
         // Criar usuário de acesso
@@ -99,9 +99,7 @@ public class FuncionariosService {
         return funcionariosRepository.findById(id)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Funcionário não encontrado."
-                        )
-                );
+                                "Funcionário não encontrado."));
     }
 
     // ==========================================
@@ -127,8 +125,7 @@ public class FuncionariosService {
                 .ifPresent(outro -> {
                     if (!outro.getId().equals(id)) {
                         throw new IllegalArgumentException(
-                                "Este CPF já pertence a outro funcionário."
-                        );
+                                "Este CPF já pertence a outro funcionário.");
                     }
                 });
 
@@ -140,8 +137,7 @@ public class FuncionariosService {
                 && usuariosRepository.existsByEmailIgnoreCase(email)) {
 
             throw new IllegalArgumentException(
-                    "Este e-mail já está cadastrado."
-            );
+                    "Este e-mail já está cadastrado.");
         }
 
         usuario.setEmail(email);
@@ -151,13 +147,11 @@ public class FuncionariosService {
 
             if (form.getSenha().length() < 8) {
                 throw new IllegalArgumentException(
-                        "A senha deve ter pelo menos 8 caracteres."
-                );
+                        "A senha deve ter pelo menos 8 caracteres.");
             }
 
             usuario.setSenha(
-                    passwordEncoder.encode(form.getSenha())
-            );
+                    passwordEncoder.encode(form.getSenha()));
         }
 
         preencherDados(funcionario, form);
@@ -178,7 +172,6 @@ public class FuncionariosService {
         FuncionariosModel funcionario = buscarPorId(id);
 
         funcionario.setAtivo(false);
-
         funcionario.getUsuario().setAtivo(false);
 
         funcionariosRepository.save(funcionario);
@@ -199,6 +192,68 @@ public class FuncionariosService {
 
         funcionariosRepository.save(funcionario);
         usuariosRepository.save(funcionario.getUsuario());
+    }
+
+    // ==========================================
+    // EXCLUIR FUNCIONÁRIO DEFINITIVAMENTE
+    // ==========================================
+
+    @Transactional
+    public void excluirDefinitivamente(
+            Long id,
+            String motivo,
+            String justificativa) {
+
+        if (motivo == null || motivo.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Selecione o motivo do desligamento.");
+        }
+
+        if (justificativa == null || justificativa.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Informe a justificativa do desligamento.");
+        }
+
+        if (justificativa.trim().length() > 1000) {
+            throw new IllegalArgumentException(
+                    "A justificativa deve ter no máximo 1000 caracteres.");
+        }
+
+        if (!List.of(
+                "Demissão",
+                "Pedido de demissão",
+                "Encerramento de contrato",
+                "Outro"
+        ).contains(motivo)) {
+            throw new IllegalArgumentException(
+                    "Motivo de desligamento inválido.");
+        }
+
+        FuncionariosModel funcionario = buscarPorId(id);
+        UsuariosModel usuario = funcionario.getUsuario();
+
+        // Salvar os dados do funcionário no histórico
+        HistoricoDesligamentoModel historico =
+                new HistoricoDesligamentoModel();
+
+        historico.setNome(funcionario.getNome());
+        historico.setCpf(funcionario.getCpf());
+        historico.setTelefone(funcionario.getTelefone());
+        historico.setCargo(funcionario.getCargo().name());
+        historico.setDataAdmissao(funcionario.getDataAdmissao());
+        historico.setEmail(usuario.getEmail());
+        historico.setMotivo(motivo);
+        historico.setJustificativa(justificativa.trim());
+
+        historicoRepository.saveAndFlush(historico);
+
+        // Excluir o cadastro do funcionário
+        funcionariosRepository.delete(funcionario);
+        funcionariosRepository.flush();
+
+        // Excluir a conta de acesso
+        usuariosRepository.delete(usuario);
+        usuariosRepository.flush();
     }
 
     // ==========================================
@@ -231,18 +286,20 @@ public class FuncionariosService {
                 || form.getEmail() == null || form.getEmail().isBlank()) {
 
             throw new IllegalArgumentException(
-                    "Preencha todos os campos obrigatórios."
-            );
+                    "Preencha todos os campos obrigatórios.");
         }
 
-        if (exigirSenha &&
-                (form.getSenha() == null || form.getSenha().length() < 8)) {
+        if (exigirSenha
+                && (form.getSenha() == null || form.getSenha().length() < 8)) {
 
             throw new IllegalArgumentException(
-                    "A senha deve ter pelo menos 8 caracteres."
-            );
+                    "A senha deve ter pelo menos 8 caracteres.");
         }
     }
+
+    // ==========================================
+    // PESQUISAR FUNCIONÁRIOS
+    // ==========================================
 
     public List<FuncionariosModel> pesquisar(String termo) {
 

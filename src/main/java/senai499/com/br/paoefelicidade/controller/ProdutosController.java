@@ -1,6 +1,8 @@
 
 package senai499.com.br.paoefelicidade.controller;
 
+import java.net.URI;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -57,21 +59,69 @@ public class ProdutosController {
     }
 
     // ==========================================
+    // VALIDAR LINK DA IMAGEM
+    // ==========================================
+
+    private String validarLinkImagem(String linkImagem) {
+
+        if (linkImagem == null || linkImagem.isBlank()) {
+            return null;
+        }
+
+        String link = linkImagem.trim();
+
+        try {
+            URI uri = URI.create(link);
+
+            String esquema = uri.getScheme();
+
+            if (uri.getHost() == null
+                    || esquema == null
+                    || (!esquema.equalsIgnoreCase("http")
+                    && !esquema.equalsIgnoreCase("https"))) {
+
+                throw new IllegalArgumentException(
+                        "Informe um link de imagem válido começando com http:// ou https://.");
+            }
+
+            return link;
+
+        } catch (IllegalArgumentException e) {
+
+            throw new IllegalArgumentException(
+                    "O link da imagem informado é inválido.");
+        }
+    }
+
+    // ==========================================
     // SALVAR PRODUTO
     // ==========================================
+
     @PostMapping("/produtos/salvar")
     public String salvar(
             @ModelAttribute("produto") ProdutosModel produto,
-            @RequestParam("arquivoImagem") MultipartFile arquivoImagem,
+
+            @RequestParam(value = "arquivoImagem", required = false)
+            MultipartFile arquivoImagem,
+
+            @RequestParam(value = "linkImagem", required = false)
+            String linkImagem,
+
             RedirectAttributes redirectAttributes) {
 
         try {
 
-            String caminhoImagem =
-                    arquivoUploadService.salvarImagem(arquivoImagem);
+            // Se enviar arquivo, ele terá prioridade
+            if (arquivoImagem != null && !arquivoImagem.isEmpty()) {
 
-            if (caminhoImagem != null) {
+                String caminhoImagem =
+                        arquivoUploadService.salvarImagem(arquivoImagem);
+
                 produto.setImagem(caminhoImagem);
+
+            } else if (linkImagem != null && !linkImagem.isBlank()) {
+
+                produto.setImagem(validarLinkImagem(linkImagem));
             }
 
             produtosService.cadastrar(produto);
@@ -124,8 +174,15 @@ public class ProdutosController {
     @PostMapping("/produtos/atualizar/{id}")
     public String atualizar(
             @PathVariable Long id,
+
             @ModelAttribute("produto") ProdutosModel dados,
-            @RequestParam("arquivoImagem") MultipartFile arquivoImagem,
+
+            @RequestParam(value = "arquivoImagem", required = false)
+            MultipartFile arquivoImagem,
+
+            @RequestParam(value = "linkImagem", required = false)
+            String linkImagem,
+
             RedirectAttributes redirectAttributes) {
 
         try {
@@ -133,7 +190,7 @@ public class ProdutosController {
             // Busca o produto que já existe no banco
             ProdutosModel produtoAtual = produtosService.buscarPorId(id);
 
-            // Mantém a imagem antiga caso nenhuma nova seja enviada
+            // Arquivo enviado tem prioridade
             if (arquivoImagem != null && !arquivoImagem.isEmpty()) {
 
                 String caminhoImagem =
@@ -141,12 +198,17 @@ public class ProdutosController {
 
                 dados.setImagem(caminhoImagem);
 
+            } else if (linkImagem != null && !linkImagem.isBlank()) {
+
+                // Utiliza o novo link informado
+                dados.setImagem(validarLinkImagem(linkImagem));
+
             } else {
 
+                // Mantém a imagem antiga
                 dados.setImagem(produtoAtual.getImagem());
             }
 
-            // Atualiza os dados do produto
             produtosService.editar(id, dados);
 
             redirectAttributes.addFlashAttribute(
@@ -172,6 +234,7 @@ public class ProdutosController {
             RedirectAttributes redirectAttributes) {
 
         try {
+
             produtosService.inativar(id);
 
             redirectAttributes.addFlashAttribute(
@@ -195,6 +258,7 @@ public class ProdutosController {
             RedirectAttributes redirectAttributes) {
 
         try {
+
             produtosService.ativar(id);
 
             redirectAttributes.addFlashAttribute(

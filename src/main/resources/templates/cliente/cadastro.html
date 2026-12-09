@@ -11,10 +11,8 @@
     <title>Cadastro de Cliente | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body class="bg-light">
@@ -40,7 +38,7 @@
                         Preencha seus dados para se cadastrar.
                     </p>
 
-                    <!-- ERRO -->
+                    <!-- MENSAGEM DE ERRO -->
                     <div th:if="${erro}"
                          class="alert alert-danger"
                          th:text="${erro}">
@@ -63,6 +61,8 @@
                                    id="nome"
                                    th:field="*{nome}"
                                    placeholder="Digite seu nome completo"
+                                   maxlength="150"
+                                   autocomplete="name"
                                    required>
 
                         </div>
@@ -78,8 +78,10 @@
                                    class="form-control"
                                    id="cpf"
                                    th:field="*{cpf}"
-                                   placeholder="Digite seu CPF"
+                                   placeholder="000.000.000-00"
                                    maxlength="14"
+                                   inputmode="numeric"
+                                   autocomplete="off"
                                    required>
 
                         </div>
@@ -91,11 +93,15 @@
                                 Telefone
                             </label>
 
-                            <input type="text"
+                            <input type="tel"
                                    class="form-control"
                                    id="telefone"
                                    th:field="*{telefone}"
-                                   placeholder="Digite seu telefone">
+                                   placeholder="(00) 00000-0000"
+                                   maxlength="15"
+                                   inputmode="numeric"
+                                   autocomplete="tel"
+                                   required>
 
                         </div>
 
@@ -111,6 +117,8 @@
                                    id="email"
                                    th:field="*{email}"
                                    placeholder="Digite seu e-mail"
+                                   maxlength="150"
+                                   autocomplete="email"
                                    required>
 
                         </div>
@@ -128,6 +136,7 @@
                                    th:field="*{senha}"
                                    placeholder="Crie uma senha"
                                    minlength="8"
+                                   autocomplete="new-password"
                                    required>
 
                             <div class="form-text">
@@ -149,6 +158,8 @@
                                    id="confirmarSenha"
                                    th:field="*{confirmarSenha}"
                                    placeholder="Digite sua senha novamente"
+                                   minlength="8"
+                                   autocomplete="new-password"
                                    required>
 
                         </div>
@@ -182,7 +193,9 @@
 <!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
+<!-- JAVASCRIPT -->
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/mascaras-cadastro.js}"></script>
 
 </body>
 </html>

@@ -21,7 +21,7 @@ public class ProdutosService {
         this.produtosRepository = produtosRepository;
     }
 
-    // Verifica se o usuário logado é administrador
+    // VERIFICAR SE O USUÁRIO É ADMINISTRADOR
     private boolean isAdministrador() {
 
         Authentication autenticacao =
@@ -62,39 +62,40 @@ public class ProdutosService {
         return produtosRepository.save(produto);
     }
 
-    // LISTAR TODOS
+    // LISTAR TODOS OS PRODUTOS
     public List<ProdutosModel> listarTodos() {
         return produtosRepository.findAllByOrderByNomeAsc();
     }
 
-    // LISTAR ATIVOS
+    // LISTAR SOMENTE PRODUTOS ATIVOS
     public List<ProdutosModel> listarAtivos() {
         return produtosRepository.findByAtivoTrueOrderByNomeAsc();
     }
 
-    // LISTAR INATIVOS
+    // LISTAR SOMENTE PRODUTOS INATIVOS
     public List<ProdutosModel> listarInativos() {
         return produtosRepository.findByAtivoFalseOrderByNomeAsc();
     }
 
-    // BUSCAR POR ID
+    // BUSCAR PRODUTO POR ID
     public ProdutosModel buscarPorId(Long id) {
+
         return produtosRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Produto não encontrado."));
     }
 
-    // PESQUISAR
+    // PESQUISAR SOMENTE PRODUTOS ATIVOS
     public List<ProdutosModel> pesquisar(String termo) {
 
         if (termo == null || termo.trim().isEmpty()) {
-            return listarTodos();
+            return listarAtivos();
         }
 
         String pesquisa = termo.trim();
 
         return produtosRepository
-                .findByNomeContainingIgnoreCaseOrCategoriaContainingIgnoreCaseOrderByNomeAsc(
+                .findByAtivoTrueAndNomeContainingIgnoreCaseOrAtivoTrueAndCategoriaContainingIgnoreCaseOrderByNomeAsc(
                         pesquisa, pesquisa);
     }
 
@@ -122,7 +123,7 @@ public class ProdutosService {
         produto.setImagem(dados.getImagem());
         produto.setAtivo(dados.isAtivo());
 
-        // Somente ADMIN altera a quantidade em estoque
+        // Somente ADMIN pode alterar o estoque
         if (administrador) {
             produto.setQuantidadeEstoque(dados.getQuantidadeEstoque());
         }
@@ -162,41 +163,45 @@ public class ProdutosService {
         produtosRepository.save(produto);
     }
 
-    // VALIDAÇÕES
+    // VALIDAÇÕES DO PRODUTO
     private void validarProduto(ProdutosModel produto) {
 
         if (produto.getNome() == null ||
                 produto.getNome().trim().isEmpty()) {
+
             throw new IllegalArgumentException(
                     "O nome do produto é obrigatório.");
         }
 
         if (produto.getPreco() == null ||
                 produto.getPreco().compareTo(BigDecimal.ZERO) <= 0) {
+
             throw new IllegalArgumentException(
                     "O preço deve ser maior que zero.");
         }
 
         if (produto.getCategoria() == null ||
                 produto.getCategoria().trim().isEmpty()) {
+
             throw new IllegalArgumentException(
                     "A categoria do produto é obrigatória.");
         }
 
         if (produto.getQuantidadeEstoque() == null ||
                 produto.getQuantidadeEstoque() < 0) {
+
             throw new IllegalArgumentException(
                     "A quantidade em estoque não pode ser negativa.");
         }
     }
 
-    // Validação específica para edição
+    // VALIDAÇÃO ESPECÍFICA PARA EDIÇÃO
     private void validarProduto(
             ProdutosModel dados,
             boolean administrador,
             ProdutosModel produtoAtual) {
 
-        // Para funcionário, utiliza o estoque original do banco
+        // Funcionário mantém a quantidade original do estoque
         if (!administrador) {
             dados.setQuantidadeEstoque(
                     produtoAtual.getQuantidadeEstoque());

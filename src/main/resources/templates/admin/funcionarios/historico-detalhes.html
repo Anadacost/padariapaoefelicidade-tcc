@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Detalhes do desligamento de funcionário">
+
+  <title>Detalhes do Desligamento | Pão & Felicidade</title>
+
+  <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/historico-funcionarios.css}">
+  <link rel="stylesheet" th:href="@{/css/historico-detalhes.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/menu :: menu}"></div>
+
+<main class="container pagina-detalhes-historico">
+
+  <section class="hero-detalhes-historico">
+
+    <div class="hero-detalhes-conteudo">
+                <span class="etiqueta-detalhes">
+                    <span class="ponto-etiqueta"></span>
+                    ÁREA ADMINISTRATIVA
+                </span>
+
+      <h1>Detalhes do <span>Desligamento</span></h1>
+
+      <p>
+        Confira as informações preservadas do funcionário
+        e o registro do desligamento.
+      </p>
+    </div>
+
+    <div class="icone-detalhes" aria-hidden="true">📄</div>
+
+  </section>
+
+  <div class="navegacao-detalhes">
+    <a th:href="@{/admin/funcionarios/historico}">
+      <span aria-hidden="true">&larr;</span>
+      Voltar ao histórico
+    </a>
+  </div>
+
+  <!-- IDENTIFICAÇÃO DO FUNCIONÁRIO -->
+  <section class="cartao-detalhes">
+
+    <div class="topo-cartao-detalhes">
+      <div class="titulo-cartao-detalhes">
+        <span class="icone-titulo-detalhes">👤</span>
+        <div>
+          <h2>Dados do funcionário</h2>
+          <p>Informações pessoais e profissionais preservadas.</p>
+        </div>
+      </div>
+
+      <span class="etiqueta-desligado">
+                    <span></span>
+                    Desligado
+                </span>
+    </div>
+
+    <div class="corpo-cartao-detalhes">
+
+      <div class="identidade-funcionario">
+        <div class="avatar-detalhes"
+             th:text="${historico.nome != null and !historico.nome.isEmpty()
+                            ? #strings.substring(historico.nome, 0, 1).toUpperCase()
+                            : 'F'}">
+          F
+        </div>
+
+        <div>
+          <h3 th:text="${historico.nome}">Nome do funcionário</h3>
+          <p>Registro de funcionário desligado</p>
+        </div>
+      </div>
+
+      <div class="grade-detalhes">
+
+        <div class="item-detalhes">
+          <span>CPF</span>
+          <strong th:text="${historico.cpf != null
+                            ? historico.cpf : 'Não informado'}">CPF</strong>
+        </div>
+
+        <div class="item-detalhes">
+          <span>Telefone</span>
+          <strong th:text="${historico.telefone != null
+                            and !historico.telefone.isEmpty()
+                            ? historico.telefone : 'Não informado'}">
+            Telefone
+          </strong>
+        </div>
+
+        <div class="item-detalhes">
+          <span>Cargo</span>
+          <strong th:text="${historico.cargo != null
+                            ? historico.cargo : 'Não informado'}">Cargo</strong>
+        </div>
+
+        <div class="item-detalhes">
+          <span>E-mail</span>
+          <strong th:text="${historico.email != null
+                            ? historico.email : 'Não informado'}">E-mail</strong>
+        </div>
+
+        <div class="item-detalhes">
+          <span>Data de admissão</span>
+          <strong th:text="${historico.dataAdmissao != null
+                            ? #temporals.format(historico.dataAdmissao, 'dd/MM/yyyy')
+                            : 'Não informada'}">
+            Data de admissão
+          </strong>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REGISTRO DO DESLIGAMENTO -->
+  <section class="cartao-detalhes cartao-registro-desligamento">
+
+    <div class="topo-cartao-detalhes">
+      <div class="titulo-cartao-detalhes">
+        <span class="icone-titulo-detalhes">📝</span>
+        <div>
+          <h2>Registro do desligamento</h2>
+          <p>Informações sobre o encerramento do vínculo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="corpo-cartao-detalhes">
+
+      <div class="grade-detalhes">
+
+        <div class="item-detalhes destaque-data">
+          <span>Data do desligamento</span>
+          <strong th:text="${historico.dataDesligamento != null
+                            ? #temporals.format(historico.dataDesligamento, 'dd/MM/yyyy')
+                            : 'Não informada'}">
+            Data
+          </strong>
+        </div>
+
+        <div class="item-detalhes destaque-data">
+          <span>Horário do registro</span>
+          <strong th:text="${historico.dataDesligamento != null
+                            ? #temporals.format(historico.dataDesligamento, 'HH:mm')
+                            : 'Não informado'}">
+            Horário
+          </strong>
+        </div>
+
+      </div>
+
+      <div class="bloco-motivo-detalhes">
+        <span class="rotulo-bloco">Motivo do desligamento</span>
+
+        <div class="motivo-conteudo">
+          <span aria-hidden="true">◆</span>
+          <strong th:text="${historico.motivo != null
+                            ? historico.motivo : 'Não informado'}">
+            Motivo
+          </strong>
+        </div>
+      </div>
+
+      <div class="bloco-justificativa-detalhes">
+        <span class="rotulo-bloco">Justificativa</span>
+
+        <p th:text="${historico.justificativa != null
+                        and !historico.justificativa.isEmpty()
+                        ? historico.justificativa
+                        : 'Nenhuma justificativa foi registrada.'}">
+          Justificativa do desligamento.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="aviso-final-detalhes">
+    <span aria-hidden="true">🔒</span>
+    <p>
+      Este registro é mantido para consulta administrativa
+      e preservação do histórico do funcionário.
+    </p>
+  </div>
+
+  <div class="acoes-final-detalhes">
+    <a th:href="@{/admin/funcionarios/historico}"
+       class="botao-voltar-detalhes">
+      <span aria-hidden="true">&larr;</span>
+      Voltar ao histórico
+    </a>
+  </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

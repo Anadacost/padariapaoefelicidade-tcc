@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Histórico de desligamentos da Pão e Felicidade">
+
+    <title>Histórico de Desligamentos | Pão & Felicidade</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/historico-funcionarios.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/menu :: menu}"></div>
+
+<main class="container pagina-historico">
+
+    <section class="hero-historico">
+        <div class="hero-conteudo">
+                <span class="etiqueta-historico">
+                    <span class="ponto-etiqueta"></span>
+                    ÁREA ADMINISTRATIVA
+                </span>
+
+            <h1>Histórico de <span>Desligamentos</span></h1>
+
+            <p>
+                Consulte os registros e as informações dos funcionários
+                que fizeram parte da equipe Pão & Felicidade.
+            </p>
+        </div>
+
+        <div class="hero-icone" aria-hidden="true">
+            <span>📋</span>
+        </div>
+    </section>
+
+    <div th:if="${sucesso}"
+         class="alert alert-success alert-dismissible fade show alerta-historico"
+         role="alert">
+        <span th:text="${sucesso}"></span>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+
+    <div th:if="${erro}"
+         class="alert alert-danger alert-dismissible fade show alerta-historico"
+         role="alert">
+        <span th:text="${erro}"></span>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+
+    <section class="painel-historico">
+
+        <div class="painel-topo">
+            <div>
+                <span class="subtitulo-painel">REGISTROS</span>
+                <h2>Funcionários desligados</h2>
+                <p>Consulte os dados preservados de cada desligamento.</p>
+            </div>
+
+            <div class="total-registros">
+                    <span class="total-numero"
+                          th:text="${#lists.size(historicos)}">0</span>
+                <span class="total-texto">registros</span>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(historicos)}"
+             class="historico-vazio">
+
+            <div class="vazio-icone" aria-hidden="true">📂</div>
+
+            <h3>Nenhum desligamento registrado</h3>
+
+            <p>
+                Quando um funcionário for desligado, o registro aparecerá
+                aqui para consulta administrativa.
+            </p>
+
+            <a th:href="@{/admin/funcionarios}" class="botao-secundario-historico">
+                <span aria-hidden="true">&larr;</span>
+                Voltar para funcionários
+            </a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(historicos)}"
+             class="tabela-area">
+
+            <div class="table-responsive">
+                <table class="table tabela-historico">
+                    <thead>
+                    <tr>
+                        <th>FUNCIONÁRIO</th>
+                        <th>CPF</th>
+                        <th>CARGO</th>
+                        <th>ADMISSÃO</th>
+                        <th>DESLIGAMENTO</th>
+                        <th>MOTIVO</th>
+                        <th class="text-center">DETALHES</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="registro : ${historicos}">
+                        <td>
+                            <div class="funcionario-identificacao">
+                                        <span class="avatar-funcionario"
+                                              th:text="${#strings.substring(registro.nome, 0, 1).toUpperCase()}">
+                                            F
+                                        </span>
+                                <strong th:text="${registro.nome}">Nome</strong>
+                            </div>
+                        </td>
+
+                        <td th:text="${registro.cpf}">CPF</td>
+
+                        <td>
+                                    <span class="cargo-etiqueta"
+                                          th:text="${registro.cargo}">Cargo</span>
+                        </td>
+
+                        <td th:text="${registro.dataAdmissao != null
+                                    ? #temporals.format(registro.dataAdmissao, 'dd/MM/yyyy')
+                                    : '-'}">-</td>
+
+                        <td>
+                            <strong class="data-desligamento"
+                                    th:text="${registro.dataDesligamento != null
+                                            ? #temporals.format(registro.dataDesligamento, 'dd/MM/yyyy')
+                                            : '-'}">-</strong>
+                            <small class="hora-desligamento"
+                                   th:if="${registro.dataDesligamento != null}"
+                                   th:text="${#temporals.format(registro.dataDesligamento, 'HH:mm')}">
+                            </small>
+                        </td>
+
+                        <td>
+                                    <span class="motivo-etiqueta"
+                                          th:text="${registro.motivo}">Motivo</span>
+                        </td>
+
+                        <td class="text-center">
+                            <a th:href="@{/admin/funcionarios/historico/detalhes/{id}(id=${registro.id})}"
+                               class="botao-detalhes">
+                                Ver detalhes
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="rodape-historico">
+        <span aria-hidden="true">🔒</span>
+        Informações preservadas para consulta administrativa.
+    </div>
+
+    <div class="acoes-historico">
+        <a th:href="@{/admin/funcionarios}" class="botao-secundario-historico">
+            <span aria-hidden="true">&larr;</span>
+            Voltar para funcionários
+        </a>
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

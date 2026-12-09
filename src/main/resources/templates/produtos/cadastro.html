@@ -213,6 +213,7 @@
 
                 <div class="divisor-produto"></div>
 
+
                 <!-- SEÇÃO 03 -->
                 <section class="secao-cadastro-produto">
 
@@ -226,8 +227,9 @@
 
                     <div class="campo-produto campo-imagem">
 
+                        <!-- ENVIAR ARQUIVO -->
                         <label for="arquivoImagem">
-                            Escolher imagem
+                            Escolher imagem do computador
                         </label>
 
                         <input type="file"
@@ -244,9 +246,31 @@
                             </p>
                         </div>
 
+                        <div class="divisor-produto"></div>
+
+                        <!-- INFORMAR LINK -->
+                        <label for="linkImagem">
+                            Ou informar o link da imagem
+                        </label>
+
+                        <input type="url"
+                               class="form-control"
+                               id="linkImagem"
+                               name="linkImagem"
+                               placeholder="https://exemplo.com/imagem.jpg">
+
+                        <div class="orientacao-imagem">
+                            <span>🔗</span>
+                            <p>
+                                Cole o endereço direto da imagem.
+                                Utilize apenas uma das opções acima.
+                            </p>
+                        </div>
+
                     </div>
 
                 </section>
+
 
                 <!-- BOTÕES -->
                 <div class="cadastro-produto-acoes">
