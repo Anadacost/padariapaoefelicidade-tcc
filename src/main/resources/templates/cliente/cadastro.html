@@ -1,60 +1,74 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Cadastro de Cliente | Pão & Felicidade</title>
+    <meta name="description" content="Crie sua conta na padaria Pão e Felicidade">
+
+    <title>Criar minha conta | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/cadastro-publico.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-cadastro-publico">
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main class="container cadastro-publico-container">
 
-    <div class="row justify-content-center">
+    <header class="cadastro-publico-cabecalho">
+        <span class="cadastro-publico-etiqueta">SEJA BEM-VINDO!</span>
 
-        <div class="col-12 col-md-8 col-lg-6">
+        <div class="cadastro-publico-titulo">
+            <div class="cadastro-publico-icone">🥖</div>
 
-            <div class="card shadow-sm">
+            <div>
+                <h1>Criar minha conta</h1>
+                <p>Faça seu cadastro e aproveite tudo que preparamos para você.</p>
+            </div>
+        </div>
+    </header>
 
-                <div class="card-body p-4">
+    <section class="cadastro-publico-card">
 
-                    <h1 class="h4 text-center mb-2">
-                        Criar minha conta
-                    </h1>
+        <div class="cadastro-publico-card-header">
+            <h2>Seus dados</h2>
+            <p>Preencha as informações para criar seu acesso.</p>
+        </div>
 
-                    <p class="text-center text-muted mb-4">
-                        Preencha seus dados para se cadastrar.
-                    </p>
+        <div class="cadastro-publico-card-body">
 
-                    <!-- MENSAGEM DE ERRO -->
-                    <div th:if="${erro}"
-                         class="alert alert-danger"
-                         th:text="${erro}">
+            <div th:if="${erro}"
+                 class="alert alert-danger cadastro-publico-alerta"
+                 role="alert"
+                 th:text="${erro}">
+            </div>
+
+            <form th:action="@{/cliente/cadastro}"
+                  th:object="${cliente}"
+                  method="post">
+
+                <!-- DADOS PESSOAIS -->
+                <section class="secao-publica">
+
+                    <div class="secao-publica-titulo">
+                        <span>01</span>
+                        <div>
+                            <h3>Informações pessoais</h3>
+                            <p>Precisamos de alguns dados para identificar você.</p>
+                        </div>
                     </div>
 
-                    <!-- FORMULÁRIO -->
-                    <form th:action="@{/cliente/cadastro}"
-                          th:object="${cliente}"
-                          method="post">
+                    <div class="row g-3">
 
-                        <!-- NOME -->
-                        <div class="mb-3">
-
-                            <label for="nome" class="form-label">
-                                Nome completo
-                            </label>
+                        <div class="col-12 campo-publico">
+                            <label for="nome">Nome completo *</label>
 
                             <input type="text"
                                    class="form-control"
@@ -64,15 +78,10 @@
                                    maxlength="150"
                                    autocomplete="name"
                                    required>
-
                         </div>
 
-                        <!-- CPF -->
-                        <div class="mb-3">
-
-                            <label for="cpf" class="form-label">
-                                CPF
-                            </label>
+                        <div class="col-md-6 campo-publico">
+                            <label for="cpf">CPF *</label>
 
                             <input type="text"
                                    class="form-control"
@@ -83,15 +92,10 @@
                                    inputmode="numeric"
                                    autocomplete="off"
                                    required>
-
                         </div>
 
-                        <!-- TELEFONE -->
-                        <div class="mb-3">
-
-                            <label for="telefone" class="form-label">
-                                Telefone
-                            </label>
+                        <div class="col-md-6 campo-publico">
+                            <label for="telefone">Telefone *</label>
 
                             <input type="tel"
                                    class="form-control"
@@ -102,15 +106,10 @@
                                    inputmode="numeric"
                                    autocomplete="tel"
                                    required>
-
                         </div>
 
-                        <!-- EMAIL -->
-                        <div class="mb-3">
-
-                            <label for="email" class="form-label">
-                                E-mail
-                            </label>
+                        <div class="col-12 campo-publico">
+                            <label for="email">E-mail *</label>
 
                             <input type="email"
                                    class="form-control"
@@ -120,15 +119,28 @@
                                    maxlength="150"
                                    autocomplete="email"
                                    required>
-
                         </div>
 
-                        <!-- SENHA -->
-                        <div class="mb-3">
+                    </div>
+                </section>
 
-                            <label for="senha" class="form-label">
-                                Senha
-                            </label>
+                <div class="divisor-publico"></div>
+
+                <!-- DADOS DE ACESSO -->
+                <section class="secao-publica">
+
+                    <div class="secao-publica-titulo">
+                        <span>02</span>
+                        <div>
+                            <h3>Crie sua senha</h3>
+                            <p>Esses dados serão usados para entrar no sistema.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6 campo-publico">
+                            <label for="senha">Senha *</label>
 
                             <input type="password"
                                    class="form-control"
@@ -139,61 +151,51 @@
                                    autocomplete="new-password"
                                    required>
 
-                            <div class="form-text">
-                                A senha deve possuir pelo menos 8 caracteres.
-                            </div>
-
+                            <small>Use pelo menos 8 caracteres.</small>
                         </div>
 
-                        <!-- CONFIRMAR SENHA -->
-                        <div class="mb-3">
-
-                            <label for="confirmarSenha"
-                                   class="form-label">
-                                Confirmar senha
-                            </label>
+                        <div class="col-md-6 campo-publico">
+                            <label for="confirmarSenha">Confirmar senha *</label>
 
                             <input type="password"
                                    class="form-control"
                                    id="confirmarSenha"
                                    th:field="*{confirmarSenha}"
-                                   placeholder="Digite sua senha novamente"
+                                   placeholder="Digite novamente"
                                    minlength="8"
                                    autocomplete="new-password"
                                    required>
-
                         </div>
 
-                        <!-- BOTÕES -->
-                        <div class="d-grid gap-2">
+                    </div>
+                </section>
 
-                            <button type="submit"
-                                    class="btn btn-primary">
-                                Criar minha conta
-                            </button>
+                <!-- BOTÕES -->
+                <div class="cadastro-publico-acoes">
 
-                            <a th:href="@{/login}"
-                               class="btn btn-outline-secondary">
-                                Já tenho cadastro
-                            </a>
+                    <button type="submit" class="btn-criar-conta">
+                        <span>✓</span> Criar minha conta
+                    </button>
 
-                        </div>
-
-                    </form>
+                    <a th:href="@{/login}" class="btn-voltar-login">
+                        Já tenho cadastro
+                    </a>
 
                 </div>
-            </div>
+
+                <p class="cadastro-publico-observacao">
+                    * Todos os campos são obrigatórios.
+                </p>
+
+            </form>
 
         </div>
-
-    </div>
+    </section>
 
 </main>
 
-<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<!-- JAVASCRIPT -->
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
 <script th:src="@{/js/mascaras-cadastro.js}"></script>
 

@@ -1,131 +1,136 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Tela de Login</title>
+    <meta name="description" content="Acesse sua conta na padaria Pão e Felicidade">
+
+    <title>Entrar | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-login">
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main class="container login-container">
 
-    <div class="row justify-content-center">
+    <section class="login-card">
 
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="login-cabecalho">
 
-            <div class="card shadow-sm">
+            <div class="login-logo">🥖</div>
 
-                <div class="card-body p-4">
+            <span class="login-etiqueta">PÃO & FELICIDADE</span>
 
-                    <h1 class="h4 text-center mb-4">
-                        Acesso ao Sistema
-                    </h1>
+            <h1>Acesso ao Sistema</h1>
 
-                    <!-- ERRO DE LOGIN -->
-                    <div th:if="${param.erro}"
-                         class="alert alert-danger">
-                        Usuário ou senha inválidos.
-                    </div>
+            <p>Entre com seu e-mail e senha para continuar.</p>
 
-                    <!-- CONTA INATIVA -->
-                    <div th:if="${param.inativo}"
-                         class="alert alert-warning">
-                        Sua conta está desativada.
-                    </div>
+        </div>
 
-                    <!-- LOGOUT -->
-                    <div th:if="${param.sair}"
-                         class="alert alert-success">
-                        Você saiu do sistema.
-                    </div>
+        <div class="login-conteudo">
 
-                    <!-- CADASTRO REALIZADO -->
-                    <div th:if="${sucesso}"
-                         class="alert alert-success"
-                         th:text="${sucesso}">
-                    </div>
+            <!-- ERRO DE LOGIN -->
+            <div th:if="${param.erro}"
+                 class="alert alert-danger login-alerta"
+                 role="alert">
+                E-mail ou senha inválidos. Verifique seus dados e tente novamente.
+            </div>
 
-                    <div th:if="${param.cadastro}"
-                         class="alert alert-success">
-                        Cadastro realizado com sucesso!
-                        Entre com seu e-mail e senha.
-                    </div>
+            <!-- CONTA INATIVA -->
+            <div th:if="${param.inativo}"
+                 class="alert alert-warning login-alerta"
+                 role="alert">
+                Sua conta está desativada. Entre em contato com o administrador.
+            </div>
 
-                    <!-- FORMULÁRIO -->
-                    <form th:action="@{/login}" method="post">
+            <!-- LOGOUT -->
+            <div th:if="${param.sair}"
+                 class="alert alert-success login-alerta"
+                 role="alert">
+                Você saiu do sistema com segurança.
+            </div>
 
-                        <div class="mb-3">
-                            <label for="email" class="form-label">
-                                E-mail
-                            </label>
+            <!-- CADASTRO REALIZADO -->
+            <div th:if="${sucesso}"
+                 class="alert alert-success login-alerta"
+                 role="alert"
+                 th:text="${sucesso}">
+            </div>
 
-                            <input type="email"
-                                   class="form-control"
-                                   id="email"
-                                   name="email"
-                                   required>
-                        </div>
+            <div th:if="${param.cadastro}"
+                 class="alert alert-success login-alerta"
+                 role="alert">
+                Cadastro realizado com sucesso! Entre com seu e-mail e senha.
+            </div>
 
-                        <div class="mb-3">
-                            <label for="senha" class="form-label">
-                                Senha
-                            </label>
+            <!-- FORMULÁRIO -->
+            <form th:action="@{/login}" method="post">
 
-                            <input type="password"
-                                   class="form-control"
-                                   id="senha"
-                                   name="senha"
-                                   required>
-                        </div>
+                <div class="campo-login">
 
-                        <button type="submit"
-                                class="btn btn-primary w-100">
-                            Entrar
-                        </button>
+                    <label for="email">E-mail</label>
 
-                    </form>
-
-                    <hr>
-
-                    <!-- AUTOCADASTRO -->
-                    <div class="text-center">
-
-                        <p class="mb-2">
-                            Não tem cadastro?
-                        </p>
-
-                        <a th:href="@{/cliente/cadastro}"
-                           class="btn btn-outline-primary w-100">
-                            Cadastre-se
-                        </a>
-
-                    </div>
+                    <input type="email"
+                           class="form-control"
+                           id="email"
+                           name="email"
+                           placeholder="Digite seu e-mail"
+                           autocomplete="username"
+                           required>
 
                 </div>
+
+                <div class="campo-login">
+
+                    <label for="senha">Senha</label>
+
+                    <input type="password"
+                           class="form-control"
+                           id="senha"
+                           name="senha"
+                           placeholder="Digite sua senha"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Entrar no sistema
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="login-divisor">
+                <span>OU</span>
+            </div>
+
+            <!-- AUTOCADASTRO -->
+            <div class="login-cadastro">
+
+                <p>É sua primeira vez por aqui?</p>
+
+                <a th:href="@{/cliente/cadastro}" class="btn-cadastro-login">
+                    Criar minha conta
+                </a>
+
             </div>
 
         </div>
 
-    </div>
+    </section>
 
 </main>
 
-<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>

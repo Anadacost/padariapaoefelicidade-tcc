@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -18,33 +18,38 @@
 
 <body class="cliente-body">
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
 <main class="cliente-main">
 
-    <!-- CABEÇALHO DE BOAS-VINDAS -->
+    <!-- BANNER DE BOAS-VINDAS -->
     <section class="cliente-banner">
         <div class="container">
             <div class="cliente-banner-conteudo">
 
-                <div>
-                        <span class="cliente-etiqueta">
-                            PÃO & FELICIDADE
-                        </span>
+                <div class="cliente-banner-texto">
+                    <span class="cliente-etiqueta">
+                        <span class="cliente-etiqueta-ponto"></span>
+                        PÃO & FELICIDADE
+                    </span>
 
-                    <h1>
-                        Seja bem-vindo(a)!
-                    </h1>
+                    <h1>Seja bem-vindo(a)!</h1>
 
                     <p>
                         É sempre bom ter você por aqui.
-                        Aproveite sua experiência conosco!
+                        Preparamos tudo com carinho para tornar
+                        seu dia ainda mais especial.
                     </p>
+
+                    <a th:href="@{/cardapio}" class="cliente-banner-botao">
+                        Conheça nosso cardápio
+                        <span>→</span>
+                    </a>
                 </div>
 
                 <div class="cliente-banner-simbolo">
                     <span>❧</span>
+                    <small>Feito com amor e carinho</small>
                 </div>
 
             </div>
@@ -66,22 +71,27 @@
              th:text="${erro}">
         </div>
 
-        <!-- TÍTULO -->
+        <!-- INTRODUÇÃO -->
         <section class="cliente-introducao">
             <div>
                 <span class="cliente-subtitulo">SEU ESPAÇO EXCLUSIVO</span>
                 <h2>Minha conta</h2>
                 <p>
-                    Encontre tudo o que precisa para aproveitar
-                    nossas delícias.
+                    Tudo o que você precisa para aproveitar
+                    sua experiência com a gente.
                 </p>
+            </div>
+
+            <div class="cliente-introducao-detalhe">
+                <span>♡</span>
+                <small>É um prazer ter você aqui!</small>
             </div>
         </section>
 
-        <!-- CARDS -->
+        <!-- ACESSOS PRINCIPAIS -->
         <section class="cliente-cards">
 
-            <!-- PRODUTOS -->
+            <!-- CARDÁPIO -->
             <article class="cliente-card">
                 <div class="cliente-card-topo">
                     <div class="cliente-card-icone">
@@ -91,16 +101,16 @@
                 </div>
 
                 <div class="cliente-card-conteudo">
+                    <span class="cliente-card-categoria">EXPLORE</span>
                     <h3>Nossos produtos</h3>
 
                     <p>
-                        Descubra nossos produtos e encontre
+                        Descubra nosso cardápio e encontre
                         suas delícias favoritas.
                     </p>
                 </div>
 
-                <a th:href="@{/cardapio}"
-                   class="cliente-card-link">
+                <a th:href="@{/cardapio}" class="cliente-card-link">
                     Explorar produtos
                     <span>→</span>
                 </a>
@@ -116,6 +126,7 @@
                 </div>
 
                 <div class="cliente-card-conteudo">
+                    <span class="cliente-card-categoria">ACOMPANHE</span>
                     <h3>Meus pedidos</h3>
 
                     <p>
@@ -124,8 +135,7 @@
                     </p>
                 </div>
 
-                <a th:href="@{/cliente/pedidos}"
-                   class="cliente-card-link">
+                <a th:href="@{/cliente/pedidos}" class="cliente-card-link">
                     Consultar pedidos
                     <span>→</span>
                 </a>
@@ -141,6 +151,7 @@
                 </div>
 
                 <div class="cliente-card-conteudo">
+                    <span class="cliente-card-categoria">SEUS DADOS</span>
                     <h3>Meu perfil</h3>
 
                     <p>
@@ -149,8 +160,7 @@
                     </p>
                 </div>
 
-                <a th:href="@{/cliente/perfil}"
-                   class="cliente-card-link">
+                <a th:href="@{/cliente/perfil}" class="cliente-card-link">
                     Acessar meu perfil
                     <span>→</span>
                 </a>
@@ -174,9 +184,9 @@
                 </p>
             </div>
 
-            <a th:href="@{/cardapio}"
-               class="cliente-destaque-botao">
-                Ver produtos <span>→</span>
+            <a th:href="@{/cardapio}" class="cliente-destaque-botao">
+                Ver produtos
+                <span>→</span>
             </a>
 
         </section>
@@ -184,7 +194,6 @@
     </div>
 </main>
 
-<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>

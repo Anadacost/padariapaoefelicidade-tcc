@@ -1,0 +1,505 @@
+
+    /* =========================================
+       MEU PERFIL - PÃO & FELICIDADE
+    ========================================= */
+
+.cliente-perfil-body {
+    min-height: 100vh;
+    background: #fbf7f1;
+    color: #4b2c20;
+}
+
+.cliente-perfil-main {
+    min-height: 70vh;
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+.perfil-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 48px 0;
+    background: linear-gradient(120deg, #4b2c20, #70432f);
+    color: #fffdf8;
+}
+
+.perfil-banner::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -50px;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(244, 197, 107, 0.25);
+    border-radius: 50%;
+}
+
+.perfil-banner-conteudo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.perfil-etiqueta {
+    display: block;
+    margin-bottom: 12px;
+    color: #f4c56b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.perfil-banner h1 {
+    margin-bottom: 10px;
+    color: #fffdf8;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+
+.perfil-banner p {
+    margin: 0;
+    color: #eadbca;
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.perfil-banner-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    border: 1px solid rgba(244, 197, 107, 0.5);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.perfil-banner-icone span {
+    color: #f4c56b;
+    font-size: 3.8rem;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.perfil-container {
+    padding-top: 30px;
+    padding-bottom: 55px;
+}
+
+.perfil-caminho {
+    margin-bottom: 25px;
+    color: #9b8878;
+    font-size: 0.84rem;
+}
+
+.perfil-caminho a {
+    color: #8a5838;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.perfil-caminho a:hover {
+    color: #b77a48;
+}
+
+.perfil-caminho span:last-child {
+    color: #6d5140;
+    font-weight: 700;
+}
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.perfil-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    align-items: stretch;
+    gap: 25px;
+}
+
+/* =========================================
+   LATERAL
+========================================= */
+
+.perfil-lateral {
+    padding: 32px 27px;
+    border-radius: 13px;
+    background: linear-gradient(155deg, #70432f, #4b2c20);
+    color: #fffdf8;
+    box-shadow: 0 8px 25px rgba(75, 44, 32, 0.10);
+}
+
+.perfil-lateral-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 27px;
+    border: 1px solid rgba(244, 197, 107, 0.5);
+    border-radius: 12px;
+    color: #f4c56b;
+    font-size: 2rem;
+}
+
+.perfil-lateral > span {
+    color: #f4c56b;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.perfil-lateral h2 {
+    margin: 12px 0;
+    color: #fffdf8;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.perfil-lateral > p {
+    color: #eadbca;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.perfil-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 16px;
+    border: 1px solid rgba(244, 197, 107, 0.25);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.perfil-aviso span {
+    color: #f4c56b;
+    font-size: 1.2rem;
+}
+
+.perfil-aviso p {
+    margin: 0;
+    color: #f1e5d8;
+    font-size: 0.79rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.perfil-form-card {
+    padding: 32px;
+    border: 1px solid #eadfd2;
+    border-radius: 13px;
+    background: #fffdf9;
+    box-shadow: 0 7px 24px rgba(75, 44, 32, 0.055);
+    animation: perfilEntrada 0.55s ease both;
+}
+
+.perfil-form-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #f0e5d9;
+}
+
+.perfil-subtitulo {
+    display: block;
+    margin-bottom: 8px;
+    color: #a16b3f;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.perfil-form-cabecalho h2 {
+    margin-bottom: 7px;
+    color: #4b2c20;
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.perfil-form-cabecalho p {
+    margin: 0;
+    color: #8a7b6e;
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.perfil-form-simbolo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f7ead9;
+    color: #70432f;
+    font-size: 1.5rem;
+}
+
+.perfil-alerta {
+    margin-bottom: 22px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.perfil-campo {
+    margin-bottom: 21px;
+}
+
+.perfil-campo label {
+    display: block;
+    margin-bottom: 9px;
+    color: #543626;
+    font-size: 0.87rem;
+    font-weight: 750;
+}
+
+.perfil-input-wrapper {
+    position: relative;
+}
+
+.perfil-input-icone {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 2;
+    color: #a16b3f;
+    font-size: 1.1rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.perfil-input-wrapper .form-control {
+    min-height: 49px;
+    padding: 11px 14px 11px 44px;
+    border: 1px solid #e5d7c8;
+    border-radius: 8px;
+    background: #fffefa;
+    color: #4b2c20;
+    font-size: 0.9rem;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.perfil-input-wrapper .form-control::placeholder {
+    color: #b3a69a;
+}
+
+.perfil-input-wrapper .form-control:focus {
+    border-color: #a16b3f;
+    background: #fffdf9;
+    box-shadow: 0 0 0 3px rgba(161, 107, 63, 0.12);
+}
+
+.perfil-input-bloqueado .form-control {
+    background: #f3eee7;
+    color: #817064;
+    cursor: not-allowed;
+}
+
+.perfil-ajuda {
+    display: block;
+    margin-top: 8px;
+    color: #8a7b6e;
+    font-size: 0.76rem;
+}
+
+.perfil-ajuda span {
+    margin-right: 4px;
+    color: #a16b3f;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.perfil-form-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #f0e5d9;
+}
+
+.perfil-btn-salvar,
+.perfil-btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 19px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.perfil-btn-salvar {
+    background: #70432f;
+    color: #fffdf8;
+}
+
+.perfil-btn-salvar:hover {
+    transform: translateY(-2px);
+    background: #4b2c20;
+    color: #f4c56b;
+    box-shadow: 0 5px 13px rgba(75, 44, 32, 0.16);
+}
+
+.perfil-btn-salvar span {
+    color: #f4c56b;
+    font-size: 1.1rem;
+}
+
+.perfil-btn-voltar {
+    border-color: #d9c7b4;
+    background: transparent;
+    color: #70432f;
+}
+
+.perfil-btn-voltar:hover {
+    border-color: #70432f;
+    background: #f7ead9;
+    color: #4b2c20;
+}
+
+/* =========================================
+   RODAPÉ INFORMATIVO
+========================================= */
+
+.perfil-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #8b7665;
+    text-align: center;
+}
+
+.perfil-rodape span {
+    color: #b77a48;
+    font-size: 1.2rem;
+}
+
+.perfil-rodape p {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   ANIMAÇÃO
+========================================= */
+
+@keyframes perfilEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 991px) {
+    .perfil-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-lateral {
+        padding: 25px;
+    }
+
+    .perfil-lateral-icone {
+        margin-bottom: 18px;
+    }
+
+    .perfil-aviso {
+        margin-top: 22px;
+    }
+}
+
+@media (max-width: 576px) {
+    .perfil-banner {
+        padding: 35px 0;
+    }
+
+    .perfil-banner-icone {
+        width: 75px;
+        height: 75px;
+    }
+
+    .perfil-banner-icone span {
+        font-size: 2.8rem;
+    }
+
+    .perfil-container {
+        padding-top: 22px;
+        padding-bottom: 35px;
+    }
+
+    .perfil-form-card {
+        padding: 22px 18px;
+    }
+
+    .perfil-form-cabecalho h2 {
+        font-size: 1.3rem;
+    }
+
+    .perfil-form-acoes {
+        flex-direction: column;
+    }
+
+    .perfil-btn-salvar,
+    .perfil-btn-voltar {
+        width: 100%;
+    }
+
+    .perfil-rodape {
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .perfil-form-card {
+        animation: none;
+    }
+
+    .perfil-btn-salvar,
+    .perfil-btn-voltar {
+        transition: none;
+    }
+}
