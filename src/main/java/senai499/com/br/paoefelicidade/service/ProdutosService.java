@@ -6,8 +6,6 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 
 import senai499.com.br.paoefelicidade.model.ProdutosModel;
 import senai499.com.br.paoefelicidade.repository.ProdutosRepository;
@@ -21,31 +19,9 @@ public class ProdutosService {
         this.produtosRepository = produtosRepository;
     }
 
-    // VERIFICAR SE O USUÁRIO É ADMINISTRADOR
-    private boolean isAdministrador() {
-
-        Authentication autenticacao =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        if (autenticacao == null || !autenticacao.isAuthenticated()) {
-            return false;
-        }
-
-        return autenticacao.getAuthorities().stream()
-                .anyMatch(autoridade ->
-                        autoridade.getAuthority().equals("ROLE_ADMIN"));
-    }
-
     // CADASTRAR PRODUTO
     @Transactional
     public ProdutosModel cadastrar(ProdutosModel produto) {
-
-        boolean administrador = isAdministrador();
-
-        // Funcionário não pode definir o estoque inicial
-        if (!administrador) {
-            produto.setQuantidadeEstoque(0);
-        }
 
         validarProduto(produto);
 
@@ -105,9 +81,7 @@ public class ProdutosService {
 
         ProdutosModel produto = buscarPorId(id);
 
-        boolean administrador = isAdministrador();
-
-        validarProduto(dados, administrador, produto);
+        validarProduto(dados);
 
         String nome = dados.getNome().trim();
 
@@ -123,10 +97,8 @@ public class ProdutosService {
         produto.setImagem(dados.getImagem());
         produto.setAtivo(dados.isAtivo());
 
-        // Somente ADMIN pode alterar o estoque
-        if (administrador) {
-            produto.setQuantidadeEstoque(dados.getQuantidadeEstoque());
-        }
+        // ADMIN e FUNCIONÁRIO podem alterar o estoque
+        produto.setQuantidadeEstoque(dados.getQuantidadeEstoque());
 
         return produtosRepository.save(produto);
     }
@@ -193,20 +165,5 @@ public class ProdutosService {
             throw new IllegalArgumentException(
                     "A quantidade em estoque não pode ser negativa.");
         }
-    }
-
-    // VALIDAÇÃO ESPECÍFICA PARA EDIÇÃO
-    private void validarProduto(
-            ProdutosModel dados,
-            boolean administrador,
-            ProdutosModel produtoAtual) {
-
-        // Funcionário mantém a quantidade original do estoque
-        if (!administrador) {
-            dados.setQuantidadeEstoque(
-                    produtoAtual.getQuantidadeEstoque());
-        }
-
-        validarProduto(dados);
     }
 }

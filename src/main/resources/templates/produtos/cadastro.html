@@ -174,9 +174,9 @@
                             </div>
                         </div>
 
-                        <!-- ESTOQUE ADMIN -->
+                        <!-- ESTOQUE PARA ADMIN E FUNCIONÁRIO -->
                         <div class="col-md-4 campo-produto"
-                             sec:authorize="hasRole('ADMIN')">
+                             sec:authorize="hasAnyRole('ADMIN', 'FUNCIONARIO')">
 
                             <label for="quantidadeEstoque">
                                 Quantidade em estoque *
@@ -190,21 +190,10 @@
                                    step="1"
                                    placeholder="Ex.: 50"
                                    required>
-                        </div>
 
-                        <!-- AVISO FUNCIONÁRIO -->
-                        <div class="col-md-8 aviso-estoque-funcionario"
-                             sec:authorize="hasRole('FUNCIONARIO')">
-
-                            <div class="aviso-estoque-icone">ℹ</div>
-
-                            <div>
-                                <strong>Controle de estoque</strong>
-                                <p>
-                                    O produto será cadastrado com estoque inicial zero.
-                                    Avise o administrador para atualizar a quantidade.
-                                </p>
-                            </div>
+                            <small>
+                                Informe a quantidade inicial disponível.
+                            </small>
 
                         </div>
 
@@ -212,7 +201,6 @@
                 </section>
 
                 <div class="divisor-produto"></div>
-
 
                 <!-- SEÇÃO 03 -->
                 <section class="secao-cadastro-produto">
@@ -270,7 +258,6 @@
                     </div>
 
                 </section>
-
 
                 <!-- BOTÕES -->
                 <div class="cadastro-produto-acoes">

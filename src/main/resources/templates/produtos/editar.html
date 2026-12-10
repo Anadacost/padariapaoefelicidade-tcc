@@ -26,7 +26,7 @@
 
     <div class="editar-produto-topo">
         <div>
-            <span class="editar-produto-etiqueta">PAINEL DE PRODUTOS</span>
+            <span class="editar-produto-etiqueta">GESTÃO DE PRODUTOS</span>
             <h1>Editar produto</h1>
             <p>Atualize os dados e mantenha seu catálogo sempre organizado.</p>
         </div>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="col-md-4" sec:authorize="hasRole('ADMIN')">
+                    <div class="col-md-4">
                         <label for="quantidadeEstoque" class="form-label">
                             Quantidade em estoque *
                         </label>
@@ -132,16 +132,8 @@
                                min="0"
                                step="1"
                                required>
-                    </div>
-
-                    <div class="col-md-4" sec:authorize="hasRole('FUNCIONARIO')">
-                        <label class="form-label">Quantidade em estoque</label>
-                        <input type="number"
-                               class="form-control campo-bloqueado"
-                               th:value="${produto.quantidadeEstoque}"
-                               disabled>
                         <small class="texto-ajuda">
-                            Somente o administrador pode alterar o estoque.
+                            Informe a quantidade disponível do produto.
                         </small>
                     </div>
 

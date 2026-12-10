@@ -49,14 +49,25 @@ public class SecurityConfig {
                                 "/admin/produtos", "/admin/produtos/**"
                         ).hasRole("ADMIN")
 
-                        // CONSULTA DE PRODUTOS
+                        // CONSULTAR E ABRIR TELAS DE PRODUTOS
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/produtos",
-                                "/produtos/detalhes/**"
+                                "/produtos/detalhes/**",
+                                "/produtos/cadastro",
+                                "/produtos/editar/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // DEMAIS OPERAÇÕES DE PRODUTOS
+                        // CADASTRAR, EDITAR, ATIVAR E INATIVAR
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/produtos/salvar",
+                                "/produtos/atualizar/**",
+                                "/produtos/ativar/**",
+                                "/produtos/inativar/**"
+                        ).hasAnyRole("ADMIN", "FUNCIONARIO")
+
+                        // OUTRAS OPERAÇÕES DE PRODUTOS
                         .requestMatchers(
                                 "/produtos", "/produtos/**"
                         ).hasRole("ADMIN")
