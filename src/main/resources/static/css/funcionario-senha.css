@@ -1,0 +1,406 @@
+
+/* =========================================
+   ALTERAR SENHA - FUNCIONÁRIO
+   PÃO & FELICIDADE
+========================================= */
+
+.funcionario-senha-page {
+    min-height: 100vh;
+    background: #faf7f2;
+    color: #4b2c20;
+}
+
+/* CONTAINER */
+
+.funcionario-senha-container {
+    max-width: 1050px;
+    padding-top: 35px;
+    padding-bottom: 55px;
+}
+
+/* BANNER */
+
+.senha-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 205px;
+    padding: 38px 45px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #4b2c20, #75452f);
+    color: #fffdf8;
+    box-shadow: 0 10px 28px rgba(75, 44, 32, 0.16);
+}
+
+.senha-banner::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: 90px;
+    top: -145px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+}
+
+.senha-banner-conteudo {
+    position: relative;
+    z-index: 1;
+}
+
+.senha-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #f4c56b;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.senha-banner h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+}
+
+.senha-banner p {
+    max-width: 520px;
+    margin: 0;
+    color: #f4e8dc;
+    font-size: 1rem;
+}
+
+.senha-banner-icone {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    margin-left: 20px;
+    border: 1px solid rgba(244, 197, 107, 0.5);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.senha-banner-icone span {
+    font-size: 3.2rem;
+}
+
+/* INTRODUÇÃO */
+
+.senha-introducao {
+    margin: 34px 0 22px;
+}
+
+.senha-introducao h2 {
+    margin-bottom: 7px;
+    color: #4b2c20;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.senha-introducao p {
+    margin: 0;
+    color: #81766d;
+    font-size: 0.95rem;
+}
+
+/* ALERTAS */
+
+.senha-alerta {
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* CARD PRINCIPAL */
+
+.senha-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 35px;
+    border: 1px solid #eee2d5;
+    border-radius: 20px;
+    background: #fffdf9;
+    box-shadow: 0 8px 28px rgba(75, 44, 32, 0.07);
+    animation: senhaEntrada 0.55s ease both;
+}
+
+.senha-card-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #eee4d9;
+}
+
+.senha-card-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 17px;
+    background: #f8eddf;
+}
+
+.senha-card-icone span {
+    font-size: 1.8rem;
+}
+
+.senha-card-cabecalho h2 {
+    margin: 0 0 5px;
+    color: #4b2c20;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.senha-card-cabecalho p {
+    margin: 0;
+    color: #8a7b70;
+    font-size: 0.9rem;
+}
+
+/* CAMPOS */
+
+.senha-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.senha-campo label {
+    display: block;
+    margin-bottom: 9px;
+    color: #503225;
+    font-size: 0.94rem;
+    font-weight: 700;
+}
+
+.senha-campo .form-control {
+    min-height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #e5d8ca;
+    border-radius: 10px;
+    background: #fff;
+    color: #4b2c20;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.senha-campo .form-control::placeholder {
+    color: #b2a69b;
+}
+
+.senha-campo .form-control:focus {
+    border-color: #a66b43;
+    background: #fffdf9;
+    box-shadow: 0 0 0 4px rgba(166, 107, 67, 0.13);
+    outline: none;
+}
+
+.senha-campo small {
+    display: block;
+    margin-top: 8px;
+    color: #8b7b6e;
+    font-size: 0.82rem;
+}
+
+.senha-campo small span {
+    margin-right: 4px;
+    color: #b47a3c;
+}
+
+/* AVISO */
+
+.senha-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 28px;
+    padding: 17px 19px;
+    border: 1px solid #f0dfbd;
+    border-radius: 12px;
+    background: #fff8e9;
+}
+
+.senha-aviso-icone {
+    font-size: 1.5rem;
+}
+
+.senha-aviso strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #704b25;
+    font-size: 0.9rem;
+}
+
+.senha-aviso p {
+    margin: 0;
+    color: #806d53;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+/* BOTÕES */
+
+.senha-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #eee4d9;
+}
+
+.senha-botao-salvar,
+.senha-botao-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 11px 23px;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.senha-botao-salvar {
+    gap: 9px;
+    border: 1px solid #633a27;
+    background: #633a27;
+    color: #fffdf8;
+    cursor: pointer;
+}
+
+.senha-botao-salvar:hover {
+    transform: translateY(-2px);
+    background: #4b2c20;
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(75, 44, 32, 0.2);
+}
+
+.senha-botao-salvar span {
+    color: #f4c56b;
+    font-size: 1.1rem;
+}
+
+.senha-botao-voltar {
+    border: 1px solid #d8c6b4;
+    background: #fffdf9;
+    color: #694733;
+}
+
+.senha-botao-voltar:hover {
+    transform: translateY(-2px);
+    border-color: #a66b43;
+    background: #f8eddf;
+    color: #4b2c20;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes senhaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .funcionario-senha-container {
+        padding-top: 22px;
+        padding-bottom: 35px;
+    }
+
+    .senha-banner {
+        min-height: 175px;
+        padding: 28px 25px;
+    }
+
+    .senha-banner-icone {
+        width: 75px;
+        height: 75px;
+        border-radius: 20px;
+    }
+
+    .senha-banner-icone span {
+        font-size: 2.4rem;
+    }
+
+    .senha-card {
+        padding: 25px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .senha-banner {
+        padding: 25px 20px;
+    }
+
+    .senha-banner-icone {
+        width: 55px;
+        height: 55px;
+        margin-left: 10px;
+        border-radius: 15px;
+    }
+
+    .senha-banner-icone span {
+        font-size: 1.8rem;
+    }
+
+    .senha-banner p {
+        font-size: 0.88rem;
+    }
+
+    .senha-card {
+        padding: 22px 17px;
+    }
+
+    .senha-card-cabecalho {
+        align-items: flex-start;
+    }
+
+    .senha-acoes {
+        flex-direction: column;
+    }
+
+    .senha-botao-salvar,
+    .senha-botao-voltar {
+        width: 100%;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .senha-card {
+        animation: none;
+    }
+
+    .senha-botao-salvar,
+    .senha-botao-voltar,
+    .senha-campo .form-control {
+        transition: none;
+    }
+}

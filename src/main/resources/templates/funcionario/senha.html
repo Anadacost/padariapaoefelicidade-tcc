@@ -10,47 +10,83 @@
 
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/funcionario-senha.css}">
 </head>
 
-<body class="bg-light">
+<body class="funcionario-senha-page">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container funcionario-senha-container">
 
-    <div class="mb-4">
-        <h2 class="fw-bold">Alterar senha</h2>
-        <p class="text-muted">
-            Mantenha sua conta segura atualizando sua senha.
-        </p>
+    <!-- CABEÇALHO -->
+    <section class="senha-banner">
+        <div class="senha-banner-conteudo">
+            <span class="senha-etiqueta">ÁREA DO FUNCIONÁRIO</span>
+
+            <h1>Alterar senha</h1>
+
+            <p>
+                Proteja sua conta mantendo sua senha sempre atualizada.
+            </p>
+        </div>
+
+        <div class="senha-banner-icone" aria-hidden="true">
+            <span>🔐</span>
+        </div>
+    </section>
+
+    <!-- INTRODUÇÃO -->
+    <section class="senha-introducao">
+        <div>
+            <h2>Segurança da sua conta</h2>
+            <p>
+                Preencha os campos abaixo para cadastrar uma nova senha
+                de acesso ao sistema.
+            </p>
+        </div>
+    </section>
+
+    <!-- MENSAGENS -->
+    <div class="alert alert-success senha-alerta"
+         th:if="${sucesso}"
+         th:text="${sucesso}">
     </div>
 
-    <div class="card shadow-sm border-0">
-        <div class="card-body p-4">
+    <div class="alert alert-danger senha-alerta"
+         th:if="${erro}"
+         th:text="${erro}">
+    </div>
 
-            <!-- MENSAGEM DE SUCESSO -->
-            <div class="alert alert-success"
-                 th:if="${sucesso}"
-                 th:text="${sucesso}">
+    <!-- FORMULÁRIO -->
+    <section class="senha-card">
+
+        <div class="senha-card-cabecalho">
+            <div class="senha-card-icone">
+                <span>🔑</span>
             </div>
 
-            <!-- MENSAGEM DE ERRO -->
-            <div class="alert alert-danger"
-                 th:if="${erro}"
-                 th:text="${erro}">
+            <div>
+                <h2>Atualização de senha</h2>
+                <p>Informe sua senha atual e escolha uma nova.</p>
             </div>
+        </div>
 
-            <form th:action="@{/funcionario/senha}"
-                  th:object="${alterarSenhaForm}"
-                  method="post">
+        <form th:action="@{/funcionario/senha}"
+              th:object="${alterarSenhaForm}"
+              method="post">
 
-                <input type="hidden"
-                       th:name="${_csrf.parameterName}"
-                       th:value="${_csrf.token}">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
 
-                <div class="mb-3">
-                    <label class="form-label">Senha atual</label>
+            <div class="senha-formulario">
+
+                <div class="senha-campo">
+                    <label for="senhaAtual">Senha atual</label>
+
                     <input type="password"
+                           id="senhaAtual"
                            class="form-control"
                            th:field="*{senhaAtual}"
                            placeholder="Digite sua senha atual"
@@ -58,23 +94,29 @@
                            required>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Nova senha</label>
+                <div class="senha-campo">
+                    <label for="novaSenha">Nova senha</label>
+
                     <input type="password"
+                           id="novaSenha"
                            class="form-control"
                            th:field="*{novaSenha}"
                            placeholder="Digite sua nova senha"
                            minlength="8"
                            autocomplete="new-password"
                            required>
-                    <small class="text-muted">
+
+                    <small>
+                        <span>ⓘ</span>
                         A senha deve possuir pelo menos 8 caracteres.
                     </small>
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label">Confirmar nova senha</label>
+                <div class="senha-campo">
+                    <label for="confirmarSenha">Confirmar nova senha</label>
+
                     <input type="password"
+                           id="confirmarSenha"
                            class="form-control"
                            th:field="*{confirmarSenha}"
                            placeholder="Digite novamente sua nova senha"
@@ -83,23 +125,39 @@
                            required>
                 </div>
 
-                <div class="d-flex gap-2 flex-wrap">
+            </div>
 
-                    <button type="submit" class="btn btn-primary">
-                        Alterar senha
-                    </button>
+            <!-- AVISO DE SEGURANÇA -->
+            <div class="senha-aviso">
+                <span class="senha-aviso-icone">🛡️</span>
 
-                    <a th:href="@{/funcionario/painel}"
-                       class="btn btn-outline-secondary">
-                        Voltar
-                    </a>
-
+                <div>
+                    <strong>Dica de segurança</strong>
+                    <p>
+                        Escolha uma senha que seja difícil de adivinhar
+                        e evite compartilhá-la com outras pessoas.
+                    </p>
                 </div>
+            </div>
 
-            </form>
+            <!-- BOTÕES -->
+            <div class="senha-acoes">
 
-        </div>
-    </div>
+                <button type="submit" class="senha-botao-salvar">
+                    <span>✓</span>
+                    Alterar senha
+                </button>
+
+                <a th:href="@{/funcionario/painel}"
+                   class="senha-botao-voltar">
+                    Voltar
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
 
 </main>
 

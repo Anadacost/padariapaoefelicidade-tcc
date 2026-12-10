@@ -1,0 +1,185 @@
+
+/* =========================================
+   ALTERAÇÃO DE SENHA
+   PÃO & FELICIDADE
+========================================= */
+
+body {
+    background: #f8f1e7 !important;
+    min-height: 100vh;
+}
+
+/* CONTEÚDO PRINCIPAL */
+main.container {
+    animation: aparecer 0.6s ease;
+}
+
+/* CARD */
+main .card {
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: #fffdf8;
+    box-shadow: 0 8px 25px rgba(75, 44, 32, 0.12) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(75, 44, 32, 0.17) !important;
+}
+
+/* CABEÇALHO */
+main .card-header {
+    background: linear-gradient(135deg, #4b2c20, #7c432e) !important;
+    border: none;
+    padding: 28px !important;
+}
+
+main .card-header h1 {
+    font-weight: 700;
+    color: #fffdf8;
+}
+
+main .card-header p {
+    color: #f8e8d5;
+    font-size: 0.95rem;
+}
+
+/* CORPO */
+main .card-body {
+    padding: 32px !important;
+}
+
+/* LABELS */
+.form-label {
+    color: #4b2c20;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* CAMPOS */
+.form-control {
+    min-height: 46px;
+    border: 1px solid #ead7c2;
+    border-radius: 9px;
+    background-color: #fffdf8;
+    color: #4b2c20;
+    transition: border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.form-control:focus {
+    border-color: #b77b43;
+    box-shadow: 0 0 0 0.2rem rgba(183, 123, 67, 0.18);
+    background-color: #fffdf8;
+}
+
+/* TEXTO AUXILIAR */
+.form-text {
+    color: #8a6b57;
+    font-size: 0.85rem;
+    margin-top: 7px;
+}
+
+/* DIVISÓRIA */
+main hr {
+    border-color: #ead7c2;
+    opacity: 1;
+}
+
+/* ALERTAS */
+.alert {
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+/* BOTÕES */
+main .btn {
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-weight: 600;
+    transition: transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+main .btn:hover {
+    transform: translateY(-2px);
+}
+
+main .btn:active {
+    transform: scale(0.97);
+}
+
+/* BOTÃO SALVAR */
+main .btn-primary {
+    background: linear-gradient(135deg, #7c432e, #4b2c20);
+    border: none;
+    color: #fffdf8;
+}
+
+main .btn-primary:hover {
+    background: linear-gradient(135deg, #63301f, #3d2118);
+    box-shadow: 0 5px 12px rgba(75, 44, 32, 0.2);
+}
+
+/* BOTÃO CANCELAR */
+main .btn-outline-secondary {
+    border: 1px solid #b99b80;
+    color: #63301f;
+    background-color: transparent;
+}
+
+main .btn-outline-secondary:hover {
+    background-color: #f0e2d2;
+    border-color: #7c432e;
+    color: #4b2c20;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 576px) {
+
+    main.container {
+        padding-top: 30px !important;
+        padding-bottom: 30px !important;
+    }
+
+    main .card-body {
+        padding: 22px !important;
+    }
+
+    main .card-header {
+        padding: 22px !important;
+    }
+
+    main .d-flex {
+        flex-direction: column-reverse;
+    }
+
+    main .d-flex .btn {
+        width: 100%;
+    }
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+    main.container,
+    main .card,
+    main .btn {
+        animation: none;
+        transition: none;
+    }
+}

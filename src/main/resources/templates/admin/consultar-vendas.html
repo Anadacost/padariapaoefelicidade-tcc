@@ -6,120 +6,179 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Histórico de vendas | Pão & Felicidade</title>
+  <title>Histórico de Vendas | Pão & Felicidade</title>
 
   <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
   <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
   <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/admin-historico-vendas.css}">
 </head>
 
-<body class="bg-light">
+<body class="admin-historico-page">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container historico-container">
 
-  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <!-- CABEÇALHO -->
+  <section class="historico-banner">
 
-    <div>
-      <h2>Histórico de vendas</h2>
-      <p class="text-muted mb-0">
-        Consulte os produtos vendidos pela padaria.
+    <div class="historico-banner-conteudo">
+      <span class="historico-etiqueta">PAINEL ADMINISTRATIVO</span>
+
+      <h1>Histórico de vendas</h1>
+
+      <p>
+        Acompanhe os produtos vendidos e consulte os detalhes
+        das vendas realizadas pela padaria.
       </p>
     </div>
 
-    <a th:href="@{/dashboard}" class="btn btn-outline-secondary">
-      Voltar ao painel
-    </a>
-
-  </div>
-
-  <div class="card shadow-sm">
-
-    <div class="card-header bg-white">
-      <h5 class="mb-0">Produtos vendidos</h5>
+    <div class="historico-banner-icone" aria-hidden="true">
+      <span>📊</span>
     </div>
 
-    <div class="card-body">
+  </section>
 
-      <div class="table-responsive">
+  <!-- INTRODUÇÃO -->
+  <section class="historico-introducao">
+    <div>
+      <h2>Registro de vendas</h2>
+      <p>
+        Confira os pedidos, clientes, produtos e valores registrados.
+      </p>
+    </div>
 
-        <table class="table table-hover align-middle">
+    <a th:href="@{/dashboard}" class="historico-voltar">
+      <span aria-hidden="true">←</span>
+      Voltar ao painel
+    </a>
+  </section>
 
-          <thead>
-          <tr>
-            <th>Pedido</th>
-            <th>Data</th>
-            <th>Cliente</th>
-            <th>Produto</th>
-            <th>Quantidade</th>
-            <th>Preço unitário</th>
-            <th>Subtotal</th>
-            <th>Status</th>
-          </tr>
-          </thead>
+  <!-- LISTAGEM -->
+  <section class="historico-card">
 
-          <tbody>
+    <div class="historico-card-cabecalho">
 
-          <tr th:each="item : ${itensVendidos}">
+      <div>
+        <h2>Produtos vendidos</h2>
+        <p>Detalhamento dos itens registrados nas vendas.</p>
+      </div>
 
-            <td th:text="${'#' + item.pedido.id}">
-              #1
-            </td>
+      <div class="historico-card-icone" aria-hidden="true">
+        🧾
+      </div>
 
-            <td th:text="${#temporals.format(item.pedido.dataPedido, 'dd/MM/yyyy HH:mm')}">
-              03/12/2026
-            </td>
+    </div>
 
-            <td th:text="${item.pedido.cliente.nome}">
+    <div class="table-responsive">
+
+      <table class="table historico-tabela align-middle mb-0">
+
+        <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Data</th>
+          <th>Cliente</th>
+          <th>Produto</th>
+          <th>Quantidade</th>
+          <th>Preço unitário</th>
+          <th>Subtotal</th>
+          <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="item : ${itensVendidos}">
+
+          <td>
+                        <span class="historico-numero"
+                              th:text="${'#' + item.pedido.id}">
+                            #1
+                        </span>
+          </td>
+
+          <td class="text-nowrap">
+                        <span class="historico-data"
+                              th:text="${#temporals.format(item.pedido.dataPedido, 'dd/MM/yyyy HH:mm')}">
+                            03/12/2026
+                        </span>
+          </td>
+
+          <td>
+            <strong class="historico-cliente"
+                    th:text="${item.pedido.cliente.nome}">
               Cliente
-            </td>
+            </strong>
+          </td>
 
-            <td th:text="${item.produto.nome}">
-              Produto
-            </td>
+          <td>
+                        <span class="historico-produto"
+                              th:text="${item.produto.nome}">
+                            Produto
+                        </span>
+          </td>
 
-            <td th:text="${item.quantidade}">
-              1
-            </td>
+          <td>
+                        <span class="historico-quantidade"
+                              th:text="${item.quantidade}">
+                            1
+                        </span>
+          </td>
 
-            <td class="text-nowrap">
-              R$
-              <span th:text="${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">
+          <td class="text-nowrap">
+                        <span class="historico-valor">
+                            R$
+                            <span th:text="${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}">
                                 0,00
                             </span>
-            </td>
+                        </span>
+          </td>
 
-            <td class="fw-bold text-nowrap">
+          <td class="text-nowrap">
+            <strong class="historico-subtotal">
               R$
               <span th:text="${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}">
                                 0,00
                             </span>
-            </td>
+            </strong>
+          </td>
 
-            <td>
-                            <span class="badge bg-secondary"
-                                  th:text="${item.pedido.status}">
-                                PENDENTE
-                            </span>
-            </td>
+          <td>
+                        <span class="historico-status"
+                              th:text="${item.pedido.status}">
+                            PENDENTE
+                        </span>
+          </td>
 
-          </tr>
+        </tr>
 
-          <tr th:if="${#lists.isEmpty(itensVendidos)}">
-            <td colspan="8" class="text-center text-muted py-4">
-              Nenhuma venda encontrada.
-            </td>
-          </tr>
+        <tr th:if="${#lists.isEmpty(itensVendidos)}">
+          <td colspan="8" class="historico-vazio">
+            <div class="historico-vazio-conteudo">
+              <span aria-hidden="true">🧾</span>
+              <strong>Nenhuma venda encontrada.</strong>
+              <p>
+                Quando houver vendas registradas,
+                elas aparecerão aqui.
+              </p>
+            </div>
+          </td>
+        </tr>
 
-          </tbody>
+        </tbody>
 
-        </table>
-
-      </div>
+      </table>
 
     </div>
-  </div>
+
+    <div class="historico-rodape">
+      <span>📋</span>
+      Histórico de produtos vendidos da Pão & Felicidade.
+    </div>
+
+  </section>
 
 </main>
 

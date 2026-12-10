@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR"
       xmlns:th="http://www.thymeleaf.org"
@@ -9,13 +10,19 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>Alterar Senha</title>
+    <title>Alterar Senha | Pão & Felicidade</title>
 
+    <!-- BOOTSTRAP LOCAL -->
     <link rel="stylesheet"
           th:href="@{/css/bootstrap/bootstrap.min.css}">
 
+    <!-- CSS PRINCIPAL -->
     <link rel="stylesheet"
           th:href="@{/css/style.css}">
+
+    <!-- CSS DA ALTERAÇÃO DE SENHA -->
+    <link rel="stylesheet"
+          th:href="@{/css/perfil-alterar-senha.css}">
 </head>
 
 <body class="bg-light">
@@ -23,6 +30,7 @@
 <!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
+<!-- CONTEÚDO PRINCIPAL -->
 <main class="container py-5">
 
     <div class="row justify-content-center">
@@ -31,7 +39,8 @@
 
             <div class="card border-0 shadow-sm">
 
-                <div class="card-header bg-dark text-white p-4">
+                <!-- CABEÇALHO -->
+                <div class="card-header text-white p-4">
 
                     <h1 class="h4 mb-1">
                         Alterar senha
@@ -48,12 +57,14 @@
                     <!-- ERRO -->
                     <div th:if="${erro != null}"
                          class="alert alert-danger"
+                         role="alert"
                          th:text="${erro}">
                     </div>
 
                     <!-- SUCESSO -->
                     <div th:if="${sucesso != null}"
                          class="alert alert-success"
+                         role="alert"
                          th:text="${sucesso}">
                     </div>
 
@@ -71,8 +82,10 @@
                             </label>
 
                             <input type="password"
+                                   id="senhaAtual"
                                    th:field="*{senhaAtual}"
                                    class="form-control"
+                                   placeholder="Digite sua senha atual"
                                    autocomplete="current-password"
                                    required>
 
@@ -89,8 +102,10 @@
                             </label>
 
                             <input type="password"
+                                   id="novaSenha"
                                    th:field="*{novaSenha}"
                                    class="form-control"
+                                   placeholder="Digite sua nova senha"
                                    minlength="8"
                                    autocomplete="new-password"
                                    required>
@@ -111,8 +126,10 @@
                             </label>
 
                             <input type="password"
+                                   id="confirmarSenha"
                                    th:field="*{confirmarSenha}"
                                    class="form-control"
+                                   placeholder="Digite novamente sua nova senha"
                                    minlength="8"
                                    autocomplete="new-password"
                                    required>
@@ -122,17 +139,29 @@
                         <!-- AÇÕES -->
                         <div class="d-flex flex-wrap gap-2
                                     justify-content-end">
+
+                            <!-- ADMINISTRADOR -->
                             <a th:href="@{/dashboard}"
                                sec:authorize="hasRole('ADMIN')"
                                class="btn btn-outline-secondary">
                                 Cancelar
                             </a>
 
+                            <!-- FUNCIONÁRIO -->
                             <a th:href="@{/funcionario}"
                                sec:authorize="hasRole('FUNCIONARIO')"
                                class="btn btn-outline-secondary">
                                 Cancelar
                             </a>
+
+                            <!-- CLIENTE -->
+                            <a th:href="@{/cliente}"
+                               sec:authorize="hasRole('CLIENTE')"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                            <!-- SALVAR -->
                             <button type="submit"
                                     class="btn btn-primary">
                                 Salvar nova senha
@@ -155,6 +184,7 @@
 <!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
+<!-- BOOTSTRAP LOCAL -->
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>
 
 </body>

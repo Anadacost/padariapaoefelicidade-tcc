@@ -1,0 +1,290 @@
+
+/* ==========================================
+   ALTERAR SENHA DO CLIENTE
+   PÃO & FELICIDADE
+========================================== */
+
+.admin-senha-body {
+    background: #f8f1e7;
+}
+
+.admin-senha-main {
+    min-height: 75vh;
+    padding: 55px 18px;
+    background:
+            radial-gradient(circle at top left, #fffaf1, transparent 45%),
+            #f8f1e7;
+    animation: adminSenhaEntrada 0.6s ease;
+}
+
+.admin-senha-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.admin-senha-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.admin-senha-etiqueta {
+    color: #a66a35;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.admin-senha-header h1 {
+    margin: 12px 0 8px;
+    color: #4b2c20;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.admin-senha-header p {
+    margin: 0;
+    color: #88776b;
+    font-size: 14px;
+}
+
+.admin-senha-card {
+    padding: 38px;
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 22px;
+    box-shadow: 0 14px 38px rgba(75, 44, 32, 0.10);
+}
+
+.admin-senha-icone {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8ead5;
+    border: 1px solid #efd6ad;
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+.admin-senha-introducao {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.admin-senha-introducao > span {
+    color: #a66a35;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-senha-introducao h2 {
+    margin: 8px 0 4px;
+    color: #4b2c20;
+    font-size: 21px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.admin-senha-introducao p {
+    margin: 0;
+    color: #88776b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.admin-senha-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 25px;
+    background: #fff8e9;
+    border: 1px solid #f0dfb9;
+    border-radius: 12px;
+}
+
+.admin-senha-aviso span {
+    color: #a66a35;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.admin-senha-aviso p {
+    margin: 0;
+    color: #74552d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-senha-alerta {
+    border-radius: 11px;
+    font-size: 14px;
+}
+
+.admin-senha-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.admin-senha-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.admin-senha-campo label {
+    color: #4b2c20;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-senha-campo input {
+    min-height: 49px;
+    padding: 12px 15px;
+    color: #4b2c20;
+    background: #fff;
+    border: 1px solid #dfcbb5;
+    border-radius: 11px;
+    transition: border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.admin-senha-campo input::placeholder {
+    color: #b5a69a;
+}
+
+.admin-senha-campo input:focus {
+    border-color: #a66a35;
+    box-shadow: 0 0 0 4px rgba(166, 106, 53, 0.13);
+    outline: none;
+}
+
+.admin-senha-campo small {
+    color: #927f71;
+    font-size: 12px;
+}
+
+.admin-senha-botoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.admin-senha-botoes .btn {
+    min-height: 46px;
+    padding: 11px 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-senha-cancelar {
+    color: #63301f;
+    background: #f3e8da;
+    border: 1px solid #e4d0b9;
+}
+
+.admin-senha-cancelar:hover {
+    color: #4b2c20;
+    background: #ead9c5;
+    transform: translateY(-2px);
+}
+
+.admin-senha-confirmar {
+    color: #fffdf8;
+    background: #63301f;
+    border: 1px solid #63301f;
+}
+
+.admin-senha-confirmar:hover {
+    color: #fff;
+    background: #7c432e;
+    box-shadow: 0 5px 14px rgba(75, 44, 32, 0.2);
+    transform: translateY(-2px);
+}
+
+.admin-senha-botoes .btn:active {
+    transform: scale(0.97);
+}
+
+.admin-senha-rodape {
+    margin-top: 23px;
+    color: #927f71;
+    font-size: 12px;
+    text-align: center;
+}
+
+.admin-senha-rodape span {
+    color: #a66a35;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .admin-senha-main {
+        padding: 32px 14px;
+    }
+
+    .admin-senha-header h1 {
+        font-size: 25px;
+    }
+
+    .admin-senha-card {
+        padding: 25px 19px;
+        border-radius: 17px;
+    }
+
+    .admin-senha-botoes {
+        flex-direction: column-reverse;
+    }
+
+    .admin-senha-botoes .btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ANIMAÇÃO
+========================================== */
+
+@keyframes adminSenhaEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-senha-main {
+        animation: none;
+    }
+
+    .admin-senha-botoes .btn,
+    .admin-senha-campo input {
+        transition: none;
+    }
+}

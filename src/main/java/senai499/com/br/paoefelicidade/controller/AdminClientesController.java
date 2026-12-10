@@ -1,3 +1,4 @@
+
 package senai499.com.br.paoefelicidade.controller;
 
 import org.springframework.stereotype.Controller;
@@ -61,7 +62,7 @@ public class AdminClientesController {
 
             redirectAttributes.addFlashAttribute(
                     "sucesso",
-                    "Cliente cadastrado com sucesso! Senha inicial: 123456789.");
+                    "Cliente cadastrado com sucesso! Senha inicial: 12345678.");
 
             return "redirect:/admin/clientes";
 
@@ -122,6 +123,57 @@ public class AdminClientesController {
             model.addAttribute("idCliente", id);
 
             return "admin/clientes/editar";
+        }
+    }
+
+    // ==========================================
+    // ABRIR PÁGINA DE ALTERAÇÃO DE SENHA
+    // ==========================================
+    @GetMapping("/alterar-senha/{id}")
+    public String abrirAlteracaoSenha(
+            @PathVariable Long id,
+            Model model) {
+
+        ClientesModel cliente = clientesService.buscarPorId(id);
+
+        model.addAttribute("cliente", cliente);
+
+        return "admin/clientes/alterar-senha";
+    }
+
+    // ==========================================
+    // SALVAR NOVA SENHA
+    // ==========================================
+    @PostMapping("/alterar-senha/{id}")
+    public String alterarSenha(
+            @PathVariable Long id,
+            @RequestParam String novaSenha,
+            @RequestParam String confirmarSenha,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+
+            clientesService.alterarSenhaPeloAdmin(
+                    id,
+                    novaSenha,
+                    confirmarSenha);
+
+            redirectAttributes.addFlashAttribute(
+                    "sucesso",
+                    "Senha do cliente alterada com sucesso!");
+
+            return "redirect:/admin/clientes";
+
+        } catch (IllegalArgumentException e) {
+
+            model.addAttribute(
+                    "cliente",
+                    clientesService.buscarPorId(id));
+
+            model.addAttribute("erro", e.getMessage());
+
+            return "admin/clientes/alterar-senha";
         }
     }
 

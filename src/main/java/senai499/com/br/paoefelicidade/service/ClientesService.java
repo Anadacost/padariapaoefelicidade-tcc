@@ -140,11 +140,12 @@ public class ClientesService {
                         Sort.by(Sort.Direction.ASC, "nome"))
                 .stream()
                 .filter(cliente ->
-                        cliente.getNome() != null
+                        (cliente.getNome() != null
                                 && cliente.getNome().toLowerCase(Locale.ROOT)
-                                .contains(termo.toLowerCase(Locale.ROOT))
-                                || cliente.getCpf() != null
-                                && cliente.getCpf().contains(termo))
+                                .contains(termo.toLowerCase(Locale.ROOT)))
+                                ||
+                                (cliente.getCpf() != null
+                                        && cliente.getCpf().contains(termo)))
                 .toList();
     }
 
@@ -258,6 +259,46 @@ public class ClientesService {
         usuario.setEmail(email);
 
         clientesRepository.save(cliente);
+        usuariosRepository.save(usuario);
+    }
+
+    // ==========================================
+    // ALTERAR SENHA DO CLIENTE PELO ADMIN
+    // ==========================================
+    @Transactional
+    public void alterarSenhaPeloAdmin(
+            Long id,
+            String novaSenha,
+            String confirmarSenha) {
+
+        ClientesModel cliente = buscarPorId(id);
+
+        if (cliente.getUsuario() == null) {
+            throw new IllegalArgumentException(
+                    "Não existe um usuário vinculado a este cliente.");
+        }
+
+        if (novaSenha == null || novaSenha.isBlank()
+                || confirmarSenha == null || confirmarSenha.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Preencha os dois campos de senha.");
+        }
+
+        if (novaSenha.length() < 8) {
+            throw new IllegalArgumentException(
+                    "A nova senha deve possuir pelo menos 8 caracteres.");
+        }
+
+        if (!novaSenha.equals(confirmarSenha)) {
+            throw new IllegalArgumentException(
+                    "A nova senha e a confirmação não coincidem.");
+        }
+
+        UsuariosModel usuario = cliente.getUsuario();
+
+        usuario.setSenha(passwordEncoder.encode(novaSenha));
+
         usuariosRepository.save(usuario);
     }
 

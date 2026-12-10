@@ -50,7 +50,6 @@ public class SecurityConfig {
                         ).hasRole("ADMIN")
 
                         // CONSULTA DE PRODUTOS
-                        // ADMIN e FUNCIONÁRIO podem consultar
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/produtos",
@@ -58,14 +57,11 @@ public class SecurityConfig {
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
                         // DEMAIS OPERAÇÕES DE PRODUTOS
-                        // Somente ADMIN pode cadastrar, editar,
-                        // atualizar, ativar ou inativar
                         .requestMatchers(
                                 "/produtos", "/produtos/**"
                         ).hasRole("ADMIN")
 
-                        // ROTAS ANTIGAS DE GERENCIAMENTO DO FUNCIONÁRIO
-                        // Somente ADMIN pode acessar essas rotas
+                        // GERENCIAMENTO DE PRODUTOS DO FUNCIONÁRIO
                         .requestMatchers(
                                 "/funcionario/produtos",
                                 "/funcionario/produtos/**"
@@ -77,7 +73,12 @@ public class SecurityConfig {
                                 "/pedidos", "/pedidos/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // CLIENTE
+                        // ALTERAÇÃO DE SENHA DO CLIENTE
+                        .requestMatchers(
+                                "/cliente/senha"
+                        ).hasRole("CLIENTE")
+
+                        // DEMAIS ROTAS DO CLIENTE
                         .requestMatchers(
                                 "/cliente", "/cliente/**"
                         ).hasRole("CLIENTE")
@@ -85,7 +86,7 @@ public class SecurityConfig {
                         // PERFIL
                         .requestMatchers(
                                 "/perfil", "/perfil/**"
-                        ).authenticated()
+                        ).hasAnyRole("ADMIN", "FUNCIONARIO", "CLIENTE")
 
                         // GERENCIAMENTO DE CLIENTES
                         .requestMatchers(

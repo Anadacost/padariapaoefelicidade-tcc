@@ -6,131 +6,237 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Meu Perfil | Pão e Felicidade</title>
+    <title>Meu Perfil | Pão & Felicidade</title>
 
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/funcionario-perfil.css}">
 </head>
 
-<body class="bg-light">
+<body class="funcionario-perfil-body">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main class="funcionario-perfil-main">
 
     <!-- CABEÇALHO -->
-    <div class="mb-4">
-        <h2 class="fw-bold">Meu perfil</h2>
-        <p class="text-muted">
-            Consulte seus dados e atualize suas informações pessoais.
-        </p>
-    </div>
+    <section class="perfil-banner">
+        <div class="container perfil-banner-conteudo">
 
-    <div class="card shadow-sm border-0">
-        <div class="card-body p-4 p-md-5">
+            <div>
+                <span class="perfil-etiqueta">ÁREA DO FUNCIONÁRIO</span>
 
-            <!-- MENSAGENS -->
-            <div class="alert alert-success"
-                 th:if="${sucesso}"
-                 th:text="${sucesso}">
+                <h1>Meu perfil</h1>
+
+                <p>
+                    Suas informações pessoais e profissionais
+                    em um só lugar.
+                </p>
             </div>
 
-            <div class="alert alert-danger"
-                 th:if="${erro}"
-                 th:text="${erro}">
+            <div class="perfil-banner-icone">♙</div>
+
+        </div>
+    </section>
+
+    <section class="container perfil-conteudo">
+
+        <!-- INTRODUÇÃO -->
+        <div class="perfil-introducao">
+            <span class="perfil-subtitulo">MINHA CONTA</span>
+            <h2>Seus dados cadastrais</h2>
+            <p>
+                Confira suas informações e mantenha seus dados atualizados.
+            </p>
+        </div>
+
+        <!-- MENSAGENS -->
+        <div th:if="${sucesso}"
+             class="alert alert-success perfil-alerta"
+             role="alert"
+             th:text="${sucesso}">
+        </div>
+
+        <div th:if="${erro}"
+             class="alert alert-danger perfil-alerta"
+             role="alert"
+             th:text="${erro}">
+        </div>
+
+        <form th:action="@{/funcionario/perfil}"
+              th:object="${funcionario}"
+              method="post"
+              class="perfil-formulario">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <!-- IDENTIFICAÇÃO -->
+            <div class="perfil-identificacao">
+                <div class="perfil-avatar">♙</div>
+
+                <div class="perfil-identificacao-texto">
+                    <span>PERFIL PROFISSIONAL</span>
+                    <h2 th:text="${funcionario.nome}">Nome do funcionário</h2>
+                    <p th:text="${funcionario.cargo.descricao}">Cargo</p>
+                </div>
+
+                <div class="perfil-status">
+                    <span class="perfil-status-ponto"></span>
+                    Funcionário
+                </div>
             </div>
 
-            <form th:action="@{/funcionario/perfil}"
-                  th:object="${funcionario}"
-                  method="post">
+            <!-- INFORMAÇÕES PESSOAIS -->
+            <section class="perfil-secao">
 
-                <input type="hidden"
-                       th:name="${_csrf.parameterName}"
-                       th:value="${_csrf.token}">
+                <div class="perfil-secao-titulo">
+                    <div class="perfil-secao-icone">♧</div>
 
-                <h5 class="fw-bold mb-3">Informações pessoais</h5>
+                    <div>
+                        <h3>Informações pessoais</h3>
+                        <p>Dados utilizados para identificação e contato.</p>
+                    </div>
+                </div>
 
-                <div class="row g-3">
+                <div class="row g-4">
 
-                    <!-- NOME -->
                     <div class="col-md-6">
-                        <label class="form-label">Nome completo</label>
+                        <label for="nome" class="form-label">
+                            Nome completo
+                        </label>
+
                         <input type="text"
+                               id="nome"
                                class="form-control"
                                th:field="*{nome}"
+                               maxlength="150"
+                               placeholder="Digite seu nome completo"
                                required>
                     </div>
 
-                    <!-- EMAIL -->
                     <div class="col-md-6">
-                        <label class="form-label">E-mail</label>
+                        <label for="email" class="form-label">
+                            E-mail
+                        </label>
+
                         <input type="email"
+                               id="email"
                                class="form-control"
                                name="email"
                                th:value="${email}"
+                               maxlength="150"
+                               placeholder="seuemail@email.com"
                                required>
                     </div>
 
-                    <!-- CPF:  -->
                     <div class="col-md-6">
-                        <label class="form-label">CPF</label>
-                        <div class="form-control bg-light"
-                             th:text="${funcionario.cpf}">
-                        </div>
-                    </div>
+                        <label class="form-label" for="cpf">
+                            CPF
+                            <span class="campo-consulta">Não editável</span>
+                        </label>
 
-                    <!-- TELEFONE -->
-                    <div class="col-md-6">
-                        <label class="form-label">Telefone</label>
                         <input type="text"
+                               id="cpf"
+                               class="form-control perfil-campo-bloqueado"
+                               th:value="${funcionario.cpf}"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="telefone" class="form-label">
+                            Telefone
+                        </label>
+
+                        <input type="text"
+                               id="telefone"
                                class="form-control"
-                               th:field="*{telefone}">
+                               th:field="*{telefone}"
+                               maxlength="20"
+                               placeholder="(00) 00000-0000">
                     </div>
 
                 </div>
 
-                <hr class="my-4">
+            </section>
 
-                <h5 class="fw-bold mb-3">Informações profissionais</h5>
+            <div class="perfil-divisor"></div>
 
-                <div class="row g-3">
+            <!-- INFORMAÇÕES PROFISSIONAIS -->
+            <section class="perfil-secao">
 
-                    <!-- CARGO: SOMENTE VISUALIZAÇÃO -->
+                <div class="perfil-secao-titulo">
+                    <div class="perfil-secao-icone">✧</div>
+
+                    <div>
+                        <h3>Informações profissionais</h3>
+                        <p>Dados vinculados ao seu registro na empresa.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+
                     <div class="col-md-6">
-                        <label class="form-label">Cargo</label>
-                        <div class="form-control bg-light"
+                        <label class="form-label">
+                            Cargo
+                            <span class="campo-consulta">Não editável</span>
+                        </label>
+
+                        <div class="perfil-dado-consulta"
                              th:text="${funcionario.cargo.descricao}">
+                            Cargo
                         </div>
                     </div>
 
-                    <!-- DATA DE ADMISSÃO -->
                     <div class="col-md-6">
-                        <label class="form-label">Data de admissão</label>
-                        <div class="form-control bg-light"
+                        <label class="form-label">
+                            Data de admissão
+                            <span class="campo-consulta">Não editável</span>
+                        </label>
+
+                        <div class="perfil-dado-consulta"
                              th:text="${#temporals.format(funcionario.dataAdmissao, 'dd/MM/yyyy')}">
+                            00/00/0000
                         </div>
                     </div>
 
                 </div>
 
-                <hr class="my-4">
+            </section>
 
-                <!-- BOTÕES -->
-                <div class="d-flex gap-2 flex-wrap">
-                    <button type="submit" class="btn btn-primary">
-                        Salvar alterações
-                    </button>
+            <!-- AVISO -->
+            <div class="perfil-aviso">
+                <span class="perfil-aviso-icone">🔒</span>
 
-                    <a th:href="@{/funcionario/painel}"
-                       class="btn btn-outline-secondary">
-                        Voltar
-                    </a>
+                <div>
+                    <strong>Seus dados estão protegidos</strong>
+                    <p>
+                        Cargo, CPF e data de admissão são informações
+                        somente para consulta. Para alterar seus dados
+                        pessoais, utilize o botão salvar.
+                    </p>
                 </div>
+            </div>
 
-            </form>
+            <!-- AÇÕES -->
+            <div class="perfil-acoes">
 
-        </div>
-    </div>
+                <a th:href="@{/funcionario/painel}"
+                   class="perfil-botao-voltar">
+                    ← Voltar ao painel
+                </a>
+
+                <button type="submit" class="perfil-botao-salvar">
+                    <span>✓</span>
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
 
 </main>
 

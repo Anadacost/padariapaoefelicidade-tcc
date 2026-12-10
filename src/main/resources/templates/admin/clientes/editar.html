@@ -11,6 +11,7 @@
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <link rel="stylesheet" th:href="@{/css/cliente.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-editar-cliente.css}">
 </head>
 
 <body class="cliente-body">
@@ -24,28 +25,36 @@
         <!-- CABEÇALHO -->
         <header class="admin-editar-cabecalho">
 
-            <div>
-                <span>ADMINISTRAÇÃO / CLIENTES</span>
+            <div class="admin-editar-cabecalho-texto">
+                <span class="admin-editar-etiqueta">
+                    PAINEL ADMINISTRATIVO / CLIENTES
+                </span>
+
                 <h1>Editar cliente</h1>
-                <p>Atualize as informações cadastrais do cliente.</p>
+
+                <p>
+                    Atualize os dados cadastrais e mantenha as informações
+                    do cliente sempre corretas.
+                </p>
             </div>
 
             <a th:href="@{/admin/clientes}"
                class="admin-editar-voltar">
-                ← Voltar para clientes
+                <span aria-hidden="true">←</span>
+                Voltar para clientes
             </a>
 
         </header>
 
         <!-- MENSAGENS -->
         <div th:if="${erro}"
-             class="alert alert-danger"
+             class="alert alert-danger admin-editar-alerta"
              role="alert"
              th:text="${erro}">
         </div>
 
         <div th:if="${sucesso}"
-             class="alert alert-success"
+             class="alert alert-success admin-editar-alerta"
              role="alert"
              th:text="${sucesso}">
         </div>
@@ -54,12 +63,27 @@
         <section class="admin-editar-card">
 
             <div class="admin-editar-card-titulo">
-                <div>
-                    <span>DADOS CADASTRAIS</span>
-                    <h2>Informações do cliente</h2>
+
+                <div class="admin-editar-card-identificacao">
+                    <div class="admin-editar-icone" aria-hidden="true">
+                        ✎
+                    </div>
+
+                    <div>
+                        <span class="admin-editar-secao">
+                            DADOS CADASTRAIS
+                        </span>
+
+                        <h2>Informações do cliente</h2>
+
+                        <p>Confira e atualize os campos abaixo.</p>
+                    </div>
                 </div>
 
-                <div class="admin-editar-icone">✎</div>
+                <span class="admin-editar-identificador">
+                    Cadastro
+                </span>
+
             </div>
 
             <form th:action="@{/admin/clientes/atualizar/{id}(id=${idCliente})}"
@@ -70,54 +94,70 @@
 
                     <div class="admin-editar-campo">
                         <label for="nome">Nome completo</label>
+
                         <input type="text"
                                id="nome"
                                th:field="*{nome}"
                                placeholder="Digite o nome completo"
                                maxlength="150"
+                               autocomplete="name"
                                required>
                     </div>
 
                     <div class="admin-editar-campo">
                         <label for="cpf">CPF</label>
+
                         <input type="text"
                                id="cpf"
                                th:field="*{cpf}"
                                placeholder="000.000.000-00"
                                maxlength="14"
+                               inputmode="numeric"
                                required>
                     </div>
 
                     <div class="admin-editar-campo">
                         <label for="telefone">Telefone</label>
+
                         <input type="text"
                                id="telefone"
                                th:field="*{telefone}"
                                placeholder="(00) 00000-0000"
                                maxlength="20"
+                               autocomplete="tel"
                                required>
                     </div>
 
                     <div class="admin-editar-campo">
                         <label for="email">E-mail</label>
+
                         <input type="email"
                                id="email"
                                th:field="*{email}"
                                placeholder="cliente@email.com"
                                maxlength="150"
+                               autocomplete="email"
                                required>
                     </div>
 
                 </div>
 
-                <!-- AVISO -->
+                <!-- AVISO DE SEGURANÇA -->
                 <div class="admin-editar-aviso">
-                    <span>🔒</span>
-                    <p>
+
+                    <div class="admin-editar-aviso-icone" aria-hidden="true">
+                        🔒
+                    </div>
+
+                    <div>
                         <strong>Segurança da conta</strong>
-                        A senha atual será mantida. Para alterá-la,
-                        utilize a funcionalidade específica de senha.
-                    </p>
+
+                        <p>
+                            A senha atual será mantida. Para alterá-la,
+                            utilize a funcionalidade específica de senha.
+                        </p>
+                    </div>
+
                 </div>
 
                 <!-- AÇÕES -->
@@ -130,6 +170,7 @@
 
                     <button type="submit"
                             class="admin-editar-salvar">
+                        <span aria-hidden="true">✓</span>
                         Salvar alterações
                     </button>
 

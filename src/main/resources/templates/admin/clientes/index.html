@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -36,13 +35,23 @@
     <!-- MENSAGEM DE SUCESSO -->
     <div th:if="${sucesso}"
          class="alert clientes-alerta clientes-alerta-sucesso"
+         role="alert"
          th:text="${sucesso}">
+    </div>
+
+    <!-- MENSAGEM DE ERRO -->
+    <div th:if="${erro}"
+         class="alert alert-danger"
+         role="alert"
+         th:text="${erro}">
     </div>
 
     <!-- PESQUISA -->
     <section class="clientes-card mb-4">
+
         <div class="clientes-card-titulo">
             <div class="clientes-icone">⌕</div>
+
             <div>
                 <h2>Buscar clientes</h2>
                 <p>Encontre um cliente pelos dados cadastrados.</p>
@@ -54,17 +63,24 @@
               class="row g-3 align-items-end">
 
             <div class="col-lg-9">
-                <label for="busca" class="form-label">Pesquisa</label>
+
+                <label for="busca" class="form-label">
+                    Pesquisa
+                </label>
+
                 <input type="text"
                        id="busca"
                        name="busca"
                        class="form-control clientes-input"
                        placeholder="Digite nome, CPF, telefone ou e-mail..."
                        th:value="${busca}">
+
             </div>
 
             <div class="col-lg-3 d-flex gap-2">
-                <button type="submit" class="btn btn-cliente-pesquisar flex-grow-1">
+
+                <button type="submit"
+                        class="btn btn-cliente-pesquisar flex-grow-1">
                     Pesquisar
                 </button>
 
@@ -72,15 +88,18 @@
                    class="btn btn-cliente-limpar">
                     Limpar
                 </a>
+
             </div>
 
         </form>
+
     </section>
 
     <!-- LISTAGEM -->
     <section class="clientes-card">
 
         <div class="clientes-lista-topo">
+
             <div>
                 <h2>Clientes cadastrados</h2>
                 <p>Confira os dados e a situação de cada cliente.</p>
@@ -90,9 +109,11 @@
                 <span>Total encontrado</span>
                 <strong th:text="${#lists.size(clientes)}">0</strong>
             </div>
+
         </div>
 
         <div class="table-responsive">
+
             <table class="table clientes-tabela align-middle">
 
                 <thead>
@@ -111,7 +132,9 @@
 
                 <tr th:each="cliente : ${clientes}">
 
-                    <td class="cliente-id" th:text="${cliente.id}"></td>
+                    <td class="cliente-id"
+                        th:text="${cliente.id}">
+                    </td>
 
                     <td>
                         <div class="cliente-identificacao">
@@ -125,9 +148,11 @@
                     <td th:text="${cliente.telefone}"></td>
 
                     <td class="cliente-email"
-                        th:text="${cliente.usuario.email}"></td>
+                        th:text="${cliente.usuario.email}">
+                    </td>
 
                     <td>
+
                         <span th:if="${cliente.ativo}"
                               class="cliente-status cliente-status-ativo">
                             Ativo
@@ -137,16 +162,26 @@
                               class="cliente-status cliente-status-inativo">
                             Inativo
                         </span>
+
                     </td>
 
                     <td>
+
                         <div class="cliente-acoes">
 
+                            <!-- EDITAR -->
                             <a th:href="@{/admin/clientes/editar/{id}(id=${cliente.id})}"
                                class="btn btn-cliente-editar">
                                 Editar
                             </a>
 
+                            <!-- ALTERAR SENHA -->
+                            <a th:href="@{/admin/clientes/alterar-senha/{id}(id=${cliente.id})}"
+                               class="btn btn-cliente-editar">
+                                Alterar senha
+                            </a>
+
+                            <!-- INATIVAR / REATIVAR -->
                             <form th:action="@{/admin/clientes/status/{id}(id=${cliente.id})}"
                                   method="post">
 
@@ -160,37 +195,53 @@
                             </form>
 
                         </div>
+
                     </td>
 
                 </tr>
 
                 <tr th:if="${#lists.isEmpty(clientes)}">
+
                     <td colspan="7" class="cliente-vazio">
+
                         <div class="cliente-vazio-icone">👥</div>
+
                         <strong>Nenhum cliente encontrado</strong>
-                        <p>Não encontramos clientes para essa pesquisa.</p>
+
+                        <p>
+                            Não encontramos clientes para essa pesquisa.
+                        </p>
+
                     </td>
+
                 </tr>
 
                 </tbody>
+
             </table>
+
         </div>
 
         <div class="clientes-rodape">
+
             <span>
                 Exibindo
                 <strong th:text="${#lists.size(clientes)}">0</strong>
                 cliente(s).
             </span>
+
         </div>
 
     </section>
 
     <!-- VOLTAR -->
     <div class="clientes-voltar">
-        <a th:href="@{/dashboard}" class="btn btn-cliente-voltar">
+
+        <a th:href="@{/dashboard}"
+           class="btn btn-cliente-voltar">
             ← Voltar ao painel
         </a>
+
     </div>
 
 </main>
