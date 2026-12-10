@@ -41,11 +41,17 @@ public class SecurityConfig {
                                 "/servicos", "/servicos/**"
                         ).permitAll()
 
-                        // ADMINISTRADOR
+                        // PEDIDOS E VENDAS
+                        // ADMIN E FUNCIONÁRIO PODEM CONSULTAR E ALTERAR STATUS
+                        .requestMatchers(
+                                "/admin/vendas",
+                                "/admin/vendas/**"
+                        ).hasAnyRole("ADMIN", "FUNCIONARIO")
+
+                        // ÁREA EXCLUSIVA DO ADMINISTRADOR
                         .requestMatchers(
                                 "/dashboard", "/dashboard/**",
                                 "/admin/funcionarios", "/admin/funcionarios/**",
-                                "/admin/vendas", "/admin/vendas/**",
                                 "/admin/produtos", "/admin/produtos/**"
                         ).hasRole("ADMIN")
 
@@ -58,7 +64,8 @@ public class SecurityConfig {
                                 "/produtos/editar/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // CADASTRAR, EDITAR, ATIVAR E INATIVAR
+                        // CADASTRAR, EDITAR, ATIVAR E INATIVAR PRODUTOS
+                        // INCLUI ALTERAÇÃO DA QUANTIDADE EM ESTOQUE
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/produtos/salvar",
@@ -76,9 +83,9 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/funcionario/produtos",
                                 "/funcionario/produtos/**"
-                        ).hasRole("ADMIN")
+                        ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // FUNCIONÁRIO E PEDIDOS
+                        // ÁREA DO FUNCIONÁRIO E PEDIDOS
                         .requestMatchers(
                                 "/funcionario", "/funcionario/**",
                                 "/pedidos", "/pedidos/**"
@@ -99,9 +106,10 @@ public class SecurityConfig {
                                 "/perfil", "/perfil/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO", "CLIENTE")
 
-                        // GERENCIAMENTO DE CLIENTES
+                        // GERENCIAMENTO E CADASTRO DE CLIENTES
                         .requestMatchers(
-                                "/admin/clientes", "/admin/clientes/**"
+                                "/admin/clientes",
+                                "/admin/clientes/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
                         // BLOQUEAR ROTAS NÃO CONFIGURADAS

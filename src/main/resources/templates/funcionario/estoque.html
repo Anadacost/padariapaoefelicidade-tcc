@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Consultar Estoque | Pão & Felicidade</title>
+    <title>Gerenciar Estoque | Pão & Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
@@ -24,10 +24,10 @@
         <div class="estoque-header-conteudo">
             <span class="estoque-etiqueta">ÁREA DO FUNCIONÁRIO</span>
 
-            <h1>Consultar Estoque</h1>
+            <h1>Gerenciar Estoque</h1>
 
             <p>
-                Acompanhe os produtos cadastrados e confira
+                Acompanhe os produtos cadastrados e atualize
                 as quantidades disponíveis na padaria.
             </p>
 
@@ -41,6 +41,33 @@
         </div>
 
     </section>
+
+    <!-- MENSAGENS -->
+    <div th:if="${mensagem}"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <span th:text="${mensagem}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fechar">
+        </button>
+    </div>
+
+    <div th:if="${erro}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <span th:text="${erro}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fechar">
+        </button>
+    </div>
 
     <!-- INDICADORES -->
     <section class="row g-3 mb-4">
@@ -84,8 +111,7 @@
 
             <p>
                 Estes produtos possuem menos de 10 unidades disponíveis.
-                Avise o administrador para que ele verifique a necessidade
-                de reposição.
+                Você pode atualizar as quantidades diretamente na tabela abaixo.
             </p>
 
             <div class="alerta-lista">
@@ -114,7 +140,7 @@
             <div>
                 <span class="estoque-etiqueta">CONTROLE DE PRODUTOS</span>
                 <h2>Produtos em estoque</h2>
-                <p>Confira a disponibilidade atual dos produtos.</p>
+                <p>Atualize a quantidade disponível de cada produto.</p>
             </div>
 
             <span class="total-produtos"
@@ -149,6 +175,7 @@
                     <th>Categoria</th>
                     <th>Quantidade disponível</th>
                     <th>Situação</th>
+                    <th>Atualizar estoque</th>
                 </tr>
                 </thead>
 
@@ -156,6 +183,7 @@
 
                 <tr th:each="produto : ${produtos}">
 
+                    <!-- PRODUTO -->
                     <td>
                         <div class="produto-identificacao">
                             <span class="produto-icone">🥖</span>
@@ -166,6 +194,7 @@
                         </div>
                     </td>
 
+                    <!-- CATEGORIA -->
                     <td>
                         <span class="categoria-produto"
                               th:text="${produto.categoria != null and !#strings.isEmpty(produto.categoria) ? produto.categoria : 'Sem categoria'}">
@@ -173,6 +202,7 @@
                         </span>
                     </td>
 
+                    <!-- QUANTIDADE ATUAL -->
                     <td>
                         <strong class="quantidade-produto"
                                 th:text="${produto.quantidadeEstoque != null ? produto.quantidadeEstoque : 'Não informado'}">
@@ -185,6 +215,7 @@
                         </span>
                     </td>
 
+                    <!-- SITUAÇÃO -->
                     <td>
 
                         <span th:if="${produto.quantidadeEstoque != null and produto.quantidadeEstoque < 10}"
@@ -206,6 +237,30 @@
 
                     </td>
 
+                    <!-- ATUALIZAR ESTOQUE -->
+                    <td>
+                        <form th:action="@{/funcionario/estoque/atualizar/{id}(id=${produto.id})}"
+                              method="post"
+                              class="d-flex align-items-center gap-2">
+
+                            <input type="number"
+                                   name="quantidadeEstoque"
+                                   min="0"
+                                   step="1"
+                                   required
+                                   class="form-control"
+                                   style="max-width: 100px;"
+                                   th:value="${produto.quantidadeEstoque != null ? produto.quantidadeEstoque : 0}"
+                                   aria-label="Nova quantidade em estoque">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Salvar
+                            </button>
+
+                        </form>
+                    </td>
+
                 </tr>
 
                 </tbody>
@@ -221,10 +276,9 @@
         <span>ℹ️</span>
 
         <p>
-            Esta página é somente para consulta.
-            Caso identifique produtos com estoque baixo,
-            comunique o administrador. Somente ele pode alterar
-            as quantidades do estoque.
+            O funcionário pode atualizar as quantidades dos produtos
+            diretamente nesta página. Informe a nova quantidade e clique
+            em Salvar para registrar a alteração no estoque.
         </p>
     </div>
 

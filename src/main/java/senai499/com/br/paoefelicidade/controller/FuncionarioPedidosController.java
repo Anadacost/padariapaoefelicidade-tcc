@@ -34,6 +34,11 @@ public class FuncionarioPedidosController {
                 pedidosRepository.findAllByOrderByDataPedidoDesc()
         );
 
+        model.addAttribute(
+                "statusDisponiveis",
+                StatusPedidos.values()
+        );
+
         return "funcionario/pedidos";
     }
 
@@ -57,9 +62,10 @@ public class FuncionarioPedidosController {
 
         model.addAttribute(
                 "itensVendidos",
-                itensPedidoRepository.findByPedido_StatusNotOrderByPedido_DataPedidoDesc(
-                        StatusPedidos.CANCELADO
-                )
+                itensPedidoRepository
+                        .findByPedido_StatusNotOrderByPedido_DataPedidoDesc(
+                                StatusPedidos.CANCELADO
+                        )
         );
 
         return "funcionario/pedidos-historico";

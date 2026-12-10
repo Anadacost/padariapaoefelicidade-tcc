@@ -103,6 +103,23 @@ public class ProdutosService {
         return produtosRepository.save(produto);
     }
 
+    // ATUALIZAR SOMENTE A QUANTIDADE EM ESTOQUE
+    @Transactional
+    public ProdutosModel atualizarQuantidadeEstoque(
+            Long id, Integer quantidadeEstoque) {
+
+        if (quantidadeEstoque == null || quantidadeEstoque < 0) {
+            throw new IllegalArgumentException(
+                    "A quantidade em estoque não pode ser negativa.");
+        }
+
+        ProdutosModel produto = buscarPorId(id);
+
+        produto.setQuantidadeEstoque(quantidadeEstoque);
+
+        return produtosRepository.save(produto);
+    }
+
     // INATIVAR PRODUTO
     @Transactional
     public void inativar(Long id) {

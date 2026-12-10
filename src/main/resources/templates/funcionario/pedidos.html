@@ -31,7 +31,7 @@
 
             <p>
                 Acompanhe os pedidos realizados pelos clientes,
-                confira os produtos e consulte as informações de cada venda.
+                confira os produtos e atualize o andamento de cada pedido.
             </p>
 
             <a th:href="@{/funcionario}" class="btn-voltar-pedidos">
@@ -45,6 +45,21 @@
         </div>
 
     </section>
+
+    <!-- MENSAGEM DE SUCESSO -->
+    <div th:if="${mensagem}"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <span th:text="${mensagem}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Fechar">
+        </button>
+
+    </div>
 
     <!-- RESUMO -->
     <section class="pedidos-resumo mb-4">
@@ -69,7 +84,7 @@
             <div>
                 <span class="pedidos-subtitulo">ACOMPANHAMENTO</span>
                 <h2>Todos os pedidos</h2>
-                <p>Consulte os detalhes dos pedidos realizados na padaria.</p>
+                <p>Consulte os detalhes e atualize o andamento dos pedidos.</p>
             </div>
 
             <span class="pedidos-contador"
@@ -94,7 +109,7 @@
         </div>
 
         <!-- TABELA DE PEDIDOS -->
-        <div class="table-responsive"
+        <div class="table-responsive pedidos-tabela-wrapper"
              th:unless="${#lists.isEmpty(pedidos)}">
 
             <table class="table tabela-pedidos align-middle mb-0">
@@ -108,7 +123,8 @@
                     <th>Recebimento</th>
                     <th>Pagamento</th>
                     <th>Total</th>
-                    <th>Status</th>
+                    <th>Status atual</th>
+                    <th>Atualizar andamento</th>
                 </tr>
                 </thead>
 
@@ -229,7 +245,7 @@
                         </div>
                     </td>
 
-                    <!-- STATUS SOMENTE PARA CONSULTA -->
+                    <!-- STATUS ATUAL -->
                     <td>
 
                         <span th:if="${pedido.status != null and pedido.status.name() == 'PENDENTE'}"
@@ -275,6 +291,40 @@
 
                     </td>
 
+                    <!-- FORMULÁRIO PARA ALTERAR STATUS -->
+                    <td>
+
+                        <form th:action="@{/admin/vendas/alterar-status/{id}(id=${pedido.id})}"
+                              method="post"
+                              class="formulario-status-pedido">
+
+                            <select name="status"
+                                    class="form-select form-select-sm"
+                                    required>
+
+                                <option th:each="status : ${statusDisponiveis}"
+                                        th:value="${status}"
+                                        th:selected="${status == pedido.status}"
+                                        th:text="${status == T(senai499.com.br.paoefelicidade.model.StatusPedidos).PENDENTE ? 'Pendente' :
+                                                  status == T(senai499.com.br.paoefelicidade.model.StatusPedidos).EM_PREPARACAO ? 'Em preparação' :
+                                                  status == T(senai499.com.br.paoefelicidade.model.StatusPedidos).PRONTO ? 'Pronto' :
+                                                  status == T(senai499.com.br.paoefelicidade.model.StatusPedidos).SAIU_PARA_ENTREGA ? 'Saiu para entrega' :
+                                                  status == T(senai499.com.br.paoefelicidade.model.StatusPedidos).ENTREGUE ? 'Entregue' :
+                                                  'Cancelado'}">
+                                    Status
+                                </option>
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-primary">
+                                Salvar status
+                            </button>
+
+                        </form>
+
+                    </td>
+
                 </tr>
 
                 </tbody>
@@ -291,9 +341,8 @@
         <span>ℹ️</span>
 
         <p>
-            Esta página é destinada somente à consulta.
-            O funcionário pode acompanhar os pedidos e verificar seus detalhes,
-            mas não pode alterar o status. Essa função é exclusiva do administrador.
+            O funcionário pode consultar os pedidos e atualizar seu andamento,
+            mantendo o acompanhamento das etapas de preparação e entrega.
         </p>
 
     </div>

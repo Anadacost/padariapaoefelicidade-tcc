@@ -30,7 +30,8 @@
 
             <p>
                 Bem-vindo à sua área de controle do Pão & Felicidade!
-                Aqui você pode consultar o estoque e acompanhar os pedidos.
+                Aqui você pode gerenciar produtos e estoque,
+                acompanhar pedidos e cadastrar clientes.
             </p>
         </div>
 
@@ -45,7 +46,7 @@
 
         <div class="secao-titulo mb-4">
             <h2>Acessos principais</h2>
-            <p>Escolha o que deseja consultar.</p>
+            <p>Escolha a atividade que deseja realizar.</p>
         </div>
 
         <div class="row g-4">
@@ -77,7 +78,34 @@
 
             </div>
 
-            <!-- PEDIDOS -->
+            <!-- GERENCIAR PRODUTOS -->
+            <div class="col-md-4">
+
+                <article class="funcionario-card h-100">
+
+                    <div class="card-icon estoque-icon">
+                        🥖
+                    </div>
+
+                    <h3>Gerenciar Produtos</h3>
+
+                    <p>
+                        Consulte, cadastre e edite produtos,
+                        atualize as quantidades em estoque
+                        e controle a disponibilidade.
+                    </p>
+
+                    <a th:href="@{/produtos}"
+                       class="btn-funcionario">
+                        Gerenciar produtos
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+            <!-- CONSULTAR PEDIDOS -->
             <div class="col-md-4">
 
                 <article class="funcionario-card h-100">
@@ -104,6 +132,32 @@
 
             </div>
 
+            <!-- GERENCIAR ANDAMENTO DOS PEDIDOS -->
+            <div class="col-md-4">
+
+                <article class="funcionario-card h-100">
+
+                    <div class="card-icon pedidos-icon">
+                        📋
+                    </div>
+
+                    <h3>Andamento dos Pedidos</h3>
+
+                    <p>
+                        Acompanhe os pedidos e atualize seus status,
+                        desde a preparação até a entrega ao cliente.
+                    </p>
+
+                    <a th:href="@{/admin/vendas}"
+                       class="btn-funcionario">
+                        Gerenciar pedidos
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+            </div>
+
             <!-- HISTÓRICO DE VENDAS -->
             <div class="col-md-4">
 
@@ -123,6 +177,33 @@
                     <a th:href="@{/funcionario/pedidos/historico}"
                        class="btn-funcionario">
                         Ver histórico
+                        <span>→</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+            <!-- CADASTRAR CLIENTES -->
+            <div class="col-md-4">
+
+                <article class="funcionario-card h-100">
+
+                    <div class="card-icon historico-icon">
+                        👥
+                    </div>
+
+                    <h3>Cadastrar Clientes</h3>
+
+                    <p>
+                        Cadastre novos clientes, consulte os dados
+                        e acesse o gerenciamento dos clientes
+                        da padaria.
+                    </p>
+
+                    <a th:href="@{/admin/clientes/novo}"
+                       class="btn-funcionario">
+                        Cadastrar cliente
                         <span>→</span>
                     </a>
 
