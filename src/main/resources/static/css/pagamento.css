@@ -1,0 +1,482 @@
+
+/* ==========================================
+   PAGAMENTO - PÃO & FELICIDADE
+========================================== */
+
+.pagina-pagamento {
+    min-height: 100vh;
+    background: #f8f1e7;
+    color: #49372d;
+}
+
+.pagamento-container {
+    max-width: 1100px;
+}
+
+/* CABEÇALHO */
+
+.pagamento-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+    padding: 35px 40px;
+    color: #fffdf8;
+    background: linear-gradient(120deg, #4b2c20, #78452f);
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(75, 44, 32, .15);
+    animation: pagamentoEntrada .6s ease;
+}
+
+.pagamento-etiqueta {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #f4c56b;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pagamento-cabecalho h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+}
+
+.pagamento-cabecalho p {
+    margin: 0;
+    color: #f1dfd0;
+    font-size: .95rem;
+}
+
+.pagamento-cabecalho-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 22px;
+    font-size: 2.8rem;
+}
+
+/* ETAPAS */
+
+.pagamento-etapas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 35px;
+    padding: 20px;
+    background: #fffdf9;
+    border: 1px solid #eadbc9;
+    border-radius: 16px;
+}
+
+.pagamento-etapa {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #a18c7c;
+}
+
+.pagamento-etapa > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    background: #eee5da;
+    border-radius: 50%;
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.pagamento-etapa small {
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.pagamento-etapa.etapa-concluida {
+    color: #633f2c;
+}
+
+.pagamento-etapa.etapa-concluida > span {
+    background: #633f2c;
+    color: #fff;
+}
+
+.pagamento-etapa.etapa-atual {
+    color: #63301f;
+}
+
+.pagamento-etapa.etapa-atual > span {
+    background: #f4c56b;
+    color: #4b2c20;
+}
+
+.pagamento-etapa-linha {
+    width: 55px;
+    height: 2px;
+    background: #e8ded3;
+}
+
+.pagamento-etapa-linha.ativa {
+    background: #b47a42;
+}
+
+/* CARD */
+
+.pagamento-card {
+    padding: 32px;
+    background: #fffdf9;
+    border: 1px solid #eadbc9;
+    border-radius: 21px;
+    box-shadow: 0 9px 28px rgba(75, 44, 32, .08);
+    animation: pagamentoEntrada .7s ease;
+}
+
+.pagamento-card-titulo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.pagamento-titulo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #f6e8d5;
+    border-radius: 15px;
+    font-size: 1.6rem;
+}
+
+.pagamento-card-titulo h2 {
+    margin: 0 0 5px;
+    color: #4b2c20;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.pagamento-card-titulo p {
+    margin: 0;
+    color: #9a8879;
+    font-size: .87rem;
+}
+
+/* OPÇÕES */
+
+.pagamento-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pagamento-opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 94px;
+    padding: 17px;
+    background: #fff;
+    border: 1.5px solid #eadfd2;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: background .25s ease,
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.pagamento-opcao:hover {
+    background: #fffaf2;
+    border-color: #c18b50;
+    transform: translateY(-2px);
+}
+
+.pagamento-opcao:has(input:checked) {
+    background: #fff7e9;
+    border-color: #b77b3d;
+    box-shadow: 0 0 0 3px rgba(183, 123, 61, .12);
+}
+
+.pagamento-opcao input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.pagamento-opcao input:focus-visible + .pagamento-opcao-icone {
+    outline: 3px solid #c18b50;
+    outline-offset: 4px;
+}
+
+.pagamento-opcao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background: #f6eadb;
+    border-radius: 15px;
+    font-size: 1.7rem;
+}
+
+.pagamento-opcao-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pagamento-opcao-conteudo strong {
+    color: #503426;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.pagamento-opcao-conteudo small {
+    color: #988675;
+    font-size: .83rem;
+}
+
+.pagamento-tag {
+    width: fit-content;
+    margin-top: 3px;
+    padding: 4px 9px;
+    background: #f5e5c9;
+    border-radius: 20px;
+    color: #80552d;
+    font-size: .68rem;
+    font-weight: 800;
+}
+
+.pagamento-selecao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border: 1.5px solid #d8c9b8;
+    border-radius: 50%;
+    color: transparent;
+    font-size: .8rem;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.pagamento-opcao:has(input:checked) .pagamento-selecao {
+    background: #70462e;
+    border-color: #70462e;
+    color: #fff;
+}
+
+/* AVISO */
+
+.pagamento-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    background: #fbf1df;
+    border: 1px solid #efdfc4;
+    border-radius: 13px;
+}
+
+.pagamento-aviso span {
+    font-size: 1.15rem;
+}
+
+.pagamento-aviso p {
+    margin: 0;
+    color: #826547;
+    font-size: .83rem;
+    line-height: 1.5;
+}
+
+/* BOTÃO */
+
+.pagamento-botao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px 20px;
+    background: linear-gradient(120deg, #63301f, #8a5032);
+    border: none;
+    border-radius: 13px;
+    color: #fffdf8;
+    font-size: .97rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(99, 48, 31, .2);
+    transition: .25s ease;
+}
+
+.pagamento-botao span {
+    font-size: 1.2rem;
+    transition: transform .25s ease;
+}
+
+.pagamento-botao:hover {
+    background: linear-gradient(120deg, #78432c, #a66a3e);
+    box-shadow: 0 10px 22px rgba(99, 48, 31, .25);
+    transform: translateY(-2px);
+}
+
+.pagamento-botao:hover span {
+    transform: translateX(5px);
+}
+
+.pagamento-botao:active {
+    transform: scale(.98);
+}
+
+/* VOLTAR */
+
+.pagamento-voltar {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    color: #80563b;
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.pagamento-voltar:hover {
+    color: #b17a3d;
+    transform: translateX(-3px);
+}
+
+/* ANIMAÇÃO */
+
+@keyframes pagamentoEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .pagamento-container {
+        padding-top: 25px !important;
+    }
+
+    .pagamento-cabecalho {
+        padding: 27px 23px;
+        border-radius: 17px;
+    }
+
+    .pagamento-cabecalho h1 {
+        font-size: 1.8rem;
+    }
+
+    .pagamento-cabecalho p {
+        font-size: .85rem;
+    }
+
+    .pagamento-cabecalho-icone {
+        width: 65px;
+        height: 65px;
+        border-radius: 17px;
+        font-size: 2.1rem;
+    }
+
+    .pagamento-etapas {
+        gap: 7px;
+        padding: 15px 8px;
+    }
+
+    .pagamento-etapa {
+        gap: 5px;
+    }
+
+    .pagamento-etapa small {
+        font-size: .68rem;
+    }
+
+    .pagamento-etapa > span {
+        width: 27px;
+        height: 27px;
+        font-size: .72rem;
+    }
+
+    .pagamento-etapa-linha {
+        width: 18px;
+    }
+
+    .pagamento-card {
+        padding: 22px 17px;
+    }
+
+    .pagamento-opcao {
+        gap: 11px;
+        padding: 13px;
+    }
+
+    .pagamento-opcao-icone {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4rem;
+    }
+
+    .pagamento-opcao-conteudo strong {
+        font-size: .9rem;
+    }
+
+    .pagamento-opcao-conteudo small {
+        font-size: .75rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .pagamento-cabecalho-icone {
+        display: none;
+    }
+
+    .pagamento-etapa-linha {
+        width: 10px;
+    }
+
+    .pagamento-etapa small {
+        font-size: .62rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagamento-card,
+    .pagamento-cabecalho {
+        animation: none;
+    }
+
+    .pagamento-opcao,
+    .pagamento-botao,
+    .pagamento-voltar {
+        transition: none;
+    }
+}

@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -9,121 +8,152 @@
 
     <title>Pagamento | Pão & Felicidade</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/pagamento.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-pagamento">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main class="container py-5 pagamento-container">
 
-    <h1 class="fw-bold mb-2">Forma de pagamento</h1>
+    <section class="pagamento-cabecalho">
+        <div>
+            <span class="pagamento-etiqueta">QUASE LÁ!</span>
+            <h1>Forma de pagamento</h1>
+            <p>Escolha a opção que for mais conveniente para você.</p>
+        </div>
 
-    <p class="text-muted mb-4">
-        Escolha como deseja pagar seu pedido.
-    </p>
+        <div class="pagamento-cabecalho-icone">💳</div>
+    </section>
+
+    <section class="pagamento-etapas">
+        <div class="pagamento-etapa etapa-concluida">
+            <span>✓</span>
+            <small>Carrinho</small>
+        </div>
+
+        <div class="pagamento-etapa-linha ativa"></div>
+
+        <div class="pagamento-etapa etapa-concluida">
+            <span>✓</span>
+            <small>Recebimento</small>
+        </div>
+
+        <div class="pagamento-etapa-linha ativa"></div>
+
+        <div class="pagamento-etapa etapa-atual">
+            <span>3</span>
+            <small>Pagamento</small>
+        </div>
+    </section>
 
     <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
 
-        <div class="col-lg-7">
+            <section class="pagamento-card">
 
-            <div class="card shadow-sm">
-                <div class="card-body">
+                <div class="pagamento-card-titulo">
+                    <div class="pagamento-titulo-icone">💰</div>
 
-                    <h4 class="fw-bold mb-4">
-                        Selecione uma opção
-                    </h4>
+                    <div>
+                        <h2>Como deseja pagar?</h2>
+                        <p>Selecione uma das opções abaixo.</p>
+                    </div>
+                </div>
 
-                    <form th:action="@{/cliente/checkout/pagar}"
-                          method="post">
+                <form th:action="@{/cliente/checkout/pagar}"
+                      method="post">
 
-                        <div class="form-check border rounded p-3 mb-3">
-                            <input class="form-check-input"
-                                   type="radio"
+                    <div class="pagamento-opcoes">
+
+                        <!-- PIX -->
+                        <label class="pagamento-opcao" for="pix">
+
+                            <input type="radio"
                                    name="formaPagamento"
                                    id="pix"
                                    value="PIX"
                                    required>
 
-                            <label class="form-check-label fw-bold"
-                                   for="pix">
-                                Pix
-                            </label>
-                            <p class="text-muted mb-0">
-                                Pagamento via Pix.
-                            </p>
-                        </div>
+                            <span class="pagamento-opcao-icone">📱</span>
 
-                        <div class="form-check border rounded p-3 mb-3">
-                            <input class="form-check-input"
-                                   type="radio"
-                                   name="formaPagamento"
-                                   id="dinheiro"
-                                   value="DINHEIRO">
+                            <span class="pagamento-opcao-conteudo">
+                                <strong>Pix</strong>
+                                <small>Pagamento via Pix.</small>
+                                <span class="pagamento-tag">Prático e rápido</span>
+                            </span>
 
-                            <label class="form-check-label fw-bold"
-                                   for="dinheiro">
-                                Dinheiro
-                            </label>
-                            <p class="text-muted mb-0">
-                                Pagamento na retirada ou entrega.
-                            </p>
-                        </div>
+                            <span class="pagamento-selecao">✓</span>
 
-                        <div class="form-check border rounded p-3 mb-3">
-                            <input class="form-check-input"
-                                   type="radio"
+                        </label>
+
+                        <!-- CRÉDITO -->
+                        <label class="pagamento-opcao" for="credito">
+
+                            <input type="radio"
                                    name="formaPagamento"
                                    id="credito"
                                    value="CARTAO_CREDITO">
 
-                            <label class="form-check-label fw-bold"
-                                   for="credito">
-                                Cartão de crédito
-                            </label>
-                            <p class="text-muted mb-0">
-                                Pagamento presencial.
-                            </p>
-                        </div>
+                            <span class="pagamento-opcao-icone">💳</span>
 
-                        <div class="form-check border rounded p-3 mb-4">
-                            <input class="form-check-input"
-                                   type="radio"
+                            <span class="pagamento-opcao-conteudo">
+                                <strong>Cartão de crédito</strong>
+                                <small>Pagamento presencial.</small>
+                            </span>
+
+                            <span class="pagamento-selecao">✓</span>
+
+                        </label>
+
+                        <!-- DÉBITO -->
+                        <label class="pagamento-opcao" for="debito">
+
+                            <input type="radio"
                                    name="formaPagamento"
                                    id="debito"
                                    value="CARTAO_DEBITO">
 
-                            <label class="form-check-label fw-bold"
-                                   for="debito">
-                                Cartão de débito
-                            </label>
-                            <p class="text-muted mb-0">
-                                Pagamento presencial.
-                            </p>
-                        </div>
+                            <span class="pagamento-opcao-icone">💳</span>
 
-                        <button type="submit"
-                                class="btn btn-success w-100">
-                            Confirmar pagamento
-                        </button>
+                            <span class="pagamento-opcao-conteudo">
+                                <strong>Cartão de débito</strong>
+                                <small>Pagamento presencial.</small>
+                            </span>
 
-                        <a th:href="@{/cliente/checkout}"
-                           class="btn btn-outline-secondary w-100 mt-2">
-                            Voltar
-                        </a>
+                            <span class="pagamento-selecao">✓</span>
 
-                    </form>
+                        </label>
 
-                </div>
-            </div>
+                    </div>
+
+                    <div class="pagamento-aviso">
+                        <span>🔒</span>
+                        <p>
+                            A forma de pagamento será registrada junto ao seu pedido.
+                            Confira sua escolha antes de continuar.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="pagamento-botao">
+                        Confirmar pagamento
+                        <span>→</span>
+                    </button>
+
+                    <a th:href="@{/cliente/checkout}"
+                       class="pagamento-voltar">
+                        ← Voltar para forma de recebimento
+                    </a>
+
+                </form>
+
+            </section>
 
         </div>
-
     </div>
 
 </main>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -9,126 +10,182 @@
     <title>Detalhes do Produto | Pão e Felicidade</title>
 
     <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+
     <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/detalhes-produto.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-detalhes-produto">
 
-<!-- MENU -->
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-4">
+<main class="container py-5">
 
     <!-- CABEÇALHO -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div class="cabecalho-detalhes mb-4">
+
         <div>
-            <h2 class="fw-bold mb-1">Detalhes do Produto</h2>
-            <p class="text-muted mb-0">
-                Consulte todas as informações do produto cadastrado.
+            <span class="etiqueta-pagina">ÁREA DO FUNCIONÁRIO</span>
+
+            <h2 class="titulo-pagina">Detalhes do Produto</h2>
+
+            <p class="subtitulo-pagina">
+                Confira todas as informações deste produto cadastrado.
             </p>
         </div>
 
-        <a th:href="@{/produtos}" class="btn btn-outline-secondary">
+        <a th:href="@{/produtos}" class="btn btn-voltar">
+            <span aria-hidden="true">←</span>
             Voltar para produtos
         </a>
+
     </div>
 
-    <!-- CARD DE DETALHES -->
-    <div class="card shadow-sm border-0">
-        <div class="card-body p-4">
+    <!-- CARD PRINCIPAL -->
+    <section class="produto-card">
 
-            <div class="row g-4">
+        <div class="row g-0">
 
-                <!-- IMAGEM -->
-                <div class="col-md-4">
-                    <div class="bg-light rounded p-3 text-center">
+            <!-- IMAGEM -->
+            <div class="col-lg-5">
+
+                <div class="produto-imagem-area">
+
+                    <div class="produto-imagem">
+
                         <img th:if="${produto.imagem != null and !produto.imagem.isEmpty()}"
                              th:src="@{${produto.imagem}}"
-                             alt="Imagem do produto"
-                             class="img-fluid rounded"
-                             style="max-height: 280px; object-fit: contain;">
+                             th:alt="${produto.nome}"
+                             class="img-fluid">
 
                         <div th:if="${produto.imagem == null or produto.imagem.isEmpty()}"
-                             class="text-muted py-5">
-                            <p class="mb-0">Imagem não cadastrada</p>
+                             class="imagem-indisponivel">
+
+                            <span class="icone-imagem" aria-hidden="true">🥖</span>
+
+                            <p>Imagem não cadastrada</p>
+
                         </div>
+
                     </div>
+
+                    <div class="imagem-legenda">
+                        <span>Produto cadastrado</span>
+                        <span>•</span>
+                        <span>Pão & Felicidade</span>
+                    </div>
+
                 </div>
 
-                <!-- INFORMAÇÕES -->
-                <div class="col-md-8">
+            </div>
 
-                    <h3 class="fw-bold mb-3" th:text="${produto.nome}">
-                        Nome do produto
-                    </h3>
+            <!-- INFORMAÇÕES -->
+            <div class="col-lg-7">
 
-                    <p class="text-muted">
-                        <strong>Descrição:</strong>
-                        <span th:text="${produto.descricao != null and !produto.descricao.isEmpty()
+                <div class="produto-informacoes">
+
+                    <div class="produto-topo">
+
+                        <div>
+                            <span class="categoria-label">PRODUTO</span>
+
+                            <h1 class="produto-nome"
+                                th:text="${produto.nome}">
+                                Nome do produto
+                            </h1>
+                        </div>
+
+                        <span th:if="${produto.ativo}"
+                              class="status-produto status-ativo">
+                            ● Ativo
+                        </span>
+
+                        <span th:unless="${produto.ativo}"
+                              class="status-produto status-inativo">
+                            ● Inativo
+                        </span>
+
+                    </div>
+
+                    <!-- PREÇO -->
+                    <div class="preco-destaque">
+
+                        <span class="preco-label">Preço de venda</span>
+
+                        <strong th:text="${#numbers.formatCurrency(produto.preco)}">
+                            R$ 0,00
+                        </strong>
+
+                    </div>
+
+                    <!-- DESCRIÇÃO -->
+                    <div class="descricao-produto">
+
+                        <h5>Descrição</h5>
+
+                        <p th:text="${produto.descricao != null and !produto.descricao.isEmpty()
                                 ? produto.descricao : 'Nenhuma descrição informada.'}">
-                            </span>
-                    </p>
+                            Descrição do produto.
+                        </p>
 
-                    <hr>
+                    </div>
 
-                    <div class="row g-3">
+                    <div class="linha-divisoria"></div>
 
-                        <div class="col-sm-6">
-                            <small class="text-muted">Categoria</small>
-                            <p class="fw-semibold mb-0"
-                               th:text="${produto.categoria}"></p>
+                    <!-- INFORMAÇÕES EM CARDS -->
+                    <div class="informacoes-grid">
+
+                        <div class="informacao-item">
+                            <span class="informacao-icone">🏷️</span>
+
+                            <div>
+                                <small>Categoria</small>
+                                <strong th:text="${produto.categoria != null
+                                        ? produto.categoria : 'Não informada'}">
+                                    Categoria
+                                </strong>
+                            </div>
                         </div>
 
-                        <div class="col-sm-6">
-                            <small class="text-muted">Preço</small>
-                            <p class="fw-semibold text-success mb-0"
-                               th:text="${#numbers.formatCurrency(produto.preco)}"></p>
+                        <div class="informacao-item">
+                            <span class="informacao-icone">📦</span>
+
+                            <div>
+                                <small>Estoque</small>
+                                <strong th:text="${produto.quantidadeEstoque}">
+                                    0
+                                </strong>
+                            </div>
                         </div>
 
-                        <div class="col-sm-6">
-                            <small class="text-muted">Quantidade em estoque</small>
-                            <p class="fw-semibold mb-0"
-                               th:text="${produto.quantidadeEstoque}"></p>
-                        </div>
+                        <div class="informacao-item informacao-data">
+                            <span class="informacao-icone">📅</span>
 
-                        <div class="col-sm-6">
-                            <small class="text-muted">Situação</small>
-                            <p class="mb-0">
-                                    <span th:if="${produto.ativo}"
-                                          class="badge bg-success">
-                                        Ativo
-                                    </span>
-
-                                <span th:unless="${produto.ativo}"
-                                      class="badge bg-danger">
-                                        Inativo
-                                    </span>
-                            </p>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <small class="text-muted">Data de cadastro</small>
-                            <p class="fw-semibold mb-0"
-                               th:text="${produto.dataCadastro != null
-                                       ? #temporals.format(produto.dataCadastro, 'dd/MM/yyyy HH:mm')
-                                       : 'Não informada'}"></p>
+                            <div>
+                                <small>Data de cadastro</small>
+                                <strong th:text="${produto.dataCadastro != null
+                                    ? #temporals.format(produto.dataCadastro, 'dd/MM/yyyy HH:mm')
+                                    : 'Não informada'}">
+                                    Data
+                                </strong>
+                            </div>
                         </div>
 
                     </div>
 
-                    <hr>
+                    <div class="linha-divisoria"></div>
 
                     <!-- AÇÕES -->
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="acoes-produto">
 
                         <a th:href="@{/produtos/editar/{id}(id=${produto.id})}"
-                           class="btn btn-primary">
-                            Editar produto
+                           class="btn btn-editar-produto">
+                            ✏️ Editar produto
                         </a>
 
                         <a th:href="@{/produtos}"
-                           class="btn btn-outline-secondary">
+                           class="btn btn-listagem-produtos">
                             Voltar à listagem
                         </a>
 
@@ -139,11 +196,19 @@
             </div>
 
         </div>
+
+    </section>
+
+    <!-- RODAPÉ INFORMATIVO -->
+    <div class="aviso-detalhes">
+        <span>💡</span>
+        <p>
+            Consulte as informações do produto antes de realizar qualquer alteração.
+        </p>
     </div>
 
 </main>
 
-<!-- FOOTER -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/bootstrap/bootstrap.bundle.min.js}"></script>

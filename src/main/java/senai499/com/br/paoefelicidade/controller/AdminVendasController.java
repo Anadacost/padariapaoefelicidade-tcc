@@ -1,5 +1,5 @@
 
-        package senai499.com.br.paoefelicidade.controller;
+package senai499.com.br.paoefelicidade.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -85,13 +85,18 @@ public class AdminVendasController {
 
     // =========================================
     // ALTERAR STATUS DO PEDIDO
-    // Disponível na página geral de vendas
+    // Disponível para ADMIN e FUNCIONÁRIO
     // =========================================
     @PostMapping("/alterar-status/{id}")
     public String alterarStatus(
             @PathVariable Long id,
             @RequestParam StatusPedidos status,
+            @RequestParam(required = false) String origem,
             RedirectAttributes redirectAttributes) {
+
+        String destino = "funcionario".equals(origem)
+                ? "redirect:/funcionario/pedidos"
+                : "redirect:/admin/vendas";
 
         return pedidosRepository.findById(id).map(pedido -> {
 
@@ -103,7 +108,7 @@ public class AdminVendasController {
                     "Status do pedido atualizado com sucesso!"
             );
 
-            return "redirect:/admin/vendas";
+            return destino;
 
         }).orElseGet(() -> {
 
@@ -112,7 +117,7 @@ public class AdminVendasController {
                     "Pedido não encontrado."
             );
 
-            return "redirect:/admin/vendas";
+            return destino;
         });
     }
 }

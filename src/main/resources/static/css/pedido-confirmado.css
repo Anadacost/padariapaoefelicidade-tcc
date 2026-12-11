@@ -1,0 +1,309 @@
+
+/* ==========================================
+   PEDIDO CONFIRMADO - PÃO & FELICIDADE
+========================================== */
+
+.pagina-pedido-confirmado {
+    min-height: 100vh;
+    background:
+            radial-gradient(circle at top left, #f1dfc8 0, transparent 35%),
+            #f8f1e7;
+    color: #49372d;
+}
+
+.confirmacao-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 650px;
+}
+
+/* CARD PRINCIPAL */
+
+.confirmacao-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 48px 45px;
+    background: #fffdf9;
+    border: 1px solid #eadbc9;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(75, 44, 32, .10);
+    text-align: center;
+    animation: confirmacaoEntrada .7s ease;
+}
+
+/* ÍCONE */
+
+.confirmacao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 24px;
+    background: #f5e7d2;
+    border: 7px solid #fbf3e8;
+    border-radius: 50%;
+    animation: confirmacaoPulso 1.5s ease;
+}
+
+.confirmacao-icone span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 67px;
+    height: 67px;
+    background: linear-gradient(135deg, #8b5b35, #b17a45);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+/* TÍTULOS */
+
+.confirmacao-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #a67542;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.confirmacao-card h1 {
+    margin-bottom: 12px;
+    color: #4b2c20;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    font-weight: 900;
+}
+
+.confirmacao-mensagem {
+    margin-bottom: 10px;
+    color: #694b38;
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+.confirmacao-obrigado {
+    max-width: 440px;
+    margin: 0 auto;
+    color: #998575;
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+/* NÚMERO DO PEDIDO */
+
+.confirmacao-numero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding: 23px;
+    background: #f8efe2;
+    border: 1px dashed #c59b6b;
+    border-radius: 17px;
+}
+
+.confirmacao-numero span {
+    color: #98734f;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.confirmacao-numero strong {
+    color: #63301f;
+    font-size: 2.2rem;
+    font-weight: 900;
+}
+
+.confirmacao-numero small {
+    color: #9a8878;
+    font-size: .8rem;
+}
+
+/* AVISO */
+
+.confirmacao-aviso {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 24px;
+    padding: 17px;
+    background: #fcf6eb;
+    border: 1px solid #eee0c9;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.confirmacao-aviso span {
+    font-size: 1.7rem;
+}
+
+.confirmacao-aviso p {
+    margin: 0;
+    color: #826b54;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+/* BOTÕES */
+
+.confirmacao-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.confirmacao-botao-principal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    background: linear-gradient(120deg, #63301f, #8a5032);
+    border-radius: 13px;
+    color: #fffdf8;
+    font-size: .95rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 7px 16px rgba(99, 48, 31, .2);
+    transition: .25s ease;
+}
+
+.confirmacao-botao-principal span {
+    font-size: 1.2rem;
+    transition: transform .25s ease;
+}
+
+.confirmacao-botao-principal:hover {
+    background: linear-gradient(120deg, #78432c, #a66a3e);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(99, 48, 31, .25);
+}
+
+.confirmacao-botao-principal:hover span {
+    transform: translateX(5px);
+}
+
+.confirmacao-botao-secundario {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    background: #fff;
+    border: 1px solid #d9c5ad;
+    border-radius: 13px;
+    color: #704a31;
+    font-size: .9rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.confirmacao-botao-secundario:hover {
+    background: #f8eee1;
+    border-color: #b98a58;
+    color: #63301f;
+    transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+
+.confirmacao-rodape {
+    margin-top: 27px;
+    padding-top: 20px;
+    border-top: 1px solid #eee5da;
+    color: #aa9079;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes confirmacaoEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes confirmacaoPulso {
+    0% {
+        transform: scale(.7);
+        opacity: .5;
+    }
+
+    70% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 576px) {
+    .confirmacao-container {
+        min-height: auto;
+        padding-top: 25px !important;
+        padding-bottom: 35px !important;
+    }
+
+    .confirmacao-card {
+        padding: 35px 20px;
+        border-radius: 19px;
+    }
+
+    .confirmacao-icone {
+        width: 85px;
+        height: 85px;
+    }
+
+    .confirmacao-icone span {
+        width: 57px;
+        height: 57px;
+        font-size: 2.2rem;
+    }
+
+    .confirmacao-card h1 {
+        font-size: 2rem;
+    }
+
+    .confirmacao-mensagem {
+        font-size: 1rem;
+    }
+
+    .confirmacao-obrigado {
+        font-size: .87rem;
+    }
+
+    .confirmacao-numero strong {
+        font-size: 1.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirmacao-card,
+    .confirmacao-icone {
+        animation: none;
+    }
+
+    .confirmacao-botao-principal,
+    .confirmacao-botao-secundario {
+        transition: none;
+    }
+}

@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -22,245 +21,202 @@
 <main class="container py-5 funcionario-pedidos-page">
 
     <!-- CABEÇALHO -->
-    <section class="pedidos-header mb-4">
+    <section class="pendentes-cabecalho">
 
-        <div class="pedidos-header-conteudo">
+        <div>
+            <span class="pendentes-eyebrow">ÁREA DO FUNCIONÁRIO</span>
 
-            <span class="pedidos-etiqueta">ÁREA DO FUNCIONÁRIO</span>
-
-            <h1>Pedidos Pendentes</h1>
+            <h1>Pedidos pendentes</h1>
 
             <p>
                 Acompanhe os pedidos que aguardam atendimento
-                e confira os produtos solicitados pelos clientes.
+                e confira os detalhes de cada solicitação.
             </p>
 
-            <a th:href="@{/funcionario}" class="btn-voltar-pedidos">
+            <a th:href="@{/funcionario}" class="pendentes-voltar">
                 <span>←</span> Voltar ao painel
             </a>
-
         </div>
 
-        <div class="pedidos-header-icone">
-            📋
-        </div>
-
-    </section>
-
-    <!-- INDICADOR -->
-    <section class="pedidos-resumo mb-4">
-
-        <div class="resumo-icone">
-            ⏳
-        </div>
-
-        <div>
-            <span>Total de pedidos pendentes</span>
+        <div class="pendentes-indicador">
+            <span class="pendentes-indicador-legenda">AGUARDANDO ATENDIMENTO</span>
             <strong th:text="${#lists.size(pedidos)}">0</strong>
+            <span class="pendentes-indicador-descricao">pedidos pendentes</span>
         </div>
 
     </section>
 
-    <!-- LISTAGEM -->
-    <section class="pedidos-conteudo">
+    <!-- TÍTULO DA LISTAGEM -->
+    <section class="pendentes-listagem">
 
-        <div class="pedidos-titulo">
-
+        <div class="pendentes-listagem-topo">
             <div>
-                <span class="pedidos-subtitulo">ACOMPANHAMENTO</span>
-                <h2>Pedidos aguardando atendimento</h2>
-
-                <p>
-                    Consulte os detalhes dos pedidos que ainda não foram atendidos.
-                </p>
+                <span class="pendentes-eyebrow">ACOMPANHAMENTO</span>
+                <h2>Fila de atendimento</h2>
+                <p>Confira as informações dos pedidos recebidos.</p>
             </div>
 
-            <span class="pedidos-contador"
+            <span class="pendentes-contador"
                   th:text="${#lists.size(pedidos)} + ' pedido(s)'">
                 0 pedido(s)
             </span>
-
         </div>
 
         <!-- ESTADO VAZIO -->
         <div th:if="${#lists.isEmpty(pedidos)}"
-             class="pedidos-vazio">
+             class="pendentes-vazio">
 
-            <div class="pedidos-vazio-icone">🎉</div>
+            <div class="pendentes-vazio-icone">✓</div>
 
-            <h3>Nenhum pedido pendente</h3>
+            <h3>Tudo em dia!</h3>
 
             <p>
-                Não existem pedidos aguardando atendimento no momento.
+                Não existem pedidos aguardando atendimento neste momento.
             </p>
+
+            <a th:href="@{/funcionario/pedidos}"
+               class="pendentes-botao-link">
+                Consultar todos os pedidos
+            </a>
 
         </div>
 
-        <!-- TABELA -->
-        <div class="table-responsive pedidos-tabela-wrapper"
+        <!-- LISTA DE CARDS -->
+        <div class="pendentes-grid"
              th:unless="${#lists.isEmpty(pedidos)}">
 
-            <table class="table tabela-pedidos align-middle mb-0">
+            <article class="pendente-card" th:each="pedido : ${pedidos}">
 
-                <thead>
-                <tr>
-                    <th>Número</th>
-                    <th>Cliente</th>
-                    <th>Data do pedido</th>
-                    <th>Produtos escolhidos</th>
-                    <th>Recebimento</th>
-                    <th>Pagamento</th>
-                    <th>Total do pedido</th>
-                    <th>Status</th>
-                </tr>
-                </thead>
+                <!-- IDENTIFICAÇÃO -->
+                <header class="pendente-card-header">
 
-                <tbody>
+                    <div>
+                        <span class="pendente-legenda">NÚMERO DO PEDIDO</span>
+                        <h3 th:text="${'#' + pedido.id}">#1</h3>
+                    </div>
 
-                <tr th:each="pedido : ${pedidos}">
+                    <span class="pendente-status">
+                        <span></span>
+                        Pendente
+                    </span>
 
-                    <!-- NÚMERO -->
-                    <td>
-                        <span class="pedido-numero"
-                              th:text="${'#' + pedido.id}">
-                            #1
-                        </span>
-                    </td>
+                </header>
 
-                    <!-- CLIENTE -->
-                    <td>
-                        <div class="cliente-identificacao">
+                <!-- CLIENTE E DATA -->
+                <div class="pendente-dados-principais">
 
-                            <span class="cliente-icone">👤</span>
-
+                    <div class="pendente-dado">
+                        <span class="pendente-dado-icone">♙</span>
+                        <div>
+                            <small>Cliente</small>
                             <strong th:text="${pedido.cliente != null ? pedido.cliente.nome : 'Cliente não informado'}">
                                 Cliente
                             </strong>
-
                         </div>
-                    </td>
+                    </div>
 
-                    <!-- DATA -->
-                    <td class="data-pedido">
+                    <div class="pendente-dado">
+                        <span class="pendente-dado-icone">▦</span>
+                        <div>
+                            <small>Data do pedido</small>
+                            <strong th:text="${pedido.dataPedido != null ? #temporals.format(pedido.dataPedido, 'dd/MM/yyyy HH:mm') : 'Não informada'}">
+                                03/12/2026 10:30
+                            </strong>
+                        </div>
+                    </div>
 
-                        <span th:text="${pedido.dataPedido != null ? #temporals.format(pedido.dataPedido, 'dd/MM/yyyy') : 'Não informada'}">
-                            03/12/2026
-                        </span>
+                </div>
 
-                        <small th:if="${pedido.dataPedido != null}"
-                               th:text="${#temporals.format(pedido.dataPedido, 'HH:mm')}">
-                            10:30
-                        </small>
+                <div class="pendente-separador"></div>
 
-                    </td>
+                <!-- PRODUTOS -->
+                <section class="pendente-produtos">
 
-                    <!-- PRODUTOS -->
-                    <td class="coluna-produtos">
+                    <h4>Produtos do pedido</h4>
 
-                        <div th:if="${pedido.itens != null and !pedido.itens.isEmpty()}"
-                             class="lista-produtos-pedido">
+                    <div th:if="${pedido.itens != null and !pedido.itens.isEmpty()}"
+                         class="pendente-produtos-lista">
 
-                            <div th:each="item : ${pedido.itens}"
-                                 class="produto-pedido">
+                        <div class="pendente-produto" th:each="item : ${pedido.itens}">
 
-                                <div class="produto-pedido-nome">
+                            <div class="pendente-produto-nome">
+                                <strong th:text="${item.produto != null ? item.produto.nome : 'Produto não encontrado'}">
+                                    Produto
+                                </strong>
 
-                                    <span>🥖</span>
+                                <small>
+                                    Quantidade:
+                                    <strong th:text="${item.quantidade}">1</strong>
+                                </small>
+                            </div>
 
-                                    <strong th:text="${item.produto != null ? item.produto.nome : 'Produto não encontrado'}">
-                                        Produto
-                                    </strong>
-
-                                </div>
-
-                                <div class="produto-pedido-detalhes">
-
-                                    <span>
-                                        Quantidade:
-                                        <strong th:text="${item.quantidade}">1</strong>
-                                    </span>
-
-                                    <span>
-                                        Unitário: R$
-                                        <strong th:text="${item.precoUnitario != null ? #numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA') : '0,00'}">
-                                            0,00
-                                        </strong>
-                                    </span>
-
-                                </div>
-
+                            <div class="pendente-produto-valor">
+                                R$
+                                <span th:text="${item.precoUnitario != null ? #numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA') : '0,00'}">
+                                    0,00
+                                </span>
                             </div>
 
                         </div>
 
-                        <span th:if="${pedido.itens == null or pedido.itens.isEmpty()}"
-                              class="produto-nao-encontrado">
-                            Nenhum produto encontrado.
-                        </span>
+                    </div>
 
-                    </td>
+                    <p th:if="${pedido.itens == null or pedido.itens.isEmpty()}"
+                       class="pendente-sem-produtos">
+                        Nenhum produto encontrado.
+                    </p>
 
-                    <!-- RECEBIMENTO -->
-                    <td>
-                        <span class="informacao-pedido"
-                              th:text="${pedido.tipoRecebimento != null ? pedido.tipoRecebimento : 'Não informado'}">
+                </section>
+
+                <div class="pendente-separador"></div>
+
+                <!-- INFORMAÇÕES DO PEDIDO -->
+                <div class="pendente-informacoes">
+
+                    <div>
+                        <small>Recebimento</small>
+                        <strong th:text="${pedido.tipoRecebimento != null ? pedido.tipoRecebimento : 'Não informado'}">
                             BALCAO
-                        </span>
-                    </td>
+                        </strong>
+                    </div>
 
-                    <!-- PAGAMENTO -->
-                    <td>
-                        <span class="informacao-pedido"
-                              th:text="${pedido.formaPagamento != null ? pedido.formaPagamento : 'Não informado'}">
+                    <div>
+                        <small>Pagamento</small>
+                        <strong th:text="${pedido.formaPagamento != null ? pedido.formaPagamento : 'Não informado'}">
                             PIX
+                        </strong>
+                    </div>
+
+                </div>
+
+                <!-- TOTAL -->
+                <footer class="pendente-card-footer">
+
+                    <span>Total do pedido</span>
+
+                    <strong>
+                        R$
+                        <span th:text="${pedido.valorTotal != null ? #numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA') : '0,00'}">
+                            0,00
                         </span>
-                    </td>
+                    </strong>
 
-                    <!-- TOTAL -->
-                    <td>
-                        <div class="total-pedido">
+                </footer>
 
-                            <small>Total</small>
-
-                            <strong>
-                                R$
-                                <span th:text="${pedido.valorTotal != null ? #numbers.formatDecimal(pedido.valorTotal, 1, 'POINT', 2, 'COMMA') : '0,00'}">
-                                    0,00
-                                </span>
-                            </strong>
-
-                        </div>
-                    </td>
-
-                    <!-- STATUS -->
-                    <td>
-                        <span class="status-pedido status-pendente">
-                            <span class="status-ponto"></span>
-                            Pendente
-                        </span>
-                    </td>
-
-                </tr>
-
-                </tbody>
-
-            </table>
+            </article>
 
         </div>
 
     </section>
 
     <!-- AVISO -->
-    <div class="pedidos-aviso">
-
-        <span>ℹ️</span>
-
+    <div class="pendentes-aviso">
+        <span>i</span>
         <p>
             Esta página apresenta somente os pedidos com status pendente.
             Para consultar todos os pedidos e acompanhar as demais etapas,
             acesse a opção de consultar pedidos no painel do funcionário.
         </p>
-
     </div>
 
 </main>

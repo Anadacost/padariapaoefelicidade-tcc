@@ -25,7 +25,7 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
 
-                        // PÁGINAS PÚBLICAS
+                        // ARQUIVOS ESTÁTICOS E PÁGINAS PÚBLICAS
                         .requestMatchers(
                                 "/", "/index", "/login", "/cadastro",
                                 "/cliente/cadastro", "/acesso-negado",
@@ -55,7 +55,7 @@ public class SecurityConfig {
                                 "/admin/produtos", "/admin/produtos/**"
                         ).hasRole("ADMIN")
 
-                        // CONSULTAR E ABRIR TELAS DE PRODUTOS
+                        // PRODUTOS: CONSULTA E TELAS
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/produtos",
@@ -64,8 +64,7 @@ public class SecurityConfig {
                                 "/produtos/editar/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // CADASTRAR, EDITAR, ATIVAR E INATIVAR PRODUTOS
-                        // INCLUI ALTERAÇÃO DA QUANTIDADE EM ESTOQUE
+                        // PRODUTOS: CADASTRO E EDIÇÃO
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/produtos/salvar",
@@ -74,12 +73,14 @@ public class SecurityConfig {
                                 "/produtos/inativar/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // OUTRAS OPERAÇÕES DE PRODUTOS
+                        // DEMAIS ROTAS DE PRODUTOS
+                        // INCLUI OPERAÇÕES DE ESTOQUE
                         .requestMatchers(
-                                "/produtos", "/produtos/**"
-                        ).hasRole("ADMIN")
+                                "/produtos",
+                                "/produtos/**"
+                        ).hasAnyRole("ADMIN", "FUNCIONARIO")
 
-                        // GERENCIAMENTO DE PRODUTOS DO FUNCIONÁRIO
+                        // PRODUTOS DO FUNCIONÁRIO
                         .requestMatchers(
                                 "/funcionario/produtos",
                                 "/funcionario/produtos/**"
@@ -106,7 +107,7 @@ public class SecurityConfig {
                                 "/perfil", "/perfil/**"
                         ).hasAnyRole("ADMIN", "FUNCIONARIO", "CLIENTE")
 
-                        // GERENCIAMENTO E CADASTRO DE CLIENTES
+                        // GERENCIAMENTO DE CLIENTES
                         .requestMatchers(
                                 "/admin/clientes",
                                 "/admin/clientes/**"

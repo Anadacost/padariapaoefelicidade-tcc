@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -9,140 +8,226 @@
 
     <title>Finalizar compra | Pão & Felicidade</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/finalizar-compra.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-finalizar-compra">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main class="container py-5 checkout-container">
 
-    <div class="mb-4">
-        <h1 class="fw-bold">Finalizar compra</h1>
+    <!-- CABEÇALHO -->
+    <section class="checkout-cabecalho mb-5">
+        <div>
+            <span class="checkout-etiqueta">SUA COMPRA</span>
+            <h1>Finalizar compra</h1>
+            <p>Estamos quase lá! Confira seu pedido e escolha como deseja recebê-lo.</p>
+        </div>
 
-        <p class="text-muted">
-            Confira seu pedido e escolha como deseja receber.
-        </p>
-    </div>
+        <div class="checkout-icone">🥖</div>
+    </section>
 
-    <div class="row g-4">
+    <!-- ETAPAS -->
+    <section class="checkout-etapas mb-5">
+        <div class="etapa etapa-concluida">
+            <span class="etapa-numero">✓</span>
+            <span>Carrinho</span>
+        </div>
+
+        <div class="etapa-linha etapa-linha-ativa"></div>
+
+        <div class="etapa etapa-atual">
+            <span class="etapa-numero">2</span>
+            <span>Recebimento</span>
+        </div>
+
+        <div class="etapa-linha"></div>
+
+        <div class="etapa">
+            <span class="etapa-numero">3</span>
+            <span>Pagamento</span>
+        </div>
+    </section>
+
+    <div class="row g-4 align-items-start">
 
         <!-- RESUMO DOS PRODUTOS -->
         <div class="col-lg-7">
 
-            <div class="card shadow-sm">
-                <div class="card-body">
+            <section class="checkout-card resumo-card">
 
-                    <h4 class="fw-bold mb-4">
-                        Resumo do pedido
-                    </h4>
+                <div class="checkout-card-titulo">
+                    <div class="titulo-icone">🛍️</div>
 
-                    <!-- Cada produto do carrinho -->
+                    <div>
+                        <h2>Resumo do pedido</h2>
+                        <p>Confira os produtos escolhidos.</p>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(carrinho.itens)}"
+                     class="checkout-vazio">
+                    <span>🛒</span>
+                    <h3>Seu carrinho está vazio</h3>
+                    <p>Adicione produtos para continuar sua compra.</p>
+                    <a th:href="@{/cardapio}" class="checkout-botao-secundario">
+                        Ver cardápio
+                    </a>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(carrinho.itens)}">
+
                     <div th:each="item : ${carrinho.itens}"
-                         class="d-flex justify-content-between align-items-center border-bottom py-3">
+                         class="produto-checkout">
 
-                        <div>
-                            <h6 class="fw-bold mb-1"
-                                th:text="${item.produto.nome}">
-                            </h6>
+                        <div class="produto-checkout-icone">🥐</div>
 
-                            <small class="text-muted">
+                        <div class="produto-checkout-info">
+                            <h3 th:text="${item.produto.nome}">Produto</h3>
+
+                            <span>
                                 Quantidade:
-                                <span th:text="${item.quantidade}"></span>
-                            </small>
+                                <strong th:text="${item.quantidade}">1</strong>
+                            </span>
 
-                            <p class="text-muted mb-0">
-                                Preço unitário:
+                            <small>
+                                Unitário: R$
+                                <span th:text="${#numbers.formatDecimal(item.produto.preco, 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                            </small>
+                        </div>
+
+                        <div class="produto-checkout-preco">
+                            <span>Subtotal</span>
+                            <strong>
                                 R$
-                                <span th:text="${#numbers.formatDecimal(item.produto.preco, 1, 'POINT', 2, 'COMMA')}"></span>
-                            </p>
+                                <span th:text="${#numbers.formatDecimal(subtotais.get(item.id), 1, 'POINT', 2, 'COMMA')}">0,00</span>
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="resumo-total">
+                        <div>
+                            <span>Total do pedido</span>
+                            <small>Valor dos produtos</small>
                         </div>
 
                         <strong>
                             R$
-                            <span th:text="${#numbers.formatDecimal(subtotais.get(item.id), 1, 'POINT', 2, 'COMMA')}"></span>
+                            <span th:text="${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}">0,00</span>
                         </strong>
-
-                    </div>
-
-                    <!-- Total geral do pedido -->
-                    <div class="d-flex justify-content-between mt-4">
-
-                        <h5 class="fw-bold">Total:</h5>
-
-                        <h5 class="fw-bold text-success">
-                            R$
-                            <span th:text="${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}"></span>
-                        </h5>
-
                     </div>
 
                     <a th:href="@{/cliente/carrinho}"
-                       class="btn btn-outline-secondary mt-3">
-                        Voltar ao carrinho
+                       class="checkout-voltar">
+                        <span>←</span> Voltar ao carrinho
                     </a>
 
                 </div>
-            </div>
+
+            </section>
 
         </div>
 
         <!-- FORMA DE RECEBIMENTO -->
         <div class="col-lg-5">
 
-            <div class="card shadow-sm">
-                <div class="card-body">
+            <section class="checkout-card recebimento-card">
 
-                    <h4 class="fw-bold mb-4">
-                        Forma de recebimento
-                    </h4>
+                <div class="checkout-card-titulo">
+                    <div class="titulo-icone">📦</div>
 
-                    <form th:action="@{/cliente/checkout/confirmar}"
-                          method="post">
-
-                        <div class="mb-3">
-
-                            <label for="tipoRecebimento"
-                                   class="form-label">
-                                Como deseja receber?
-                            </label>
-
-                            <select id="tipoRecebimento"
-                                    name="tipoRecebimento"
-                                    class="form-select"
-                                    required>
-
-                                <option value="">
-                                    Selecione uma opção
-                                </option>
-
-                                <option th:each="tipo : ${tiposRecebimento}"
-                                        th:value="${tipo}"
-                                        th:text="${tipo.name() == 'RETIRADA' ? 'Retirada' : (tipo.name() == 'BALCAO' ? 'Consumo no balcão' : 'Entrega')}">
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="alert alert-info">
-                            Na próxima etapa você poderá escolher a forma de pagamento.
-                        </div>
-
-                        <button type="submit"
-                                class="btn btn-success w-100">
-                            Continuar para pagamento
-                        </button>
-
-                    </form>
-
+                    <div>
+                        <h2>Forma de recebimento</h2>
+                        <p>Como você prefere receber seu pedido?</p>
+                    </div>
                 </div>
-            </div>
+
+                <form th:action="@{/cliente/checkout/confirmar}"
+                      method="post">
+
+                    <label for="tipoRecebimento" class="checkout-label">
+                        Escolha uma opção
+                    </label>
+
+                    <div class="recebimento-opcoes">
+
+                        <label class="recebimento-opcao" for="retirada">
+                            <input type="radio"
+                                   id="retirada"
+                                   name="tipoRecebimento"
+                                   value="RETIRADA"
+                                   required>
+
+                            <span class="opcao-icone">🏠</span>
+
+                            <span class="opcao-texto">
+                                <strong>Retirada</strong>
+                                <small>Retire seu pedido na padaria.</small>
+                            </span>
+
+                            <span class="opcao-check">✓</span>
+                        </label>
+
+                        <label class="recebimento-opcao" for="balcao">
+                            <input type="radio"
+                                   id="balcao"
+                                   name="tipoRecebimento"
+                                   value="BALCAO"
+                                   required>
+
+                            <span class="opcao-icone">☕</span>
+
+                            <span class="opcao-texto">
+                                <strong>Consumo no balcão</strong>
+                                <small>Desfrute seu pedido na padaria.</small>
+                            </span>
+
+                            <span class="opcao-check">✓</span>
+                        </label>
+
+                        <label class="recebimento-opcao" for="entrega">
+                            <input type="radio"
+                                   id="entrega"
+                                   name="tipoRecebimento"
+                                   value="ENTREGA"
+                                   required>
+
+                            <span class="opcao-icone">🛵</span>
+
+                            <span class="opcao-texto">
+                                <strong>Entrega</strong>
+                                <small>Receba seu pedido no endereço informado.</small>
+                            </span>
+
+                            <span class="opcao-check">✓</span>
+                        </label>
+
+                    </div>
+
+                    <div class="checkout-informacao">
+                        <span>💳</span>
+                        <p>
+                            Na próxima etapa você poderá escolher a forma de pagamento.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="checkout-botao">
+                        Continuar para pagamento
+                        <span>→</span>
+                    </button>
+
+                    <p class="checkout-seguranca">
+                        🔒 Seus dados e informações do pedido são tratados com segurança.
+                    </p>
+
+                </form>
+
+            </section>
 
         </div>
 

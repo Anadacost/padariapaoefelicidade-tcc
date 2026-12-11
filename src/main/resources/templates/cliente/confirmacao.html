@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -9,49 +8,78 @@
 
     <title>Pedido confirmado | Pão & Felicidade</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/bootstrap/bootstrap.min.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.png}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/pedido-confirmado.css}">
 </head>
 
-<body class="bg-light">
+<body class="pagina-pedido-confirmado">
 
 <div th:replace="~{fragments/menu :: menu}"></div>
 
-<main class="container py-5">
+<main class="container py-5 confirmacao-container">
 
-    <div class="card shadow-sm text-center mx-auto"
-         style="max-width: 600px;">
+    <section class="confirmacao-card">
 
-        <div class="card-body py-5">
+        <!-- ÍCONE DE SUCESSO -->
+        <div class="confirmacao-icone">
+            <span>✓</span>
+        </div>
 
-            <h1 class="text-success fw-bold mb-3">
-                Pedido confirmado!
-            </h1>
+        <span class="confirmacao-etiqueta">COMPRA REALIZADA</span>
 
-            <p class="lead">
-                Sua compra foi registrada com sucesso.
+        <h1>Pedido confirmado!</h1>
+
+        <p class="confirmacao-mensagem">
+            Sua compra foi registrada com sucesso.
+        </p>
+
+        <p class="confirmacao-obrigado">
+            Obrigado por escolher a <strong>Pão & Felicidade</strong>!
+            Preparamos tudo com muito carinho para você.
+        </p>
+
+        <!-- NÚMERO DO PEDIDO -->
+        <div class="confirmacao-numero" th:if="${pedidoId != null}">
+
+            <span>NÚMERO DO PEDIDO</span>
+
+            <strong th:text="${pedidoId}">000</strong>
+
+            <small>Guarde esse número para consultar seu pedido.</small>
+
+        </div>
+
+        <!-- INFORMAÇÃO -->
+        <div class="confirmacao-aviso">
+            <span>🥖</span>
+
+            <p>
+                Seu pedido já foi registrado em nosso sistema.
+                Acompanhe o andamento pelo histórico de pedidos.
             </p>
+        </div>
 
-            <p class="text-muted">
-                Obrigado por escolher a Pão & Felicidade!
-            </p>
+        <!-- AÇÕES -->
+        <div class="confirmacao-acoes">
 
-            <p th:if="${pedidoId != null}">
-                Número do pedido:
-                <strong th:text="${pedidoId}"></strong>
-            </p>
-
-            <a th:href="@{/cardapio}"
-               class="btn btn-primary mt-3">
+            <a th:href="@{/cardapio}" class="confirmacao-botao-principal">
                 Voltar ao cardápio
+                <span>→</span>
+            </a>
+
+            <a th:href="@{/cliente/pedidos}" class="confirmacao-botao-secundario">
+                Acompanhar meus pedidos
             </a>
 
         </div>
 
-    </div>
+        <div class="confirmacao-rodape">
+            Feito com amor e carinho. ❤️
+        </div>
+
+    </section>
 
 </main>
 
