@@ -19,26 +19,26 @@
 
 <main class="container py-5">
 
-    <div class="cadastro-container">
+    <!-- CABEÇALHO -->
+    <section class="cadastro-cabecalho">
 
-        <!-- CABEÇALHO -->
-        <div class="cadastro-cabecalho">
+        <div>
+            <span class="cadastro-etiqueta">GESTÃO DE CLIENTES</span>
 
-            <div>
-                <span class="cadastro-etiqueta">ÁREA ADMINISTRATIVA</span>
+            <h2>Cadastrar cliente</h2>
 
-                <h2>Cadastrar cliente</h2>
-
-                <p>
-                    Preencha os dados abaixo para cadastrar um novo cliente.
-                </p>
-            </div>
-
-            <div class="cadastro-icone">
-                <span aria-hidden="true">👤</span>
-            </div>
-
+            <p>
+                Preencha os dados abaixo para cadastrar um novo cliente.
+            </p>
         </div>
+
+        <!-- BOTÃO PADRONIZADO -->
+        <div>
+            <div th:replace="~{fragments/voltar-painel :: botao}"></div>
+        </div>
+
+    </section>
+
 
         <!-- FORMULÁRIO -->
         <section class="cadastro-card">

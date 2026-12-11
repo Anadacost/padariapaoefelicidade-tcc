@@ -183,4 +183,27 @@ public class ProdutosService {
                     "A quantidade em estoque não pode ser negativa.");
         }
     }
+
+    // PESQUISAR SOMENTE PRODUTOS INATIVOS
+    public List<ProdutosModel> pesquisarInativos(String termo) {
+
+        List<ProdutosModel> produtos = listarInativos();
+
+        if (termo == null || termo.trim().isEmpty()) {
+            return produtos;
+        }
+
+        String pesquisa = termo.trim().toLowerCase();
+
+        return produtos.stream()
+                .filter(produto ->
+                        (produto.getNome() != null &&
+                                produto.getNome().toLowerCase().contains(pesquisa))
+                                ||
+                                (produto.getCategoria() != null &&
+                                        produto.getCategoria().toLowerCase().contains(pesquisa))
+                )
+                .toList();
+    }
+
 }

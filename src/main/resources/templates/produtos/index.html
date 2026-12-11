@@ -280,16 +280,52 @@
             color: #304c2b;
         }
 
-        .produtos-voltar {
-            display: inline-block;
-            margin-top: 5px;
-            color: var(--marrom);
-            text-decoration: none;
-            font-weight: 700;
+        /* ABAS */
+
+        .abas-produtos {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--borda);
+            padding-bottom: 14px;
         }
 
-        .produtos-voltar:hover {
-            color: var(--marrom-claro);
+        .aba-produto {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: var(--marrom);
+            background: #f8f1e7;
+            border: 1px solid var(--borda);
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .aba-produto:hover {
+            background: #f2e5d5;
+            color: var(--marrom-escuro);
+        }
+
+        .aba-produto.active {
+            background: var(--marrom);
+            border-color: var(--marrom);
+            color: white;
+        }
+
+        .aba-contador {
+            background: #e9d9c7;
+            color: var(--marrom-escuro);
+            border-radius: 20px;
+            padding: 3px 9px;
+            font-size: 12px;
+        }
+
+        .aba-produto.active .aba-contador {
+            background: var(--dourado);
+            color: var(--marrom-escuro);
         }
 
         .lista-vazia {
@@ -301,6 +337,8 @@
         .alert {
             border-radius: 10px;
         }
+
+        /* RESPONSIVIDADE */
 
         @media (max-width: 768px) {
             .produtos-main {
@@ -322,6 +360,14 @@
 
             .produto-card-corpo {
                 padding: 15px;
+            }
+
+            .abas-produtos {
+                flex-direction: column;
+            }
+
+            .aba-produto {
+                justify-content: space-between;
             }
         }
     </style>
@@ -348,7 +394,9 @@
                 </p>
             </div>
 
-            <!-- CADASTRAR PRODUTO: ADMIN E FUNCIONÁRIO -->
+            <!-- BOTÃO PADRONIZADO -->
+            <div th:replace="~{fragments/voltar-painel :: botao}"></div>
+
             <a th:href="@{/produtos/cadastro}"
                class="btn-novo-produto"
                sec:authorize="hasAnyRole('ADMIN', 'FUNCIONARIO')">
@@ -383,6 +431,8 @@
                   method="get"
                   class="row g-3 align-items-end">
 
+                <input type="hidden" name="aba" th:value="${aba}">
+
                 <div class="col-md-9">
 
                     <label for="busca" class="form-label">
@@ -405,7 +455,7 @@
                         Pesquisar
                     </button>
 
-                    <a th:href="@{/produtos}"
+                    <a th:href="@{/produtos(aba=${aba})}"
                        class="btn btn-limpar">
                         Limpar
                     </a>
@@ -421,18 +471,56 @@
     <!-- AVISO DE ESTOQUE BAIXO -->
     <div class="alert alert-warning"
          sec:authorize="hasRole('ADMIN')">
+
         <strong>Atenção ao estoque!</strong>
         Confira os produtos com menos de 10 unidades disponíveis.
+
     </div>
+
+    <!-- ABAS DE PRODUTOS -->
+    <section class="produto-card">
+
+        <div class="produto-card-corpo">
+
+            <div class="abas-produtos">
+
+                <a th:href="@{/produtos(aba='ativos')}"
+                   class="aba-produto"
+                   th:classappend="${aba == 'ativos'} ? ' active' : ''">
+
+                    Produtos ativos
+
+                    <span class="aba-contador"
+                          th:text="${totalAtivos}">0</span>
+                </a>
+
+                <a th:href="@{/produtos(aba='inativos')}"
+                   class="aba-produto"
+                   th:classappend="${aba == 'inativos'} ? ' active' : ''">
+
+                    Produtos inativos
+
+                    <span class="aba-contador"
+                          th:text="${totalInativos}">0</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
 
     <!-- LISTAGEM -->
     <section class="produto-card">
 
         <div class="produto-card-cabecalho d-flex justify-content-between align-items-center flex-wrap gap-2">
 
-            <h2>Produtos cadastrados</h2>
+            <h2 th:text="${aba == 'inativos'} ? 'Produtos inativos' : 'Produtos ativos'">
+                Produtos cadastrados
+            </h2>
 
-            <span class="text-muted small">
+            <span class="text-muted small"
+                  th:text="${aba == 'inativos'} ? 'Produtos fora do catálogo' : 'Catálogo da padaria'">
                 Catálogo da padaria
             </span>
 
@@ -559,7 +647,8 @@
                                        th:value="${_csrf.token}">
 
                                 <button type="submit"
-                                        class="btn btn-sm btn-acao btn-ativar">
+                                        class="btn btn-sm btn-acao btn-ativar"
+                                        onclick="return confirm('Deseja ativar este produto novamente?')">
                                     Ativar
                                 </button>
 
@@ -575,9 +664,21 @@
                 <tr th:if="${#lists.isEmpty(produtos)}">
 
                     <td colspan="7" class="lista-vazia">
-                        <strong>Nenhum produto encontrado.</strong>
+
+                        <strong th:text="${aba == 'inativos'} ?
+                            'Nenhum produto inativo encontrado.' :
+                            'Nenhum produto ativo encontrado.'">
+                            Nenhum produto encontrado.
+                        </strong>
+
                         <br>
-                        <small>Tente pesquisar por outro nome ou categoria.</small>
+
+                        <small th:text="${aba == 'inativos'} ?
+                            'Os produtos inativados aparecerão aqui.' :
+                            'Tente pesquisar por outro nome ou categoria.'">
+                            Tente pesquisar por outro nome ou categoria.
+                        </small>
+
                     </td>
 
                 </tr>
@@ -589,23 +690,6 @@
         </div>
 
     </section>
-
-    <!-- VOLTAR AO PAINEL -->
-    <div class="mt-4">
-
-        <a th:href="@{/dashboard}"
-           class="produtos-voltar"
-           sec:authorize="hasRole('ADMIN')">
-            ← Voltar ao painel administrativo
-        </a>
-
-        <a th:href="@{/funcionario/painel}"
-           class="produtos-voltar"
-           sec:authorize="hasRole('FUNCIONARIO')">
-            ← Voltar ao painel do funcionário
-        </a>
-
-    </div>
 
 </main>
 

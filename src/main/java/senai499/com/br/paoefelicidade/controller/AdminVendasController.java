@@ -1,4 +1,3 @@
-
 package senai499.com.br.paoefelicidade.controller;
 
 import org.springframework.stereotype.Controller;
@@ -101,6 +100,7 @@ public class AdminVendasController {
         return pedidosRepository.findById(id).map(pedido -> {
 
             pedido.setStatus(status);
+
             pedidosRepository.save(pedido);
 
             redirectAttributes.addFlashAttribute(

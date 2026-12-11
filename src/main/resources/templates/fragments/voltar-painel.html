@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<th:block th:fragment="botao">
+
+  <a th:href="@{/dashboard}"
+     class="btn-voltar-vendas"
+     sec:authorize="hasRole('ADMIN')">
+    <span>←</span>
+    Voltar ao painel
+  </a>
+
+  <a th:href="@{/funcionario/painel}"
+     class="btn-voltar-vendas"
+     sec:authorize="hasRole('FUNCIONARIO')">
+    <span>←</span>
+    Voltar ao painel
+  </a>
+
+</th:block>
+
+</body>
+</html>

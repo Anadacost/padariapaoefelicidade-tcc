@@ -35,16 +35,32 @@ public class ProdutosController {
     // LISTAR PRODUTOS
     // ==========================================
 
+
     @GetMapping("/produtos")
     public String listar(
             @RequestParam(required = false) String busca,
+            @RequestParam(defaultValue = "ativos") String aba,
             Model model) {
 
-        model.addAttribute("produtos", produtosService.pesquisar(busca));
+        // Garante que a aba recebida seja válida
+        if (!aba.equals("ativos") && !aba.equals("inativos")) {
+            aba = "ativos";
+        }
+
+        if ("inativos".equals(aba)) {
+            model.addAttribute("produtos", produtosService.pesquisarInativos(busca));
+        } else {
+            model.addAttribute("produtos", produtosService.pesquisar(busca));
+        }
+
+        model.addAttribute("aba", aba);
         model.addAttribute("busca", busca);
+        model.addAttribute("totalAtivos", produtosService.listarAtivos().size());
+        model.addAttribute("totalInativos", produtosService.listarInativos().size());
 
         return "produtos/index";
     }
+
 
     // ==========================================
     // ABRIR CADASTRO

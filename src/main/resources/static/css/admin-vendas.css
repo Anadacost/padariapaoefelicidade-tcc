@@ -1,0 +1,585 @@
+
+/* ==========================================
+   CONSULTAR PEDIDOS - ADMINISTRADOR
+   PÃO & FELICIDADE
+========================================== */
+
+.pagina-admin-vendas {
+    min-height: 100vh;
+    background: #f8f1e7;
+    color: #4b2c20;
+}
+
+/* CABEÇALHO */
+
+.cabecalho-vendas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+    padding: 34px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #4b2c20, #74452f);
+    color: #fffdf8;
+    box-shadow: 0 12px 30px rgba(75, 44, 32, 0.13);
+    animation: aparecerVendas .6s ease;
+}
+
+.etiqueta-vendas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #f4c56b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.etiqueta-vendas span {
+    font-size: 18px;
+}
+
+.cabecalho-vendas h1 {
+    color: #fffdf8;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.cabecalho-vendas p {
+    color: #ead7c8;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 570px;
+    margin: 0;
+}
+
+.btn-voltar-vendas {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 12px;
+    color: #fffdf8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.btn-voltar-vendas span {
+    font-size: 19px;
+}
+
+.btn-voltar-vendas:hover {
+    background: #f4c56b;
+    color: #4b2c20;
+    border-color: #f4c56b;
+    transform: translateY(-3px);
+}
+
+/* MENSAGEM */
+
+.mensagem-vendas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+    background: #edf5ed;
+    border: 1px solid #c9dfc9;
+    border-radius: 13px;
+    color: #315c38;
+    font-size: 14px;
+    font-weight: 600;
+    animation: aparecerVendas .4s ease;
+}
+
+.mensagem-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #d4e9d4;
+    font-weight: 800;
+}
+
+/* RESUMO */
+
+.resumo-vendas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.resumo-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(75, 44, 32, .045);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.resumo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(75, 44, 32, .09);
+}
+
+.resumo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    background: #f4e2c2;
+    font-size: 24px;
+}
+
+.resumo-icone-claro {
+    background: #f8eee0;
+}
+
+.resumo-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.resumo-legenda {
+    color: #947a69;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+.resumo-card strong {
+    color: #4b2c20;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.resumo-card small {
+    color: #998779;
+    font-size: 11px;
+}
+
+/* PAINEL */
+
+.painel-vendas {
+    overflow: hidden;
+    background: #fffdf8;
+    border: 1px solid #ead7c2;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(75, 44, 32, .055);
+    animation: aparecerVendas .7s ease;
+}
+
+.painel-vendas-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px 30px;
+    border-bottom: 1px solid #f0e5d9;
+}
+
+.painel-etiqueta {
+    color: #a87945;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.painel-vendas-topo h2 {
+    color: #4b2c20;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.painel-vendas-topo p {
+    color: #968476;
+    font-size: 13px;
+    margin: 0;
+}
+
+.contador-pedidos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px;
+    padding: 10px 15px;
+    border-radius: 13px;
+    background: #f8f1e7;
+}
+
+.contador-pedidos span {
+    color: #927966;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.contador-pedidos strong {
+    color: #63301f;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* TABELA */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-vendas {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tabela-vendas thead th {
+    padding: 17px 15px;
+    background: #faf5ee;
+    color: #765641;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    white-space: nowrap;
+    border-bottom: 1px solid #ead7c2;
+}
+
+.tabela-vendas tbody td {
+    padding: 19px 15px;
+    color: #695346;
+    font-size: 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1e8df;
+}
+
+.tabela-vendas tbody tr {
+    transition: background .2s ease;
+}
+
+.tabela-vendas tbody tr:hover {
+    background: #fdf9f3;
+}
+
+.tabela-vendas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.numero-pedido {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #f5e7d2;
+    color: #63301f;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cliente-pedido {
+    color: #4b2c20;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.data-pedido {
+    color: #8c796b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* PRODUTOS */
+
+.coluna-produtos {
+    min-width: 180px;
+    max-width: 220px;
+}
+
+.item-venda {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eadfd3;
+}
+
+.item-venda:last-child {
+    border-bottom: none;
+}
+
+.item-venda strong {
+    color: #63301f;
+    font-size: 12px;
+}
+
+.item-venda span {
+    color: #927e6e;
+    font-size: 10px;
+}
+
+.item-venda b {
+    color: #5b3c2d;
+}
+
+.produto-vazio {
+    color: #a08b7c;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* INFORMAÇÕES E VALOR */
+
+.informacao-pedido {
+    display: inline-block;
+    padding: 7px 9px;
+    background: #f8f1e7;
+    border-radius: 8px;
+    color: #77543c;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.valor-pedido {
+    color: #63301f;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* STATUS */
+
+.coluna-status {
+    min-width: 190px;
+}
+
+.status-atual {
+    margin-bottom: 13px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-pendente {
+    background: #fff0d5;
+    color: #98631c;
+}
+
+.status-preparacao {
+    background: #e9e3fa;
+    color: #6950a3;
+}
+
+.status-pronto {
+    background: #e1edf9;
+    color: #386b9e;
+}
+
+.status-entrega {
+    background: #fce6d8;
+    color: #a75d32;
+}
+
+.status-entregue {
+    background: #e4eee2;
+    color: #47734a;
+}
+
+.status-cancelado {
+    background: #f8e2df;
+    color: #a3443b;
+}
+
+/* FORMULÁRIO DE STATUS */
+
+.form-status {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-status {
+    color: #8c7564;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.select-status {
+    width: 100%;
+    min-height: 37px;
+    padding: 7px 10px;
+    border: 1px solid #e5d3c0;
+    border-radius: 9px;
+    outline: none;
+    background-color: #fffdf8;
+    color: #63301f;
+    font-size: 11px;
+    font-weight: 600;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.select-status:focus {
+    border-color: #b47b43;
+    box-shadow: 0 0 0 3px rgba(180, 123, 67, .13);
+}
+
+.btn-salvar-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 9px;
+    background: #63301f;
+    color: #fffdf8;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.btn-salvar-status span {
+    font-size: 14px;
+}
+
+.btn-salvar-status:hover {
+    background: #9a6038;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(99, 48, 31, .18);
+}
+
+.btn-salvar-status:active {
+    transform: scale(.97);
+}
+
+/* ESTADO VAZIO */
+
+.estado-vazio {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.estado-vazio > span {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 43px;
+}
+
+.estado-vazio h3 {
+    color: #63301f;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.estado-vazio p {
+    color: #988475;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* RODAPÉ DA TABELA */
+
+.rodape-tabela {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 25px;
+    background: #faf5ee;
+    border-top: 1px solid #f0e5d9;
+    color: #947c69;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes aparecerVendas {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 991px) {
+
+    .resumo-vendas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cabecalho-vendas {
+        padding: 27px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .cabecalho-vendas {
+        padding: 23px;
+        align-items: flex-start;
+    }
+
+    .btn-voltar-vendas {
+        width: 100%;
+    }
+
+    .resumo-vendas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .resumo-card {
+        padding: 18px;
+    }
+
+    .painel-vendas-topo {
+        padding: 22px 18px;
+        align-items: flex-start;
+    }
+
+    .painel-vendas-topo h2 {
+        font-size: 19px;
+    }
+
+    .contador-pedidos {
+        min-width: 65px;
+    }
+
+}

@@ -1,4 +1,3 @@
-
 package senai499.com.br.paoefelicidade.config;
 
 import org.springframework.context.annotation.Bean;
